@@ -253,12 +253,14 @@
     let activeCategory = "すべて";
 
     function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
+      const map = {
+        "&": "\x26amp;",
+        "<": "\x26lt;",
+        ">": "\x26gt;",
+        '"': "\x26quot;",
+        "'": "\x26#039;"
+      };
+      return String(str).replace(/[&<>"']/g, m => map[m]);
     }
 
     function formatContent(text) {
