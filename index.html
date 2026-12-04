@@ -9,6 +9,7 @@
       --bg: #0f1322;
       --surface: #181e34;
       --surface-hover: #202845;
+      --surface-sub: #13182b;
       --border: #2c365a;
       --text: #e6eaf6;
       --text-muted: #98a4c7;
@@ -150,6 +151,13 @@
       font-size: 0.82rem;
     }
 
+    .card-title {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     .badge {
       display: inline-block;
       padding: 2px 10px;
@@ -176,6 +184,69 @@
     .card-content a {
       color: #79b8ff;
       text-decoration: underline;
+    }
+
+    mark.hl {
+      background: rgba(224, 185, 107, 0.32);
+      color: #fff2cc;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .excerpt-label {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+
+    .excerpt-block {
+      background: var(--surface-sub);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-block {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(44, 54, 90, 0.7);
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-heading {
+      font-weight: 700;
+      color: #cfd8f3;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .toggle-btn {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .hidden {
+      display: none;
     }
 
     .card-images {
@@ -249,6 +320,9 @@
 
   <script>
     const CATEGORIES = ["すべて", "有益情報・資料", "所感・観測メモ", "活動ログ・時給"];
+    const COLLAPSE_CHARS = 350;
+    const COLLAPSE_LINES = 8;
+
     let allRecords = [];
     let activeCategory = "すべて";
 
@@ -260,20 +334,45 @@
         '"': "\x26quot;",
         "'": "\x26#039;"
       };
-      return String(str).replace(/[&<>"']/g, m => map[m]);
+      return String(str == null ? "" : str).replace(/[&<>"']/g, m => map[m]);
     }
 
-    function formatContent(text) {
-      const escaped = escapeHtml(text || "");
-      return escaped.replace(
-        /(https?:\/\/[^\s<]+)/g,
-        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
-      );
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    // URLリンク化とキーワードハイライトを安全に両立
+    function formatText(text, keywords) {
+      const raw = String(text || "");
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      const parts = raw.split(urlRegex);
+
+      const hlRegex = keywords && keywords.length > 0
+        ? new RegExp("(" + keywords.map(escapeRegExp).join("|") + ")", "gi")
+        : null;
+
+      return parts.map(part => {
+        if (/^https?:\/\//.test(part)) {
+          const safeUrl = escapeHtml(part);
+          return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a>`;
+        }
+        const escaped = escapeHtml(part);
+        if (!hlRegex) return escaped;
+        return escaped.replace(hlRegex, '<mark class="hl">$1</mark>');
+      }).join("");
+    }
+
+    function splitParagraphs(text) {
+      const raw = String(text || "").trim();
+      if (!raw) return [];
+      const byBlank = raw.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+      if (byBlank.length > 1) return byBlank;
+      return raw.split(/\n+/).map(p => p.trim()).filter(Boolean);
     }
 
     function formatDate(isoString) {
       const d = new Date(isoString);
-      if (isNaN(d.getTime())) return isoString;
+      if (isNaN(d.getTime())) return isoString || "";
       return d.toLocaleString("ja-JP", {
         year: "numeric",
         month: "2-digit",
@@ -288,6 +387,125 @@
       if (category === "所感・観測メモ") return "badge-memo";
       if (category === "活動ログ・時給") return "badge-log";
       return "";
+    }
+
+    function buildSearchTarget(item) {
+      const secText = Array.isArray(item.sections)
+        ? item.sections.map(s => `${s.heading || ""} ${s.body || ""}`).join(" ")
+        : "";
+      const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+      return `${item.category || ""} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText}`.toLowerCase();
+    }
+
+    // セクション構造の描画（通常時＆検索時）
+    function renderSectionsBody(item, keywords) {
+      const sections = item.sections || [];
+      const fullHtml = sections.map(sec => `
+        <div class="section-block">
+          ${sec.heading ? `<div class="section-heading">▸ ${formatText(sec.heading, keywords)}</div>` : ""}
+          <div class="card-content">${formatText(sec.body || "", keywords)}</div>
+        </div>
+      `).join("");
+
+      // 検索中：ヒットしたセクションの見出し＋該当段落のみ抜粋
+      if (keywords.length > 0) {
+        const matchedBlocks = [];
+        sections.forEach(sec => {
+          const heading = sec.heading || "";
+          const headingHit = keywords.some(kw => heading.toLowerCase().includes(kw));
+          const paras = splitParagraphs(sec.body || "");
+          const hitParas = paras.filter(p => keywords.some(kw => p.toLowerCase().includes(kw)));
+
+          if (hitParas.length > 0) {
+            matchedBlocks.push(`
+              <div class="excerpt-block">
+                ${heading ? `<div class="section-heading">▸ ${formatText(heading, keywords)}</div>` : ""}
+                <div class="card-content">${hitParas.map(p => formatText(p, keywords)).join("\n\n")}</div>
+              </div>
+            `);
+          } else if (headingHit) {
+            const preview = paras.slice(0, 2).join("\n\n");
+            matchedBlocks.push(`
+              <div class="excerpt-block">
+                <div class="section-heading">▸ ${formatText(heading, keywords)}</div>
+                ${preview ? `<div class="card-content">${formatText(preview, keywords)}</div>` : ""}
+              </div>
+            `);
+          }
+        });
+
+        if (matchedBlocks.length > 0) {
+          return {
+            shortHtml: `<div class="excerpt-label">検索ヒット箇所を抜粋（${matchedBlocks.length}セクション）</div>${matchedBlocks.join("")}`,
+            fullHtml,
+            collapsible: true
+          };
+        }
+      }
+
+      // 通常時：セクションが2つ以上ある場合は先頭1セクション＋見出し一覧に折りたたむ
+      if (sections.length > 1) {
+        const first = sections[0];
+        const restHeadings = sections.slice(1).map(s => s.heading).filter(Boolean);
+        const previewHtml = `
+          <div class="section-block">
+            ${first.heading ? `<div class="section-heading">▸ ${formatText(first.heading, [])}</div>` : ""}
+            <div class="card-content">${formatText((first.body || "").slice(0, 200) + ((first.body || "").length > 200 ? "…" : ""), [])}</div>
+          </div>
+          ${restHeadings.length > 0 ? `<div class="card-date">ほか ${sections.length - 1} セクション: ${escapeHtml(restHeadings.slice(0, 4).join(" / "))}${restHeadings.length > 4 ? " ..." : ""}</div>` : ""}
+        `;
+        return { shortHtml: previewHtml, fullHtml, collapsible: true };
+      }
+
+      return { shortHtml: fullHtml, fullHtml, collapsible: false };
+    }
+
+    // 通常のcontentテキストの描画（通常時＆検索時）
+    function renderContentBody(item, keywords) {
+      const content = item.content || "";
+      const fullHtml = `<div class="card-content">${formatText(content, keywords)}</div>`;
+
+      // 検索中：ヒットした段落のみ抜粋
+      if (keywords.length > 0) {
+        const paras = splitParagraphs(content);
+        const hitParas = paras.filter(p => keywords.some(kw => p.toLowerCase().includes(kw)));
+
+        if (hitParas.length > 0 && hitParas.length < paras.length) {
+          const excerptHtml = `
+            <div class="excerpt-label">検索ヒット段落を抜粋（${hitParas.length} / ${paras.length}段落）</div>
+            ${hitParas.map(p => `<div class="excerpt-block card-content">${formatText(p, keywords)}</div>`).join("")}
+          `;
+          return { shortHtml: excerptHtml, fullHtml, collapsible: true };
+        }
+        return { shortHtml: fullHtml, fullHtml, collapsible: false };
+      }
+
+      // 通常時：長文なら折りたたむ
+      const lines = content.split("\n");
+      if (content.length > COLLAPSE_CHARS || lines.length > COLLAPSE_LINES) {
+        const previewText = lines.slice(0, COLLAPSE_LINES).join("\n").slice(0, COLLAPSE_CHARS) + "…";
+        const shortHtml = `<div class="card-content">${formatText(previewText, [])}</div>`;
+        return { shortHtml, fullHtml, collapsible: true };
+      }
+
+      return { shortHtml: fullHtml, fullHtml, collapsible: false };
+    }
+
+    function toggleCard(btn) {
+      const card = btn.closest(".card");
+      const shortView = card.querySelector(".view-short");
+      const fullView = card.querySelector(".view-full");
+      const isShowingFull = !fullView.classList.contains("hidden");
+
+      if (isShowingFull) {
+        fullView.classList.add("hidden");
+        shortView.classList.remove("hidden");
+        btn.textContent = "全文を表示";
+      } else {
+        shortView.classList.add("hidden");
+        fullView.classList.remove("hidden");
+        btn.textContent = "折りたたむ";
+      }
     }
 
     function renderTabs() {
@@ -318,7 +536,7 @@
       let filtered = allRecords.filter(item => {
         if (activeCategory !== "すべて" && item.category !== activeCategory) return false;
         if (keywords.length === 0) return true;
-        const target = `${item.category} ${item.author} ${item.content}`.toLowerCase();
+        const target = buildSearchTarget(item);
         return keywords.every(kw => target.includes(kw));
       });
 
@@ -337,19 +555,37 @@
       }
 
       list.innerHTML = filtered.map(item => {
+        const hasSections = Array.isArray(item.sections) && item.sections.length > 0;
+        const body = hasSections
+          ? renderSectionsBody(item, keywords)
+          : renderContentBody(item, keywords);
+
+        const titleHtml = item.title
+          ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
+          : "";
+
         const imagesHtml = (item.images && item.images.length > 0)
           ? `<div class="card-images">${item.images.map(src =>
               `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
             ).join("")}</div>`
           : "";
 
+        const bodyHtml = body.collapsible
+          ? `
+            <div class="view-short">${body.shortHtml}</div>
+            <div class="view-full hidden">${body.fullHtml}</div>
+            <button type="button" class="toggle-btn" onclick="toggleCard(this)">全文を表示</button>
+          `
+          : body.fullHtml;
+
         return `
           <article class="card">
             <div class="card-header">
               <span class="badge ${getBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
-              <span class="card-date">${formatDate(item.timestamp)} ・ ${escapeHtml(item.author)}</span>
+              <span class="card-date">${formatDate(item.timestamp)} ・ ${escapeHtml(item.author || "unknown")}</span>
             </div>
-            <div class="card-content">${formatContent(item.content)}</div>
+            ${titleHtml}
+            ${bodyHtml}
             ${imagesHtml}
           </article>
         `;
@@ -363,7 +599,6 @@
 
     async function init() {
       try {
-        // キャッシュを避けて最新データを読み込む
         const res = await fetch(`data.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("data.json の読み込みに失敗しました");
         allRecords = await res.json();
