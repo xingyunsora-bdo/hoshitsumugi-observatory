@@ -127,6 +127,7 @@ def main():
                     "ai_processed": prev_meta.get("ai_processed", False),
                     **prev_meta,
                 },
+                "quotes": prev.get("quotes", []),
             }
 
     sorted_records = sorted(records_by_id.values(), key=lambda x: x["timestamp"], reverse=True)
