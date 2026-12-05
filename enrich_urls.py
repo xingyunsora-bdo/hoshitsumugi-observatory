@@ -1,0 +1,166 @@
+import os
+import json
+import requests
+from pathlib import Path
+from bs4 import BeautifulSoup
+from openai import OpenAI
+
+DATA_FILE = Path("data.json")
+MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
+MAX_ITEMS_PER_RUN = 5  # 1回の自動実行でAI処理する最大件数（コスト暴走防止）
+MAX_SOURCE_CHARS = 12000  # AIへ渡すWebページ本文の上限文字数
+
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+
+def fetch_page_text(url):
+    """URL先のHTMLを取得し、ナビゲーション等を除いた本文テキストを抽出"""
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; HoshitsumugiObservatory/1.0)"}
+    res = requests.get(url, headers=headers, timeout=20)
+    res.raise_for_status()
+    res.encoding = res.apparent_encoding or "utf-8"
+
+    soup = BeautifulSoup(res.text, "html.parser")
+    for tag in soup(["script", "style", "noscript", "header", "footer", "nav", "aside"]):
+        tag.decompose()
+
+    page_title = soup.title.string.strip() if soup.title and soup.title.string else ""
+    text = "\n".join(line.strip() for line in soup.get_text("\n").splitlines() if line.strip())
+    return page_title, text[:MAX_SOURCE_CHARS]
+
+
+def process_info_article(url, page_title, page_text):
+    """#有益情報・資料：日本語翻訳＋見出し単位の構造化"""
+    prompt = f"""以下のWeb記事を日本語に翻訳・整理し、指定のJSON形式のみで出力してください。
+固有名詞やゲーム用語（黒い砂漠など）は自然な日本語訳にしてください。
+
+出力JSON形式:
+{{
+  "title": "記事の分かりやすい日本語タイトル",
+  "sections": [
+    {{
+      "heading": "見出し名",
+      "body": "その見出しの翻訳・要約された本文（段落ごとに空行を入れて読みやすくする）"
+    }}
+  ]
+}}
+
+元タイトル: {page_title}
+URL: {url}
+本文:
+{page_text}
+"""
+    res = client.chat.completions.create(
+        model=MODEL,
+        response_format={"type": "json_object"},
+        messages=[
+            {"role": "system", "content": "あなたは優秀な攻略情報アーキビストです。必ず有効なJSONのみを返してください。"},
+            {"role": "user", "content": prompt},
+        ],
+    )
+    return json.loads(res.choices[0].message.content)
+
+
+def process_memo_quote(memo_content, url, page_title, page_text):
+    """#所感・観測メモ：メモの文脈に沿った引用抜粋"""
+    prompt = f"""ユーザーの観測メモに貼られた参照URLから、メモの内容の根拠・補足となる重要な箇所を日本語で3〜4行程度に引用抜粋し、指定のJSON形式のみで出力してください。
+
+出力JSON形式:
+{{
+  "title": "参照記事の日本語タイトル",
+  "excerpt": "メモの内容に関連する要点の引用・抜粋（3〜4行程度）"
+}}
+
+ユーザーのメモ本文:
+{memo_content}
+
+参照URL: {url}
+元タイトル: {page_title}
+参照記事本文:
+{page_text}
+"""
+    res = client.chat.completions.create(
+        model=MODEL,
+        response_format={"type": "json_object"},
+        messages=[
+            {"role": "system", "content": "あなたは正確な引用抜粋を行う編集アシスタントです。必ず有効なJSONのみを返してください。"},
+            {"role": "user", "content": prompt},
+        ],
+    )
+    return json.loads(res.choices[0].message.content)
+
+
+def main():
+    if not DATA_FILE.exists():
+        print("data.json が見つかりません。")
+        return
+
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        records = json.load(f)
+
+    processed_count = 0
+    updated = False
+
+    for item in records:
+        if processed_count >= MAX_ITEMS_PER_RUN:
+            break
+
+        category = item.get("category", "")
+        if category not in ("有益情報・資料", "所感・観測メモ"):
+            continue
+
+        urls = item.get("urls", [])
+        meta = item.setdefault("meta", {})
+        if not urls or meta.get("ai_processed"):
+            continue
+
+        print(f"AI処理開始: [{category}] {item['id']}")
+
+        try:
+            if category == "有益情報・資料":
+                # 先頭のURLを翻訳・構造化
+                target_url = urls[0]
+                page_title, page_text = fetch_page_text(target_url)
+                if page_text:
+                    result = process_info_article(target_url, page_title, page_text)
+                    item["title"] = result.get("title") or page_title
+                    item["sections"] = result.get("sections", [])
+
+            elif category == "所感・観測メモ":
+                # 貼られたURLごとに引用抜粋を作成（最大3件まで）
+                quotes = []
+                for target_url in urls[:3]:
+                    page_title, page_text = fetch_page_text(target_url)
+                    if not page_text:
+                        continue
+                    result = process_memo_quote(item.get("content", ""), target_url, page_title, page_text)
+                    quotes.append({
+                        "url": target_url,
+                        "title": result.get("title") or page_title,
+                        "excerpt": result.get("excerpt", ""),
+                    })
+                item["quotes"] = quotes
+
+            meta["ai_processed"] = True
+            meta["ai_model"] = MODEL
+            processed_count += 1
+            updated = True
+            print(f"AI処理完了: {item['id']}")
+
+        except Exception as e:
+            print(f"AI処理エラー ({item['id']}): {e}")
+            meta["ai_error"] = str(e)
+            # エラー時は無限リトライを防ぐためフラグを立てるか、次回再試行したい場合はFalseのままにする
+            meta["ai_processed"] = True
+            updated = True
+
+    if updated:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(records, f, ensure_ascii=False, indent=2)
+        print(f"data.json を更新しました（処理件数: {processed_count}件）")
+    else:
+        print("新規のAI処理対象はありませんでした。")
+
+
+if __name__ == "__main__":
+    main()
