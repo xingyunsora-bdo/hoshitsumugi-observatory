@@ -434,8 +434,11 @@
       const secText = Array.isArray(item.sections)
         ? item.sections.map(s => `${s.heading || ""} ${s.body || ""}`).join(" ")
         : "";
+      const quoteText = Array.isArray(item.quotes)
+        ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""}`).join(" ")
+        : "";
       const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
-      return `${item.category || ""} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText}`.toLowerCase();
+      return `${item.category || ""} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText} ${quoteText}`.toLowerCase();
     }
 
     // セクション構造の描画（通常時＆検索時）
