@@ -120,8 +120,34 @@ def main():
 
         try:
             if category == "有益情報・資料":
-                # 先頭のURLを翻訳・構造化
                 target_url = urls[0]
+
+                # YouTubeリンクの特別処理
+                if "youtube.com" in target_url or "youtu.be" in target_url:
+                    # 本文からURLを取り除いた「純粋な説明・要約テキスト」の文字数を確認
+                    text_without_urls = item.get("content", "")
+                    for u in urls:
+                        text_without_urls = text_without_urls.replace(u, "")
+                    text_without_urls = text_without_urls.strip()
+
+                    if len(text_without_urls) >= 50:
+                        # 要約が添えられている場合：AIで上書きせず、動画タイトルだけ補完して完了
+                        try:
+                            oembed = requests.get(
+                                "https://www.youtube.com/oembed",
+                                params={"url": target_url, "format": "json"},
+                                timeout=10,
+                            ).json()
+                            if oembed.get("title"):
+                                item["title"] = oembed["title"]
+                        except Exception:
+                            pass
+                        meta["ai_processed"] = True
+                        meta["ai_skipped_reason"] = "youtube_with_manual_summary"
+                        item["meta"] = meta
+                        updated += 1
+                        continue
+                    # 50文字未満（URLのみ等）の場合は、そのまま下の通常AI処理へ進む
                 page_title, page_text = fetch_page_text(target_url)
                 if page_text:
                     result = process_info_article(target_url, page_title, page_text)
