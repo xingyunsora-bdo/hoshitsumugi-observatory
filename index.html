@@ -292,6 +292,47 @@
       border-radius: 8px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
     }
+    /* 引用カード（#所感・観測メモ用） */
+    .quote-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-card {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--tag-memo);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .quote-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--tag-memo);
+      margin-bottom: 4px;
+    }
+
+    .quote-excerpt {
+      font-size: 0.88rem;
+      color: #d3daf0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 6px;
+    }
+
+    .quote-link {
+      font-size: 0.78rem;
+      color: #79b8ff;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .quote-link:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
