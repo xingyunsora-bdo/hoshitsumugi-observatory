@@ -116,13 +116,21 @@ def main():
         print("data.json が見つかりません。")
         return
 
+    # data.json の読み込み（既存コード）
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         records = json.load(f)
 
-    processed_count = 0
-    updated = False
+    # ▼【追記①】既存の引用カードをURLごとにキャッシュしておく
+    existing_quotes_by_url = {}
+    for rec in records:
+        for q in rec.get("quotes", []):
+            url_key = q.get("url")
+            if url_key and url_key not in existing_quotes_by_url:
+                existing_quotes_by_url[url_key] = q
+    # ▲【追記①ここまで】
 
-    for item in records:
+    updated = 0
+    for item in records:  # ← ここから既存のメインループ
         if item.get("hidden"):
             continue
         if processed_count >= MAX_ITEMS_PER_RUN:
@@ -227,11 +235,17 @@ def main():
             elif category == "所感・観測メモ":
                 quotes = item.get("quotes", [])
                 for target_url in urls:
-                    # すでに同じURLの引用カードがあればスキップ
+                    # この投稿自体にすでに同じURLのカードがあればスキップ（既存）
                     if any(q.get("url") == target_url for q in quotes):
                         continue
 
-                    # YouTubeリンクの特別処理（感想本文は触らず、引用カードだけ生成）
+                    # ▼【追記②】他の過去投稿に同じURLの引用カードがあれば使い回す
+                    if target_url in existing_quotes_by_url:
+                        quotes.append(existing_quotes_by_url[target_url].copy())
+                        continue
+                    # ▲【追記②ここまで】
+
+                    # ここから下が YouTube の特別処理や通常のWeb記事取得処理
                     if "youtube.com" in target_url or "youtu.be" in target_url:
                         raw_title = ""
                         author_name = ""
@@ -267,11 +281,14 @@ def main():
                             except Exception:
                                 pass
 
-                        quotes.append({
+                        new_quote = {
                             "url": target_url,
                             "title": raw_title or target_url,
                             "summary": quote_summary,
-                        })
+                        }
+                        quotes.append(new_quote)
+                        # ▼【追記③-A】今回作ったカードもキャッシュに登録
+                        existing_quotes_by_url[target_url] = new_quote
                         continue
 
                     # --- ここから下は既存の通常Web記事用の引用カード処理をそのまま維持 ---
