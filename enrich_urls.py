@@ -127,19 +127,27 @@ def main():
                     item["sections"] = result.get("sections", [])
 
             elif category == "所感・観測メモ":
-                # 貼られたURLごとに引用抜粋を作成（最大3件まで）
+                # 貼られたURLごとに引用抜粋を作成（最大3件まで・個別エラー吸収）
                 quotes = []
+                url_errors = []
                 for target_url in urls[:3]:
-                    page_title, page_text = fetch_page_text(target_url)
-                    if not page_text:
-                        continue
-                    result = process_memo_quote(item.get("content", ""), target_url, page_title, page_text)
-                    quotes.append({
-                        "url": target_url,
-                        "title": result.get("title") or page_title,
-                        "excerpt": result.get("excerpt", ""),
-                    })
+                    try:
+                        page_title, page_text = fetch_page_text(target_url)
+                        if not page_text:
+                            continue
+                        result = process_memo_quote(item.get("content", ""), target_url, page_title, page_text)
+                        quotes.append({
+                            "url": target_url,
+                            "title": result.get("title") or page_title,
+                            "excerpt": result.get("excerpt", ""),
+                        })
+                    except Exception as url_err:
+                        print(f"URL取得スキップ ({target_url}): {url_err}")
+                        url_errors.append(f"{target_url}: {url_err}")
+
                 item["quotes"] = quotes
+                if url_errors:
+                    meta["ai_url_errors"] = url_errors
 
             meta["ai_processed"] = True
             meta["ai_model"] = MODEL
