@@ -102,6 +102,8 @@ def main():
     updated = False
 
     for item in records:
+        if item.get("hidden"):
+            continue
         if processed_count >= MAX_ITEMS_PER_RUN:
             break
 
