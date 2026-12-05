@@ -608,6 +608,16 @@
           ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
           : "";
 
+        const quotesHtml = (Array.isArray(item.quotes) && item.quotes.length > 0)
+          ? `<div class="quote-list">${item.quotes.map(q => `
+              <blockquote class="quote-card" style="margin:0;">
+                <div class="quote-title">引用：${formatText(q.title || "参照記事", keywords)}</div>
+                <div class="quote-excerpt">${formatText(q.excerpt || "", keywords)}</div>
+                ${q.url ? `<a class="quote-link" href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(q.url)}</a>` : ""}
+              </blockquote>
+            `).join("")}</div>`
+          : "";
+        
         const imagesHtml = (item.images && item.images.length > 0)
           ? `<div class="card-images">${item.images.map(src =>
               `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
