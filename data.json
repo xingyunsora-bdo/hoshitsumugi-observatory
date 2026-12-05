@@ -1,5 +1,35 @@
 [
   {
+    "id": "1578744717468762132",
+    "source": "discord",
+    "category": "所感・観測メモ",
+    "title": "",
+    "author": "星雲そら",
+    "timestamp": "2026-12-05T12:07:52.303000+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://www.youtube.com/watch?v=l8wIA3GESd4"
+    ],
+    "reactions": [],
+    "content": "Youtubeてすとhttps://www.youtube.com/watch?v=l8wIA3GESd4",
+    "images": [],
+    "sections": [],
+    "meta": {
+      "ai_processed": true,
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [
+      {
+        "url": "https://www.youtube.com/watch?v=l8wIA3GESd4",
+        "title": "BDO Worker & Node Empire Guide 2026 | Maximize Your Passive Income!",
+        "excerpt": "YouTube動画（BlueSquadron）"
+      }
+    ],
+    "hidden": false
+  },
+  {
     "id": "1578631680703602749",
     "source": "discord",
     "category": "活動ログ・時給",
