@@ -8,7 +8,7 @@ from openai import OpenAI
 DATA_FILE = Path("data.json")
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 MAX_ITEMS_PER_RUN = 5  # 1回の自動実行でAI処理する最大件数（コスト暴走防止）
-MAX_SOURCE_CHARS = 12000  # AIへ渡すWebページ本文の上限文字数
+MAX_SOURCE_CHARS = 35000  # 12000 → 35000 に拡大
 
 client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
