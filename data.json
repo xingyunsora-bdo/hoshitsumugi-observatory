@@ -143,7 +143,7 @@
       }
     ],
     "meta": {
-      "ai_processed": true,
+      "ai_processed": false,
       "ai_model": "gpt-6-luna"
     },
     "quotes": []
