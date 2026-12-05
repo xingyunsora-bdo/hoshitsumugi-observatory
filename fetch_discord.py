@@ -179,7 +179,7 @@ def main():
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(all_records, f, ensure_ascii=False, indent=2)
 
-    print(f"保存完了: 合計 {len(sorted_records)} 件")
+    print(f"保存完了: 合計 {len(all_records)} 件")
 
 
 if __name__ == "__main__":
