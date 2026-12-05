@@ -241,7 +241,15 @@ def main():
 
                     # ▼【追記②】他の過去投稿に同じURLの引用カードがあれば使い回す
                     if target_url in existing_quotes_by_url:
-                        quotes.append(existing_quotes_by_url[target_url].copy())
+                        # 通常のWeb記事から引用カードを作った部分（既存）
+                    new_quote = {
+                        "url": target_url,
+                        "title": ...,
+                        "summary": ...,
+                    }
+                    quotes.append(new_quote)
+                    # ▼【追記③-B】今回作ったカードもキャッシュに登録
+                    existing_quotes_by_url[target_url] = new_quote
                         continue
                     # ▲【追記②ここまで】
 
