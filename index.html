@@ -656,7 +656,9 @@
       try {
         const res = await fetch(`data.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("data.json の読み込みに失敗しました");
-        allRecords = await res.json();
+        // 変更後：hidden が true の投稿は表示・検索対象から除外する
+        const rawRecords = await res.json();
+        allRecords = rawRecords.filter(item => !item.hidden);
         renderTabs();
         renderRecords();
       } catch (err) {
