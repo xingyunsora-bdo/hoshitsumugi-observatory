@@ -1,10 +1,10 @@
 import os
 import json
+import re
 import requests
 from pathlib import Path
 from bs4 import BeautifulSoup
 from openai import OpenAI
-import re
 from youtube_transcript_api import YouTubeTranscriptApi
 
 DATA_FILE = Path("data.json")
@@ -91,10 +91,12 @@ def process_memo_quote(memo_content, url, page_title, page_text):
     )
     return json.loads(res.choices[0].message.content)
 
+
 def extract_youtube_id(url):
     """YouTubeのURLから11文字の動画IDを抽出する"""
     m = re.search(r"(?:v=|youtu\.be/|shorts/|live/)([A-Za-z0-9_-]{11})", url)
     return m.group(1) if m else None
+
 
 def fetch_youtube_transcript(video_id, max_chars=25000):
     """ダメもとで字幕を取得（日本語→英語の優先順）。失敗時は空文字を返す"""
@@ -111,26 +113,27 @@ def fetch_youtube_transcript(video_id, max_chars=25000):
     except Exception:
         return ""
 
+
 def main():
     if not DATA_FILE.exists():
         print("data.json が見つかりません。")
         return
 
-    # data.json の読み込み（既存コード）
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         records = json.load(f)
 
-    # ▼【追記①】既存の引用カードをURLごとにキャッシュしておく
+    # 既存の引用カードをURLごとにキャッシュしておく
     existing_quotes_by_url = {}
     for rec in records:
         for q in rec.get("quotes", []):
             url_key = q.get("url")
             if url_key and url_key not in existing_quotes_by_url:
                 existing_quotes_by_url[url_key] = q
-    # ▲【追記①ここまで】
 
-    updated = 0
-    for item in records:  # ← ここから既存のメインループ
+    processed_count = 0
+    updated = False
+
+    for item in records:
         if item.get("hidden"):
             continue
         if processed_count >= MAX_ITEMS_PER_RUN:
@@ -222,10 +225,14 @@ def main():
                         meta["ai_skipped_reason"] = "youtube_manual_summary"
 
                     meta["ai_processed"] = True
+                    meta["ai_model"] = MODEL
                     item["meta"] = meta
-                    updated += 1
+                    processed_count += 1
+                    updated = True
+                    print(f"AI処理完了（YouTube）: {item['id']}")
                     continue
-                    # 50文字未満（URLのみ等）の場合は、そのまま下の通常AI処理へ進む
+
+                # 通常のWeb記事処理
                 page_title, page_text = fetch_page_text(target_url)
                 if page_text:
                     result = process_info_article(target_url, page_title, page_text)
@@ -234,26 +241,19 @@ def main():
 
             elif category == "所感・観測メモ":
                 quotes = item.get("quotes", [])
+                url_errors = []
+
                 for target_url in urls:
-                    # この投稿自体にすでに同じURLのカードがあればスキップ（既存）
+                    # この投稿自体にすでに同じURLのカードがあればスキップ
                     if any(q.get("url") == target_url for q in quotes):
                         continue
 
-                    # ▼【追記②】他の過去投稿に同じURLの引用カードがあれば使い回す
+                    # 他の過去投稿に同じURLの引用カードがあれば使い回す
                     if target_url in existing_quotes_by_url:
-                        # 通常のWeb記事から引用カードを作った部分（既存）
-                    new_quote = {
-                        "url": target_url,
-                        "title": ...,
-                        "summary": ...,
-                    }
-                    quotes.append(new_quote)
-                    # ▼【追記③-B】今回作ったカードもキャッシュに登録
-                    existing_quotes_by_url[target_url] = new_quote
+                        quotes.append(existing_quotes_by_url[target_url].copy())
                         continue
-                    # ▲【追記②ここまで】
 
-                    # ここから下が YouTube の特別処理や通常のWeb記事取得処理
+                    # YouTubeリンクの特別処理（感想本文は触らず、引用カードだけ生成）
                     if "youtube.com" in target_url or "youtu.be" in target_url:
                         raw_title = ""
                         author_name = ""
@@ -271,7 +271,7 @@ def main():
                         # ダメもとで字幕を取得し、感想の補足になる1〜2行の短い概要を作成
                         video_id = extract_youtube_id(target_url)
                         transcript = fetch_youtube_transcript(video_id) if video_id else ""
-                        quote_summary = f"YouTube動画（{author_name}）" if author_name else "YouTube動画"
+                        quote_excerpt = f"YouTube動画（{author_name}）" if author_name else "YouTube動画"
 
                         if transcript:
                             try:
@@ -285,21 +285,33 @@ def main():
                                         {"role": "user", "content": f"タイトル: {raw_title}\n\n字幕:\n{transcript}"},
                                     ],
                                 )
-                                quote_summary = res.choices[0].message.content.strip()
+                                quote_excerpt = res.choices[0].message.content.strip()
                             except Exception:
                                 pass
 
                         new_quote = {
                             "url": target_url,
                             "title": raw_title or target_url,
-                            "summary": quote_summary,
+                            "excerpt": quote_excerpt,
                         }
                         quotes.append(new_quote)
-                        # ▼【追記③-A】今回作ったカードもキャッシュに登録
                         existing_quotes_by_url[target_url] = new_quote
                         continue
 
-                    # --- ここから下は既存の通常Web記事用の引用カード処理をそのまま維持 ---
+                    # 通常のWeb記事から引用カードを作成
+                    try:
+                        page_title, page_text = fetch_page_text(target_url)
+                        if page_text:
+                            result = process_memo_quote(item.get("content", ""), target_url, page_title, page_text)
+                            new_quote = {
+                                "url": target_url,
+                                "title": result.get("title") or page_title or target_url,
+                                "excerpt": result.get("excerpt", ""),
+                            }
+                            quotes.append(new_quote)
+                            existing_quotes_by_url[target_url] = new_quote
+                    except Exception as e:
+                        url_errors.append({"url": target_url, "error": str(e)})
 
                 item["quotes"] = quotes
                 if url_errors:
@@ -314,7 +326,6 @@ def main():
         except Exception as e:
             print(f"AI処理エラー ({item['id']}): {e}")
             meta["ai_error"] = str(e)
-            # エラー時は無限リトライを防ぐためフラグを立てるか、次回再試行したい場合はFalseのままにする
             meta["ai_processed"] = True
             updated = True
 
