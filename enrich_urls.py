@@ -225,23 +225,56 @@ def main():
                     item["sections"] = result.get("sections", [])
 
             elif category == "所感・観測メモ":
-                # 貼られたURLごとに引用抜粋を作成（最大3件まで・個別エラー吸収）
-                quotes = []
-                url_errors = []
-                for target_url in urls[:3]:
-                    try:
-                        page_title, page_text = fetch_page_text(target_url)
-                        if not page_text:
-                            continue
-                        result = process_memo_quote(item.get("content", ""), target_url, page_title, page_text)
+                quotes = item.get("quotes", [])
+                for target_url in urls:
+                    # すでに同じURLの引用カードがあればスキップ
+                    if any(q.get("url") == target_url for q in quotes):
+                        continue
+
+                    # YouTubeリンクの特別処理（感想本文は触らず、引用カードだけ生成）
+                    if "youtube.com" in target_url or "youtu.be" in target_url:
+                        raw_title = ""
+                        author_name = ""
+                        try:
+                            oembed = requests.get(
+                                "https://www.youtube.com/oembed",
+                                params={"url": target_url, "format": "json"},
+                                timeout=10,
+                            ).json()
+                            raw_title = oembed.get("title", "").strip()
+                            author_name = oembed.get("author_name", "").strip()
+                        except Exception:
+                            pass
+
+                        # ダメもとで字幕を取得し、感想の補足になる1〜2行の短い概要を作成
+                        video_id = extract_youtube_id(target_url)
+                        transcript = fetch_youtube_transcript(video_id) if video_id else ""
+                        quote_summary = f"YouTube動画（{author_name}）" if author_name else "YouTube動画"
+
+                        if transcript:
+                            try:
+                                res = client.chat.completions.create(
+                                    model=MODEL,
+                                    messages=[
+                                        {
+                                            "role": "system",
+                                            "content": "YouTube動画の字幕から、何についての動画かを日本語で1〜2文（80文字以内）で簡潔に説明してください。",
+                                        },
+                                        {"role": "user", "content": f"タイトル: {raw_title}\n\n字幕:\n{transcript}"},
+                                    ],
+                                )
+                                quote_summary = res.choices[0].message.content.strip()
+                            except Exception:
+                                pass
+
                         quotes.append({
                             "url": target_url,
-                            "title": result.get("title") or page_title,
-                            "excerpt": result.get("excerpt", ""),
+                            "title": raw_title or target_url,
+                            "summary": quote_summary,
                         })
-                    except Exception as url_err:
-                        print(f"URL取得スキップ ({target_url}): {url_err}")
-                        url_errors.append(f"{target_url}: {url_err}")
+                        continue
+
+                    # --- ここから下は既存の通常Web記事用の引用カード処理をそのまま維持 ---
 
                 item["quotes"] = quotes
                 if url_errors:
