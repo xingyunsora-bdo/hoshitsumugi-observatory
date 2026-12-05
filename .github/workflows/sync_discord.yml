@@ -4,7 +4,7 @@ on:
   schedule:
     # 1時間ごと（毎時0分）に自動実行
     - cron: '0 * * * *'
-  workflow_dispatch: # GitHub画面からいつでも手動実行できるようにする
+  workflow_dispatch:
 
 jobs:
   sync:
@@ -19,12 +19,18 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install requests openai beautifulsoup4
 
       - name: Fetch Discord messages
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: python fetch_discord.py
+
+      - name: Enrich URLs with AI (gpt-6-luna)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-6-luna
+        run: python enrich_urls.py
 
       - name: Commit and push changes
         run: |
