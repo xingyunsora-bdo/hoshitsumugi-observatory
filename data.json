@@ -1,5 +1,30 @@
 [
   {
+    "id": "1578745940569882835",
+    "source": "discord",
+    "category": "有益情報・資料",
+    "title": "黒い砂漠 労働者＆拠点ネットワーク構築ガイド 2026｜放置収益を最大化しよう！",
+    "author": "星雲そら",
+    "timestamp": "2026-12-05T12:12:43.913000+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://www.youtube.com/watch?v=l8wIA3GESd4"
+    ],
+    "reactions": [],
+    "content": "黒い砂漠 労働者＆拠点ネットワーク構築ガイド 2026｜放置収益を最大化しよう！\nhttps://www.youtube.com/watch?v=l8wIA3GESd4",
+    "images": [],
+    "sections": [],
+    "meta": {
+      "ai_processed": true,
+      "ai_skipped_reason": "youtube_title_fallback",
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [],
+    "hidden": false
+  },
+  {
     "id": "1578744717468762132",
     "source": "discord",
     "category": "所感・観測メモ",
@@ -27,7 +52,7 @@
         "excerpt": "YouTube動画（BlueSquadron）"
       }
     ],
-    "hidden": false
+    "hidden": true
   },
   {
     "id": "1578631680703602749",
