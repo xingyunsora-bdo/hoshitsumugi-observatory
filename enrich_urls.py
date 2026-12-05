@@ -122,31 +122,54 @@ def main():
             if category == "有益情報・資料":
                 target_url = urls[0]
 
-                # YouTubeリンクの特別処理
+                # YouTubeリンクの特別処理（AIによる記事要約はスキップ）
                 if "youtube.com" in target_url or "youtu.be" in target_url:
-                    # 本文からURLを取り除いた「純粋な説明・要約テキスト」の文字数を確認
+                    raw_title = ""
+                    try:
+                        oembed = requests.get(
+                            "https://www.youtube.com/oembed",
+                            params={"url": target_url, "format": "json"},
+                            timeout=10,
+                        ).json()
+                        raw_title = oembed.get("title", "").strip()
+                    except Exception:
+                        pass
+
+                    # URLを除いた「純粋なメモ部分」が空かどうか判定
                     text_without_urls = item.get("content", "")
                     for u in urls:
                         text_without_urls = text_without_urls.replace(u, "")
                     text_without_urls = text_without_urls.strip()
 
-                    if len(text_without_urls) >= 50:
-                        # 要約が添えられている場合：AIで上書きせず、動画タイトルだけ補完して完了
-                        try:
-                            oembed = requests.get(
-                                "https://www.youtube.com/oembed",
-                                params={"url": target_url, "format": "json"},
-                                timeout=10,
-                            ).json()
-                            if oembed.get("title"):
-                                item["title"] = oembed["title"]
-                        except Exception:
-                            pass
-                        meta["ai_processed"] = True
-                        meta["ai_skipped_reason"] = "youtube_with_manual_summary"
-                        item["meta"] = meta
-                        updated += 1
-                        continue
+                    if raw_title:
+                        item["title"] = raw_title
+
+                        # メモが空だった場合のみ、動画タイトルを日本語に翻訳して本文へ補完
+                        if not text_without_urls:
+                            translated_title = raw_title
+                            try:
+                                res = client.chat.completions.create(
+                                    model="gpt-6-luna",
+                                    messages=[
+                                        {
+                                            "role": "system",
+                                            "content": "YouTube動画タイトルを自然な日本語に翻訳してください。すでに日本語の場合はそのまま出力し、余計な説明は書かないでください。",
+                                        },
+                                        {"role": "user", "content": raw_title},
+                                    ],
+                                )
+                                translated_title = res.choices[0].message.content.strip()
+                            except Exception:
+                                pass
+
+                            item["title"] = translated_title
+                            item["content"] = f"{translated_title}\n{target_url}"
+
+                    meta["ai_processed"] = True
+                    meta["ai_skipped_reason"] = "youtube_manual_summary"
+                    item["meta"] = meta
+                    updated += 1
+                    continue
                     # 50文字未満（URLのみ等）の場合は、そのまま下の通常AI処理へ進む
                 page_title, page_text = fetch_page_text(target_url)
                 if page_text:
