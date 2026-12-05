@@ -1,5 +1,26 @@
 [
   {
+    "id": "1578631680703602749",
+    "source": "discord",
+    "category": "活動ログ・時給",
+    "title": "",
+    "author": "星雲そら",
+    "timestamp": "2026-12-05T04:38:42.238000+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [],
+    "reactions": [],
+    "content": "てすと投稿",
+    "images": [],
+    "sections": [],
+    "meta": {
+      "ai_processed": false
+    },
+    "quotes": [],
+    "hidden": false
+  },
+  {
     "id": "1578614808402595870",
     "source": "discord",
     "category": "所感・観測メモ",
@@ -26,7 +47,8 @@
         "title": "家門派遣初日所感",
         "excerpt": "「とにかく取ってくる量が少なくて、取ってくれる確率が低い。100回派遣でメイン採集物が50個とか」\n「かわりに妖精の粉はたくさん出る。つまり重量をこれが圧迫する。」\n「1日派遣で妖精の粉だけで200M分の量が出そう。拡張しないと重量があふれる。」"
       }
-    ]
+    ],
+    "hidden": false
   },
   {
     "id": "1578614269019295766",
@@ -98,7 +120,8 @@
       "ai_processed": true,
       "ai_model": "gpt-6-luna"
     },
-    "quotes": []
+    "quotes": [],
+    "hidden": false
   },
   {
     "id": "1578607431100014865",
@@ -166,7 +189,8 @@
       "ai_processed": true,
       "ai_model": "gpt-6-luna"
     },
-    "quotes": []
+    "quotes": [],
+    "hidden": false
   },
   {
     "id": "1578318795209179196",
@@ -226,6 +250,7 @@
       "ai_processed": true,
       "ai_model": "gpt-6-luna"
     },
-    "quotes": []
+    "quotes": [],
+    "hidden": false
   }
 ]
