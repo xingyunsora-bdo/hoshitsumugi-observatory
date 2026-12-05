@@ -149,7 +149,7 @@ def main():
                             translated_title = raw_title
                             try:
                                 res = client.chat.completions.create(
-                                    model="gpt-6-luna",
+                                    model=MODEL,
                                     messages=[
                                         {
                                             "role": "system",
