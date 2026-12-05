@@ -4,6 +4,8 @@ import requests
 from pathlib import Path
 from bs4 import BeautifulSoup
 from openai import OpenAI
+import re
+from youtube_transcript_api import YouTubeTranscriptApi
 
 DATA_FILE = Path("data.json")
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
@@ -89,6 +91,25 @@ def process_memo_quote(memo_content, url, page_title, page_text):
     )
     return json.loads(res.choices[0].message.content)
 
+def extract_youtube_id(url):
+    """YouTubeのURLから11文字の動画IDを抽出する"""
+    m = re.search(r"(?:v=|youtu\.be/|shorts/|live/)([A-Za-z0-9_-]{11})", url)
+    return m.group(1) if m else None
+
+def fetch_youtube_transcript(video_id, max_chars=25000):
+    """ダメもとで字幕を取得（日本語→英語の優先順）。失敗時は空文字を返す"""
+    try:
+        # 新バージョン(v1系)と旧バージョン(v0系)の両方に対応
+        if hasattr(YouTubeTranscriptApi, "get_transcript"):
+            entries = YouTubeTranscriptApi.get_transcript(video_id, languages=["ja", "en"])
+            text = " ".join(e.get("text", "") for e in entries)
+        else:
+            api = YouTubeTranscriptApi()
+            entries = api.fetch(video_id, languages=["ja", "en"])
+            text = " ".join(e.text for e in entries)
+        return text[:max_chars].strip()
+    except Exception:
+        return ""
 
 def main():
     if not DATA_FILE.exists():
@@ -122,7 +143,7 @@ def main():
             if category == "有益情報・資料":
                 target_url = urls[0]
 
-                # YouTubeリンクの特別処理（AIによる記事要約はスキップ）
+                # YouTubeリンクの特別処理
                 if "youtube.com" in target_url or "youtu.be" in target_url:
                     raw_title = ""
                     try:
@@ -144,8 +165,32 @@ def main():
                     if raw_title:
                         item["title"] = raw_title
 
-                        # メモが空だった場合のみ、動画タイトルを日本語に翻訳して本文へ補完
-                        if not text_without_urls:
+                    # メモが空（URLのみ）の場合：ダメもとで字幕から要約を試みる
+                    if not text_without_urls:
+                        video_id = extract_youtube_id(target_url)
+                        transcript = fetch_youtube_transcript(video_id) if video_id else ""
+
+                        if transcript:
+                            # 字幕が取れた場合：AIで日本語要約を作成
+                            try:
+                                res = client.chat.completions.create(
+                                    model=MODEL,
+                                    messages=[
+                                        {
+                                            "role": "system",
+                                            "content": "YouTube動画の字幕テキストから、重要なポイントを日本語の箇条書きで簡潔に要約してください。余計な前置きは不要です。",
+                                        },
+                                        {"role": "user", "content": f"動画タイトル: {raw_title}\n\n字幕:\n{transcript}"},
+                                    ],
+                                )
+                                summary = res.choices[0].message.content.strip()
+                                item["content"] = f"{summary}\n\n{target_url}"
+                                meta["ai_skipped_reason"] = "youtube_transcript_summarized"
+                            except Exception:
+                                transcript = ""
+
+                        if not transcript and raw_title:
+                            # 字幕が取れなかった場合：動画タイトルを日本語に翻訳して補完
                             translated_title = raw_title
                             try:
                                 res = client.chat.completions.create(
@@ -164,9 +209,11 @@ def main():
 
                             item["title"] = translated_title
                             item["content"] = f"{translated_title}\n{target_url}"
+                            meta["ai_skipped_reason"] = "youtube_title_fallback"
+                    else:
+                        meta["ai_skipped_reason"] = "youtube_manual_summary"
 
                     meta["ai_processed"] = True
-                    meta["ai_skipped_reason"] = "youtube_manual_summary"
                     item["meta"] = meta
                     updated += 1
                     continue
