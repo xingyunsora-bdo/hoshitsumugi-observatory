@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests openai beautifulsoup4
+        run: pip install requests openai beautifulsoup4 youtube-transcript-api
 
       - name: Fetch Discord messages
         env:
