@@ -161,9 +161,23 @@ def main():
                 "quotes": prev.get("quotes", []),
             }
 
-    sorted_records = sorted(records_by_id.values(), key=lambda x: x["timestamp"], reverse=True)
+    # 削除された投稿は消さずに hidden: True を付与（現存する投稿は False）
+    all_records = []
+    for rec in records_by_id.values():
+        cat = rec.get("category", "")
+        if rec.get("source") == "discord" and cat in active_ids_by_category:
+            if str(rec["id"]) not in active_ids_by_category[cat]:
+                if not rec.get("hidden"):
+                    print(f"非表示化: [{cat}] {rec['id']}")
+                rec["hidden"] = True
+            else:
+                rec["hidden"] = False
+        all_records.append(rec)
+
+    # 新しい順に並び替えて保存
+    all_records.sort(key=lambda x: x.get("timestamp", ""), reverse=True)
     with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(sorted_records, f, ensure_ascii=False, indent=2)
+        json.dump(all_records, f, ensure_ascii=False, indent=2)
 
     print(f"保存完了: 合計 {len(sorted_records)} 件")
 
