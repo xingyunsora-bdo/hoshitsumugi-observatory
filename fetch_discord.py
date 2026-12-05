@@ -100,7 +100,7 @@ def main():
         if not channel_id:
             continue
         try:
-            messages = fetch_all_messages(channel_id, headers)
+            messages = fetch_all_messages(channel_id, HEADERS)
         except Exception as e:
             print(f"取得エラー ({category}): {e} ※既存データを保護します")
             continue
