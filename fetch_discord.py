@@ -45,12 +45,31 @@ def download_image(url, msg_id, index, filename):
     return f"images/{local_name}"
 
 
-def fetch_messages(channel_id, limit=100):
-    url = f"https://discord.com/api/v10/channels/{channel_id}/messages"
-    res = requests.get(url, headers=HEADERS, params={"limit": limit}, timeout=30)
-    res.raise_for_status()
-    return res.json()
+def fetch_all_messages(channel_id, headers):
+    """チャンネル内の全メッセージをページネーションで取得する"""
+    all_messages = []
+    before = None
 
+    while True:
+        params = {"limit": 100}
+        if before:
+            params["before"] = before
+
+        url = f"https://discord.com/api/v10/channels/{channel_id}/messages"
+        res = requests.get(url, headers=headers, params=params, timeout=20)
+        res.raise_for_status()
+        batch = res.json()
+
+        if not batch:
+            break
+
+        all_messages.extend(batch)
+        if len(batch) < 100:
+            break
+
+        before = batch[-1]["id"]
+
+    return all_messages
 
 def extract_urls(text):
     return list(dict.fromkeys(URL_PATTERN.findall(text or "")))
@@ -74,13 +93,25 @@ def main():
     existing = load_existing_data()
     records_by_id = {item["id"]: item for item in existing}
 
+    # チャンネルごとに「現在Discord上に残っているID」を記録
+    active_ids_by_category = {}
+
     for category, channel_id in CHANNELS.items():
-        if not channel_id or not channel_id.isdigit():
-            print(f"スキップ（ID未設定）: {category}")
+        if not channel_id:
+            continue
+        try:
+            messages = fetch_all_messages(channel_id, headers)
+        except Exception as e:
+            print(f"取得エラー ({category}): {e} ※既存データを保護します")
             continue
 
-        messages = fetch_messages(channel_id)
+        # 取得に成功したチャンネルだけ、現存IDセットを確定させる
+        active_ids_by_category[category] = {str(m["id"]) for m in messages}
+
         for msg in messages:
+            msg_id = str(msg["id"])
+            prev = records_by_id.get(msg_id, {})
+            # ここから下は既存のレコード作成・マージ処理をそのまま維持
             if msg.get("author", {}).get("bot"):
                 continue
 
