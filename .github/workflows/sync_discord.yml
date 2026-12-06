@@ -26,6 +26,10 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: python fetch_discord.py
 
+      - name: Fetch BDO official updates
+        continue-on-error: true
+        run: python fetch_bdo_updates.py
+
       - name: Enrich URLs with AI (gpt-6-luna)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
