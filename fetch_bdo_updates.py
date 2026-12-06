@@ -153,7 +153,7 @@ def build_pending_record(board_no: str, title: str, url: str, pub_dt: datetime) 
     return {
         "id": f"bdo_update_{board_no}",
         "source": DEFAULT_SOURCE,
-        "category": "有益情報・資料",
+        "category": "公式アップデート",
         "title": title,
         "author": DEFAULT_AUTHOR,
         "timestamp": timestamp,
