@@ -1,5 +1,37 @@
 [
   {
+    "id": "1579113666832375922",
+    "source": "discord",
+    "category": "所感・観測メモ",
+    "title": "",
+    "author": "シュシィ/アリス",
+    "timestamp": "2026-12-06T12:33:56.686000+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://bdoclasshub.com/index.html#classes"
+    ],
+    "reactions": [
+      "👍"
+    ],
+    "content": "色んな職の使い方とかの案内所\nhttps://bdoclasshub.com/index.html#classes",
+    "images": [],
+    "sections": [],
+    "meta": {
+      "ai_processed": true,
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [
+      {
+        "url": "https://bdoclasshub.com/index.html#classes",
+        "title": "BDOクラスハブ｜コンボガイドとクラス診断",
+        "excerpt": "各クラスをメインで使う熟練者が執筆したクラスガイド。各クラスのコンボを学べます。\n自分のプレイスタイルに合うクラスが分からない場合は、クラス診断を利用できます。\nクラスを選ぶと、そのクラスのガイドを確認できます。"
+      }
+    ],
+    "hidden": false
+  },
+  {
     "id": "1578772943054438461",
     "source": "discord",
     "category": "有益情報・資料",
