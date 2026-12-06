@@ -192,7 +192,16 @@ def main():
                 break
 
             print(f"\n一覧ページ {page} を確認中...")
-            resp = safe_get(session, LIST_URL, params={"_categoryNo": CATEGORY_NO, "Page": page})
+            resp = safe_get(
+                session,
+                LIST_URL,
+                params={
+                    "_categoryNo": CATEGORY_NO,
+                    "_pageNo": page,
+                    "_searchType": "2",
+                    "_checkDisplayDate": "True",
+                },
+            )
             entries = extract_list_entries(resp.text)
 
             if not entries:
