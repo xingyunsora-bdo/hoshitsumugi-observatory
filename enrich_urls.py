@@ -140,7 +140,7 @@ def main():
             break
 
         category = item.get("category", "")
-        if category not in ("有益情報・資料", "所感・観測メモ"):
+        if category not in ("有益情報・資料", "所感・観測メモ", "公式アップデート"):
             continue
 
         urls = item.get("urls", [])
@@ -151,7 +151,7 @@ def main():
         print(f"AI処理開始: [{category}] {item['id']}")
 
         try:
-            if category == "有益情報・資料":
+            if category in ("有益情報・資料", "公式アップデート"):
                 target_url = urls[0]
 
                 # YouTubeリンクの特別処理
