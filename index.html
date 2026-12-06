@@ -17,6 +17,7 @@
       --tag-info: #4da3ff;
       --tag-memo: #9b87f5;
       --tag-log: #52c99b;
+      --tag-update: #f59e0b;
     }
 
     * { box-sizing: border-box; }
@@ -170,6 +171,7 @@
     .badge-info { color: var(--tag-info); border: 1px solid rgba(77, 163, 255, 0.4); }
     .badge-memo { color: var(--tag-memo); border: 1px solid rgba(155, 135, 245, 0.4); }
     .badge-log  { color: var(--tag-log);  border: 1px solid rgba(82, 201, 155, 0.4); }
+    .badge-update { color: var(--tag-update); border: 1px solid rgba(245, 158, 11, 0.4); }
 
     .card-date {
       color: var(--text-muted);
@@ -360,7 +362,7 @@
   </div>
 
   <script>
-    const CATEGORIES = ["すべて", "有益情報・資料", "所感・観測メモ", "活動ログ・時給"];
+    const CATEGORIES = ["すべて", "有益情報・資料", "公式アップデート", "所感・観測メモ", "活動ログ・時給"];
     const COLLAPSE_CHARS = 350;
     const COLLAPSE_LINES = 8;
 
@@ -425,6 +427,7 @@
 
     function getBadgeClass(category) {
       if (category === "有益情報・資料") return "badge-info";
+      if (category === "公式アップデート") return "badge-update";
       if (category === "所感・観測メモ") return "badge-memo";
       if (category === "活動ログ・時給") return "badge-log";
       return "";
