@@ -320,6 +320,20 @@
       cursor: zoom-in;
     }
 
+    /* 衣装見本用（全身スクショが見切れないギャラリー表示） */
+    .card-images.costume-gallery {
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .card-images.costume-gallery img {
+      height: 300px;
+      max-height: 300px;
+      object-fit: contain;
+      background: var(--surface-sub);
+      padding: 4px;
+    }
+
     .empty-state {
       text-align: center;
       color: var(--text-muted);
@@ -364,11 +378,19 @@
       padding: 10px 14px;
     }
 
+    .quote-card.quote-pearl {
+      border-left-color: var(--tag-pearl);
+    }
+
     .quote-title {
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--tag-memo);
       margin-bottom: 4px;
+    }
+
+    .quote-card.quote-pearl .quote-title {
+      color: var(--tag-pearl);
     }
 
     .quote-excerpt {
@@ -448,35 +470,49 @@
     }
 
     // パール商店およびサブ種別（新衣装・アバター等）を自動判定
-    // パール商店およびサブ種別（新衣装・アバター等）を自動判定
+    // 「所感・観測メモ」に貼られた本文・引用カード(quotes)からも自動振り分け
     function getPearlInfo(item) {
       const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
       const secText = Array.isArray(item.sections)
         ? item.sections.map(s => `${s.heading || ""} ${s.body || ""}`).join(" ")
         : "";
+      const quoteTitles = Array.isArray(item.quotes)
+        ? item.quotes.map(q => `${q.title || ""}`).join(" ")
+        : "";
+      const quoteAll = Array.isArray(item.quotes)
+        ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""} ${q.url || ""}`).join(" ")
+        : "";
+
       const titleAndTags = `${item.title || ""} ${tagText}`;
-      const fullText = `${titleAndTags} ${item.content || ""} ${secText}`;
+      const fullText = `${titleAndTags} ${item.content || ""} ${secText} ${quoteAll}`;
 
       // 明示的に「パール商店」カテゴリ、または #パール商店 タグがある場合
       const explicitPearl = item.category === "パール商店" || /#?パール商店/.test(tagText);
 
-      // 公式アップデートまとめ・活動ログ・観測メモは原則除外（明示タグがある場合のみ許可）
-      const excludedCats = ["公式アップデート", "活動ログ・時給", "所感・観測メモ"];
+      // 公式アップデートまとめ・活動ログは誤爆防止のため原則除外（明示タグがある場合のみ許可）
+      const excludedCats = ["公式アップデート", "活動ログ・時給"];
       if (!explicitPearl && excludedCats.includes(item.category)) {
         return { isPearl: false, sub: null, subLabel: "" };
       }
 
-      // パール商店の告知記事かどうかの判定（ゲーム内製作衣装の「新衣装」では誤爆しない条件）
-      const isPearl = explicitPearl
+      // 「所感・観測メモ」の場合は本文または引用タイトル・抜粋のキーワードから判定
+      const isMemoPearl = item.category === "所感・観測メモ" && (
+        /パール商店|パール商品|\[新衣装\]|新衣装|衣装箱|衣装セット|アバター|パール箱|マイレージ商店/.test(`${titleAndTags} ${item.content || ""} ${quoteTitles}`)
+        || /パール商店|新衣装|アバター/.test(quoteAll)
+      );
+
+      // 通常カテゴリ（有益情報・資料など）の判定
+      const isGeneralPearl = explicitPearl
+        || isMemoPearl
         || /パール商店|パール商品|パール箱|マイレージ商店|アバター/.test(titleAndTags)
         || /パール商店|パール商品/.test(item.content || "");
 
-      if (!isPearl) {
+      if (!isGeneralPearl) {
         return { isPearl: false, sub: null, subLabel: "" };
       }
 
       // パール商店記事と確定した中でのサブ分類
-      if (/新衣装|衣装箱|衣装セット|衣装|アバター|武器衣装|外見|下着/.test(fullText)) {
+      if (/\[新衣装\]|新衣装|衣装箱|衣装セット|衣装|アバター|武器衣装|外見|下着/.test(fullText)) {
         return { isPearl: true, sub: "costume", subLabel: "新衣装・アバター" };
       }
 
@@ -487,7 +523,6 @@
       return { isPearl: true, sub: "other", subLabel: "便利・ペット・その他" };
     }
 
-    // URLリンク化とキーワードハイライトを安全に両立
     function formatText(text, keywords) {
       const raw = String(text || "");
       const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -542,14 +577,13 @@
         ? item.sections.map(s => `${s.heading || ""} ${s.body || ""}`).join(" ")
         : "";
       const quoteText = Array.isArray(item.quotes)
-        ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""}`).join(" ")
+        ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""} ${q.url || ""}`).join(" ")
         : "";
       const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
       const pearlLabel = item._pearl && item._pearl.isPearl ? `パール商店 ${item._pearl.subLabel}` : "";
       return `${item.category || ""} ${pearlLabel} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText} ${quoteText}`.toLowerCase();
     }
 
-    // セクション構造の描画（通常時＆検索時）
     function renderSectionsBody(item, keywords) {
       const sections = item.sections || [];
       const fullHtml = sections.map(sec => `
@@ -610,7 +644,6 @@
       return { shortHtml: fullHtml, fullHtml, collapsible: false };
     }
 
-    // 通常のcontentテキストの描画（通常時＆検索時）
     function renderContentBody(item, keywords) {
       const content = item.content || "";
       const fullHtml = `<div class="card-content">${formatText(content, keywords)}</div>`;
@@ -760,18 +793,29 @@
           ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
           : "";
 
+        const isCostume = item._pearl && item._pearl.sub === "costume";
+        const galleryClass = isCostume ? "card-images costume-gallery" : "card-images";
+
         const quotesHtml = (Array.isArray(item.quotes) && item.quotes.length > 0)
-          ? `<div class="quote-list">${item.quotes.map(q => `
-              <blockquote class="quote-card" style="margin:0;">
-                <div class="quote-title">引用：${formatText(q.title || "参照記事", keywords)}</div>
-                <div class="quote-excerpt">${formatText(q.excerpt || "", keywords)}</div>
-                ${q.url ? `<a class="quote-link" href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(q.url)}</a>` : ""}
-              </blockquote>
-            `).join("")}</div>`
+          ? `<div class="quote-list">${item.quotes.map(q => {
+              const qImages = (Array.isArray(q.images) && q.images.length > 0)
+                ? `<div class="${galleryClass}">${q.images.map(src =>
+                    `<img src="${escapeHtml(src)}" loading="lazy" alt="引用見本画像" onclick="openModal('${escapeHtml(src)}')" />`
+                  ).join("")}</div>`
+                : "";
+              return `
+                <blockquote class="quote-card ${item._pearl.isPearl ? "quote-pearl" : ""}" style="margin:0;">
+                  <div class="quote-title">引用：${formatText(q.title || "参照記事", keywords)}</div>
+                  <div class="quote-excerpt">${formatText(q.excerpt || "", keywords)}</div>
+                  ${q.url ? `<a class="quote-link" href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(q.url)}</a>` : ""}
+                  ${qImages}
+                </blockquote>
+              `;
+            }).join("")}</div>`
           : "";
 
         const imagesHtml = (item.images && item.images.length > 0)
-          ? `<div class="card-images">${item.images.map(src =>
+          ? `<div class="${galleryClass}">${item.images.map(src =>
               `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
             ).join("")}</div>`
           : "";
