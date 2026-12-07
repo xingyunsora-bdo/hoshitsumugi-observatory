@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests openai beautifulsoup4 youtube-transcript-api
+        run: pip install requests openai beautifulsoup4 youtube-transcript-api pillow
 
       - name: Fetch Discord messages
         env:
@@ -35,6 +35,10 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-6-luna
         run: python enrich_urls.py
+
+      - name: Fetch BDO new costumes
+        continue-on-error: true
+        run: python auto_fetch_costumes.py
 
       - name: Commit and push changes
         run: |
