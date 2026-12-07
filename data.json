@@ -1,82 +1,35 @@
 [
   {
-    "id": "costume_26219",
+    "id": "costume_25939",
     "category": "パール商店",
-    "title": "[新衣装] アウレオン 新衣装「アウレオン」2026年11月19日(木)発売予定！ パール商店 2026.11.16 (UTC+9)",
+    "title": "[夏の新衣装] ライフガード 新衣装「ライフガード」2026年7月30日(木)発売予定！ パール商店 2026.07.26 (UTC+9)",
     "author": "自動観測システム",
-    "timestamp": "2026-12-08T08:07:15+09:00",
+    "timestamp": "2026-12-08T08:08:00+09:00",
     "tags": [
       "#パール商店",
       "#新衣装",
       "#アバター"
     ],
-    "content": "・販売期間：2026年11月19日(木)\n・対象クラス：全クラス\n#パール商店 #新衣装",
+    "content": "・販売期間：2026年7月30日(木)\n・対象クラス：全クラス\n#パール商店 #新衣装",
     "quotes": [
       {
-        "title": "[新衣装] アウレオン 新衣装「アウレオン」2026年11月19日(木)発売予定！ パール商店 2026.11.16 (UTC+9)",
+        "title": "[夏の新衣装] ライフガード 新衣装「ライフガード」2026年7月30日(木)発売予定！ パール商店 2026.07.26 (UTC+9)",
         "excerpt": "全体\nゲーム紹介\nゲーム紹介\nゲームの特徴\nクラス紹介\n冒険者ガイド",
-        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=26219",
+        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=25939",
         "images": []
       }
     ],
     "images": [
-      "images/costumes/costume_e78c41c847_02.webp"
-    ],
-    "hidden": false
-  },
-  {
-    "id": "costume_26126",
-    "category": "パール商店",
-    "title": "[新衣装] ハウリン 新衣装「ハウリン」2026年10月15日(木)発売予定！ パール商店 2026.10.08 (UTC+9)",
-    "author": "自動観測システム",
-    "timestamp": "2026-12-08T08:07:20+09:00",
-    "tags": [
-      "#パール商店",
-      "#新衣装",
-      "#アバター"
-    ],
-    "content": "・販売期間：2026年10月15日(木)\n・対象クラス：全クラス\n#パール商店 #新衣装",
-    "quotes": [
-      {
-        "title": "[新衣装] ハウリン 新衣装「ハウリン」2026年10月15日(木)発売予定！ パール商店 2026.10.08 (UTC+9)",
-        "excerpt": "全体\nゲーム紹介\nゲーム紹介\nゲームの特徴\nクラス紹介\n冒険者ガイド",
-        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=26126",
-        "images": []
-      }
-    ],
-    "images": [
-      "images/costumes/costume_51192b626a_02.webp"
-    ],
-    "hidden": false
-  },
-  {
-    "id": "costume_26088",
-    "category": "パール商店",
-    "title": "[新衣装] ネイドラ 新衣装「ネイドラ」2026年9月23日(水)発売予定！ パール商店 2026.09.21 (UTC+9)",
-    "author": "自動観測システム",
-    "timestamp": "2026-12-08T08:07:31+09:00",
-    "tags": [
-      "#パール商店",
-      "#新衣装",
-      "#アバター"
-    ],
-    "content": "・販売期間：2026年9月23日(水)\n・対象クラス：全クラス\n#パール商店 #新衣装",
-    "quotes": [
-      {
-        "title": "[新衣装] ネイドラ 新衣装「ネイドラ」2026年9月23日(水)発売予定！ パール商店 2026.09.21 (UTC+9)",
-        "excerpt": "全体\nゲーム紹介\nゲーム紹介\nゲームの特徴\nクラス紹介\n冒険者ガイド",
-        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=26088",
-        "images": []
-      }
-    ],
-    "images": [
-      "images/costumes/costume_d27dce0693_01.webp",
-      "images/costumes/costume_d27dce0693_02.webp",
-      "images/costumes/costume_d27dce0693_03.webp",
-      "images/costumes/costume_d27dce0693_04.webp",
-      "images/costumes/costume_d27dce0693_05.webp",
-      "images/costumes/costume_d27dce0693_06.webp",
-      "images/costumes/costume_d27dce0693_07.webp"
+      "images/costumes/costume_10b950b9d3_01.webp",
+      "images/costumes/costume_10b950b9d3_02.webp",
+      "images/costumes/costume_10b950b9d3_03.webp",
+      "images/costumes/costume_10b950b9d3_04.webp",
+      "images/costumes/costume_10b950b9d3_05.webp",
+      "images/costumes/costume_10b950b9d3_06.webp",
+      "images/costumes/costume_10b950b9d3_07.webp",
+      "images/costumes/costume_10b950b9d3_08.webp",
+      "images/costumes/costume_10b950b9d3_09.webp",
+      "images/costumes/costume_10b950b9d3_10.webp"
     ],
     "hidden": false
   },
@@ -117,36 +70,83 @@
     "hidden": false
   },
   {
-    "id": "costume_25939",
+    "id": "costume_26088",
     "category": "パール商店",
-    "title": "[夏の新衣装] ライフガード 新衣装「ライフガード」2026年7月30日(木)発売予定！ パール商店 2026.07.26 (UTC+9)",
+    "title": "[新衣装] ネイドラ 新衣装「ネイドラ」2026年9月23日(水)発売予定！ パール商店 2026.09.21 (UTC+9)",
     "author": "自動観測システム",
-    "timestamp": "2026-12-08T08:08:00+09:00",
+    "timestamp": "2026-12-08T08:07:31+09:00",
     "tags": [
       "#パール商店",
       "#新衣装",
       "#アバター"
     ],
-    "content": "・販売期間：2026年7月30日(木)\n・対象クラス：全クラス\n#パール商店 #新衣装",
+    "content": "・販売期間：2026年9月23日(水)\n・対象クラス：全クラス\n#パール商店 #新衣装",
     "quotes": [
       {
-        "title": "[夏の新衣装] ライフガード 新衣装「ライフガード」2026年7月30日(木)発売予定！ パール商店 2026.07.26 (UTC+9)",
+        "title": "[新衣装] ネイドラ 新衣装「ネイドラ」2026年9月23日(水)発売予定！ パール商店 2026.09.21 (UTC+9)",
         "excerpt": "全体\nゲーム紹介\nゲーム紹介\nゲームの特徴\nクラス紹介\n冒険者ガイド",
-        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=25939",
+        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=26088",
         "images": []
       }
     ],
     "images": [
-      "images/costumes/costume_10b950b9d3_01.webp",
-      "images/costumes/costume_10b950b9d3_02.webp",
-      "images/costumes/costume_10b950b9d3_03.webp",
-      "images/costumes/costume_10b950b9d3_04.webp",
-      "images/costumes/costume_10b950b9d3_05.webp",
-      "images/costumes/costume_10b950b9d3_06.webp",
-      "images/costumes/costume_10b950b9d3_07.webp",
-      "images/costumes/costume_10b950b9d3_08.webp",
-      "images/costumes/costume_10b950b9d3_09.webp",
-      "images/costumes/costume_10b950b9d3_10.webp"
+      "images/costumes/costume_d27dce0693_01.webp",
+      "images/costumes/costume_d27dce0693_02.webp",
+      "images/costumes/costume_d27dce0693_03.webp",
+      "images/costumes/costume_d27dce0693_04.webp",
+      "images/costumes/costume_d27dce0693_05.webp",
+      "images/costumes/costume_d27dce0693_06.webp",
+      "images/costumes/costume_d27dce0693_07.webp"
+    ],
+    "hidden": false
+  },
+  {
+    "id": "costume_26126",
+    "category": "パール商店",
+    "title": "[新衣装] ハウリン 新衣装「ハウリン」2026年10月15日(木)発売予定！ パール商店 2026.10.08 (UTC+9)",
+    "author": "自動観測システム",
+    "timestamp": "2026-12-08T08:07:20+09:00",
+    "tags": [
+      "#パール商店",
+      "#新衣装",
+      "#アバター"
+    ],
+    "content": "・販売期間：2026年10月15日(木)\n・対象クラス：全クラス\n#パール商店 #新衣装",
+    "quotes": [
+      {
+        "title": "[新衣装] ハウリン 新衣装「ハウリン」2026年10月15日(木)発売予定！ パール商店 2026.10.08 (UTC+9)",
+        "excerpt": "全体\nゲーム紹介\nゲーム紹介\nゲームの特徴\nクラス紹介\n冒険者ガイド",
+        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=26126",
+        "images": []
+      }
+    ],
+    "images": [
+      "images/costumes/costume_51192b626a_02.webp"
+    ],
+    "hidden": false
+  },
+  {
+    "id": "costume_26219",
+    "category": "パール商店",
+    "title": "[新衣装] アウレオン 新衣装「アウレオン」2026年11月19日(木)発売予定！ パール商店 2026.11.16 (UTC+9)",
+    "author": "自動観測システム",
+    "timestamp": "2026-12-08T08:07:15+09:00",
+    "tags": [
+      "#パール商店",
+      "#新衣装",
+      "#アバター"
+    ],
+    "content": "・販売期間：2026年11月19日(木)\n・対象クラス：全クラス\n#パール商店 #新衣装",
+    "quotes": [
+      {
+        "title": "[新衣装] アウレオン 新衣装「アウレオン」2026年11月19日(木)発売予定！ パール商店 2026.11.16 (UTC+9)",
+        "excerpt": "全体\nゲーム紹介\nゲーム紹介\nゲームの特徴\nクラス紹介\n冒険者ガイド",
+        "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=26219",
+        "images": []
+      }
+    ],
+    "images": [
+      "images/costumes/costume_e78c41c847_02.webp"
     ],
     "hidden": false
   },
