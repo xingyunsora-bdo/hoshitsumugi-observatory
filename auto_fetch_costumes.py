@@ -15,10 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data.json"
 COSTUME_IMG_DIR = BASE_DIR / "images" / "costumes"
 
-# 黒い砂漠 公式サイト お知らせ一覧（boardType=4: パール商店 / boardType=0: 全体）
+# 黒い砂漠 公式サイト お知らせ一覧（_categoryNo=5: パール商店 / _categoryNo=0: 全体）
 NOTICE_LIST_URLS = [
-    "https://www.jp.playblackdesert.com/ja-JP/News/Notice?boardType=4",
-    "https://www.jp.playblackdesert.com/ja-JP/News/Notice?boardType=0",
+    "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice?_categoryNo=5",
+    "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice?_categoryNo=0",
 ]
 
 HEADERS = {
@@ -35,6 +35,7 @@ MAX_DIMENSION = 1280
 MAX_IMAGES_PER_ARTICLE = 15
 
 TITLE_TARGET_PATTERN = re.compile(r"\[新衣装\]|新衣装")
+TITLE_EXCLUDE_PATTERN = re.compile(r"スクリーンショットイベント|当選者|\[GMノート\]|命名コメント")
 SKIP_IMG_PATTERN = re.compile(
     r"(logo|icon|btn|button|sns|facebook|twitter|youtube|discord|banner_common|footer|header|spacer|blank)",
     re.IGNORECASE,
@@ -44,19 +45,23 @@ JST = timezone(timedelta(hours=9))
 
 
 def extract_board_no(url: str) -> str:
-    """URLから記事固有の boardNo を抽出する"""
+    """URLから記事固有の _boardNo（または boardNo）を抽出する"""
     parsed = urlparse(url)
     qs = parse_qs(parsed.query)
-    if "boardNo" in qs and qs["boardNo"]:
-        return qs["boardNo"][0]
-    m = re.search(r"boardNo=(\d+)", url)
+    for key in ("_boardNo", "boardNo"):
+        if key in qs and qs[key]:
+            return qs[key][0]
+    m = re.search(r"_?boardNo=(\d+)", url, re.IGNORECASE)
     return m.group(1) if m else url
 
 
 def collect_existing_ids(records: list[dict]) -> set[str]:
-    """data.json 内にすでに登録されている記事の boardNo / URL を収集"""
+    """data.json 内にすでに登録されている記事の _boardNo / URL を収集"""
     existing = set()
     for rec in records:
+        rec_id = str(rec.get("id") or "")
+        if rec_id.startswith("costume_"):
+            existing.add(rec_id.replace("costume_", "", 1))
         for q in rec.get("quotes") or []:
             u = (q.get("url") or "").strip()
             if u:
@@ -69,7 +74,7 @@ def collect_existing_ids(records: list[dict]) -> set[str]:
 
 
 def fetch_new_costume_links() -> list[dict]:
-    """公式サイトのお知らせ一覧から [新衣装] 記事のタイトルとURLを収集する"""
+    """公式サイトのお知らせ一覧（_categoryNo=5）から [新衣装] 記事のタイトルとURLを収集する"""
     found = []
     seen_boards = set()
 
@@ -84,11 +89,14 @@ def fetch_new_costume_links() -> list[dict]:
         soup = BeautifulSoup(resp.text, "html.parser")
         for a in soup.find_all("a", href=True):
             href = a["href"].strip()
-            if "Notice/Detail" not in href and "boardNo=" not in href:
+            href_lower = href.lower()
+            if "notice/detail" not in href_lower or "boardno=" not in href_lower:
                 continue
 
             title_text = " ".join(a.get_text(" ", strip=True).split())
             if not title_text or not TITLE_TARGET_PATTERN.search(title_text):
+                continue
+            if TITLE_EXCLUDE_PATTERN.search(title_text):
                 continue
 
             full_url = urljoin(list_url, href)
@@ -99,6 +107,7 @@ def fetch_new_costume_links() -> list[dict]:
             seen_boards.add(board_no)
             found.append({"title": title_text, "url": full_url, "board_no": board_no})
 
+        print(f"[一覧確認] {list_url} -> {len(found)} 件の [新衣装] 記事を検出")
         if found:
             break
 
@@ -115,16 +124,14 @@ def parse_costume_summary(body_soup: BeautifulSoup) -> tuple[str, str]:
     full_text = "\n".join(lines)
 
     notes = []
-    # 販売期間の抽出
     period_match = re.search(
-        r"(販売期間|販売日程)[：:\s]*([^\n]+(?:\n[^\n]*\d{4}年[^\n]+)?)",
+        r"(販売期間|販売日程|発売予定日)[：:\s]*([^\n]+(?:\n[^\n]*\d{4}年[^\n]+)?)",
         full_text,
     )
     if period_match:
         period_val = " ".join(period_match.group(2).split())
         notes.append(f"・販売期間：{period_val[:90]}")
 
-    # 対象クラスの抽出
     class_match = re.search(
         r"(対象クラス|着用可能クラス|発売クラス)[：:\s]*([^\n]+)",
         full_text,
@@ -140,6 +147,54 @@ def parse_costume_summary(body_soup: BeautifulSoup) -> tuple[str, str]:
     summary_text = "\n".join(notes) + "\n#パール商店 #新衣装"
     excerpt_text = "\n".join(lines[:6])[:260]
     return summary_text, excerpt_text
+
+
+def extract_costume_image_urls(soup: BeautifulSoup, page_url: str) -> list[str]:
+    """記事内の着用見本画像URLを重複なく抽出する（pearlcdnの高画質画像を優先）"""
+    container = (
+        soup.select_one(".view_detail, .board_view, .news_view, .article_content, article")
+        or soup.body
+    )
+    if not container:
+        return []
+
+    pearlcdn_urls = []
+    fallback_urls = []
+    seen_keys = set()
+
+    def register(raw_url: str, target_list: list[str]):
+        if not raw_url or raw_url.startswith("data:") or SKIP_IMG_PATTERN.search(raw_url):
+            return
+        full_url = urljoin(page_url, raw_url)
+        parsed = urlparse(full_url)
+        if parsed.scheme not in ("http", "https"):
+            return
+        # 同じファイル名の重複（拡大リンクとサムネイルの二重取得）を防止
+        dedup_key = Path(parsed.path).name.lower() or full_url
+        if dedup_key in seen_keys:
+            return
+        seen_keys.add(dedup_key)
+        target_list.append(full_url)
+
+    # 1. 拡大リンク(<a href>)と<img>から pearlcdn のニュース画像を優先抽出
+    for a in container.find_all("a", href=True):
+        href = a["href"].strip()
+        if "pearlcdn.com" in href and "/upload/news/" in href.lower():
+            register(href, pearlcdn_urls)
+
+    for img in container.find_all("img"):
+        raw_src = (
+            img.get("data-original")
+            or img.get("data-src")
+            or img.get("src")
+            or ""
+        ).strip()
+        if "pearlcdn.com" in raw_src and "/upload/news/" in raw_src.lower():
+            register(raw_src, pearlcdn_urls)
+        else:
+            register(raw_src, fallback_urls)
+
+    return pearlcdn_urls if pearlcdn_urls else fallback_urls
 
 
 def download_and_format_image(img_url: str, save_stem: str) -> str | None:
@@ -182,39 +237,19 @@ def scrape_costume_article(article: dict) -> dict | None:
 
     soup = BeautifulSoup(resp.text, "html.parser")
     body = (
-        soup.select_one(".view_detail")
-        or soup.select_one(".board_view")
-        or soup.select_one(".news_view")
-        or soup.select_one("article")
+        soup.select_one(".view_detail, .board_view, .news_view, .article_content, article")
         or soup.body
     )
     if not body:
         return None
 
-    # 記事タイトルの取得（一覧より正確なタイトルがあれば上書き）
     title_el = soup.select_one(".view_title, .board_title, h1, h2")
     title = " ".join(title_el.get_text(" ", strip=True).split()) if title_el else article["title"]
     if not TITLE_TARGET_PATTERN.search(title):
         title = article["title"]
 
     summary_text, excerpt_text = parse_costume_summary(body)
-
-    # 本文内の画像URLを抽出
-    candidate_urls = []
-    seen_urls = set()
-    for img in body.find_all("img"):
-        raw_src = (
-            img.get("data-original")
-            or img.get("data-src")
-            or img.get("src")
-            or ""
-        ).strip()
-        if not raw_src or raw_src.startswith("data:") or SKIP_IMG_PATTERN.search(raw_src):
-            continue
-        full_img_url = urljoin(url, raw_src)
-        if urlparse(full_img_url).scheme in ("http", "https") and full_img_url not in seen_urls:
-            seen_urls.add(full_img_url)
-            candidate_urls.append(full_img_url)
+    candidate_urls = extract_costume_image_urls(soup, url)
 
     board_hash = hashlib.sha1(article["board_no"].encode("utf-8")).hexdigest()[:10]
     saved_images = []
@@ -239,7 +274,7 @@ def scrape_costume_article(article: dict) -> dict | None:
                 "title": title,
                 "excerpt": excerpt_text,
                 "url": url,
-                "images": [],  # ギャラリー重複防止のため本体 images 側に集約
+                "images": [],
             }
         ],
         "images": saved_images,
