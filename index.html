@@ -18,6 +18,7 @@
       --tag-memo: #9b87f5;
       --tag-log: #52c99b;
       --tag-update: #f59e0b;
+      --tag-pearl: #f472b6;
     }
 
     * { box-sizing: border-box; }
@@ -130,6 +131,50 @@
       font-weight: 700;
     }
 
+    .tab-btn.pearl-tab.active {
+      background: var(--tag-pearl);
+      border-color: var(--tag-pearl);
+      color: #111524;
+    }
+
+    /* パール商店選択時のサブ絞り込みバー */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(44, 54, 90, 0.8);
+    }
+
+    .sub-tabs.hidden {
+      display: none;
+    }
+
+    .sub-btn {
+      white-space: nowrap;
+      padding: 4px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      background: var(--surface-sub);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .sub-btn.active {
+      background: rgba(244, 114, 182, 0.22);
+      border-color: var(--tag-pearl);
+      color: #fbcfe8;
+      font-weight: 700;
+    }
+
     main {
       padding: 18px 16px 48px;
     }
@@ -152,6 +197,13 @@
       font-size: 0.82rem;
     }
 
+    .badge-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .card-title {
       margin: 0 0 10px 0;
       font-size: 1.05rem;
@@ -168,10 +220,11 @@
       background: rgba(255, 255, 255, 0.08);
     }
 
-    .badge-info { color: var(--tag-info); border: 1px solid rgba(77, 163, 255, 0.4); }
-    .badge-memo { color: var(--tag-memo); border: 1px solid rgba(155, 135, 245, 0.4); }
-    .badge-log  { color: var(--tag-log);  border: 1px solid rgba(82, 201, 155, 0.4); }
+    .badge-info   { color: var(--tag-info);   border: 1px solid rgba(77, 163, 255, 0.4); }
+    .badge-memo   { color: var(--tag-memo);   border: 1px solid rgba(155, 135, 245, 0.4); }
+    .badge-log    { color: var(--tag-log);    border: 1px solid rgba(82, 201, 155, 0.4); }
     .badge-update { color: var(--tag-update); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-pearl  { color: var(--tag-pearl);  border: 1px solid rgba(244, 114, 182, 0.45); background: rgba(244, 114, 182, 0.08); }
 
     .card-date {
       color: var(--text-muted);
@@ -294,6 +347,7 @@
       border-radius: 8px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
     }
+
     /* 引用カード（#所感・観測メモ用） */
     .quote-list {
       margin-top: 12px;
@@ -352,6 +406,7 @@
         </select>
       </div>
       <div class="tabs" id="categoryTabs"></div>
+      <div class="sub-tabs hidden" id="pearlSubTabs"></div>
     </div>
   </header>
 
@@ -362,26 +417,63 @@
   </div>
 
   <script>
-    const CATEGORIES = ["すべて", "有益情報・資料", "公式アップデート", "所感・観測メモ", "活動ログ・時給"];
+    const CATEGORIES = ["すべて", "パール商店", "有益情報・資料", "公式アップデート", "所感・観測メモ", "活動ログ・時給"];
+    const PEARL_SUBS = [
+      { key: "all", label: "すべて" },
+      { key: "costume", label: "新衣装・アバター" },
+      { key: "sale", label: "セール・パッケージ" },
+      { key: "other", label: "便利・ペット・その他" }
+    ];
+
     const COLLAPSE_CHARS = 350;
     const COLLAPSE_LINES = 8;
 
     let allRecords = [];
     let activeCategory = "すべて";
+    let activePearlSub = "all";
 
     function escapeHtml(str) {
       const map = {
-        "&": "\x26amp;",
-        "<": "\x26lt;",
-        ">": "\x26gt;",
-        '"': "\x26quot;",
-        "'": "\x26#039;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
       };
       return String(str == null ? "" : str).replace(/[&<>"']/g, m => map[m]);
     }
 
     function escapeRegExp(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    // パール商店およびサブ種別（新衣装・アバター等）を自動判定
+    function getPearlInfo(item) {
+      const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+      const secHeadings = Array.isArray(item.sections)
+        ? item.sections.map(s => s.heading || "").join(" ")
+        : "";
+      const primaryText = `${item.category || ""} ${item.title || ""} ${tagText} ${secHeadings}`;
+      const fullText = `${primaryText} ${item.content || ""}`;
+
+      const isPearl = item.category === "パール商店"
+        || /パール商店|パール商品|新衣装|衣装箱|衣装セット|アバター|パール箱|マイレージ商店/.test(primaryText)
+        || /パール商店|パール商品/.test(item.content || "");
+
+      if (!isPearl) {
+        return { isPearl: false, sub: null, subLabel: "" };
+      }
+
+      if (/新衣装|衣装箱|衣装セット|衣装|アバター|武器衣装|外見|下着/.test(primaryText)
+          || /新衣装|衣装箱|衣装セット|アバター/.test(item.content || "")) {
+        return { isPearl: true, sub: "costume", subLabel: "新衣装・アバター" };
+      }
+
+      if (/セール|割引|パッケージ|1\+1|パール箱|マイレージ|クーポン/.test(fullText)) {
+        return { isPearl: true, sub: "sale", subLabel: "セール・パッケージ" };
+      }
+
+      return { isPearl: true, sub: "other", subLabel: "便利・ペット・その他" };
     }
 
     // URLリンク化とキーワードハイライトを安全に両立
@@ -426,6 +518,7 @@
     }
 
     function getBadgeClass(category) {
+      if (category === "パール商店") return "badge-pearl";
       if (category === "有益情報・資料") return "badge-info";
       if (category === "公式アップデート") return "badge-update";
       if (category === "所感・観測メモ") return "badge-memo";
@@ -441,7 +534,8 @@
         ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""}`).join(" ")
         : "";
       const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
-      return `${item.category || ""} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText} ${quoteText}`.toLowerCase();
+      const pearlLabel = item._pearl && item._pearl.isPearl ? `パール商店 ${item._pearl.subLabel}` : "";
+      return `${item.category || ""} ${pearlLabel} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText} ${quoteText}`.toLowerCase();
     }
 
     // セクション構造の描画（通常時＆検索時）
@@ -454,7 +548,6 @@
         </div>
       `).join("");
 
-      // 検索中：ヒットしたセクションの見出し＋該当段落のみ抜粋
       if (keywords.length > 0) {
         const matchedBlocks = [];
         sections.forEach(sec => {
@@ -474,7 +567,7 @@
             const preview = paras.slice(0, 2).join("\n\n");
             matchedBlocks.push(`
               <div class="excerpt-block">
-                <div class="section-heading">▸ ${formatText(heading, keywords)}</div>
+                ${heading ? `<div class="section-heading">▸ ${formatText(heading, keywords)}</div>` : ""}
                 ${preview ? `<div class="card-content">${formatText(preview, keywords)}</div>` : ""}
               </div>
             `);
@@ -490,7 +583,6 @@
         }
       }
 
-      // 通常時：セクションが2つ以上ある場合は先頭1セクション＋見出し一覧に折りたたむ
       if (sections.length > 1) {
         const first = sections[0];
         const restHeadings = sections.slice(1).map(s => s.heading).filter(Boolean);
@@ -512,7 +604,6 @@
       const content = item.content || "";
       const fullHtml = `<div class="card-content">${formatText(content, keywords)}</div>`;
 
-      // 検索中：ヒットした段落のみ抜粋
       if (keywords.length > 0) {
         const paras = splitParagraphs(content);
         const hitParas = paras.filter(p => keywords.some(kw => p.toLowerCase().includes(kw)));
@@ -527,7 +618,6 @@
         return { shortHtml: fullHtml, fullHtml, collapsible: false };
       }
 
-      // 通常時：長文なら折りたたむ
       const lines = content.split("\n");
       if (content.length > COLLAPSE_CHARS || lines.length > COLLAPSE_LINES) {
         const previewText = lines.slice(0, COLLAPSE_LINES).join("\n").slice(0, COLLAPSE_CHARS) + "…";
@@ -558,20 +648,62 @@
     function renderTabs() {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = "";
+
       CATEGORIES.forEach(cat => {
-        const count = cat === "すべて"
-          ? allRecords.length
-          : allRecords.filter(r => r.category === cat).length;
+        let count = 0;
+        if (cat === "すべて") {
+          count = allRecords.length;
+        } else if (cat === "パール商店") {
+          count = allRecords.filter(r => r._pearl.isPearl).length;
+        } else {
+          count = allRecords.filter(r => r.category === cat).length;
+        }
 
         const btn = document.createElement("button");
-        btn.className = "tab-btn" + (activeCategory === cat ? " active" : "");
+        btn.className = "tab-btn"
+          + (cat === "パール商店" ? " pearl-tab" : "")
+          + (activeCategory === cat ? " active" : "");
         btn.textContent = `${cat} (${count})`;
         btn.onclick = () => {
           activeCategory = cat;
+          if (cat !== "パール商店") {
+            activePearlSub = "all";
+          }
           renderTabs();
           renderRecords();
         };
         container.appendChild(btn);
+      });
+
+      renderPearlSubTabs();
+    }
+
+    function renderPearlSubTabs() {
+      const subContainer = document.getElementById("pearlSubTabs");
+      if (activeCategory !== "パール商店") {
+        subContainer.classList.add("hidden");
+        subContainer.innerHTML = "";
+        return;
+      }
+
+      subContainer.classList.remove("hidden");
+      subContainer.innerHTML = "";
+      const pearlRecords = allRecords.filter(r => r._pearl.isPearl);
+
+      PEARL_SUBS.forEach(sub => {
+        const count = sub.key === "all"
+          ? pearlRecords.length
+          : pearlRecords.filter(r => r._pearl.sub === sub.key).length;
+
+        const btn = document.createElement("button");
+        btn.className = "sub-btn" + (activePearlSub === sub.key ? " active" : "");
+        btn.textContent = `${sub.label} (${count})`;
+        btn.onclick = () => {
+          activePearlSub = sub.key;
+          renderPearlSubTabs();
+          renderRecords();
+        };
+        subContainer.appendChild(btn);
       });
     }
 
@@ -581,7 +713,13 @@
       const sortOrder = document.getElementById("sortSelect").value;
 
       let filtered = allRecords.filter(item => {
-        if (activeCategory !== "すべて" && item.category !== activeCategory) return false;
+        if (activeCategory === "パール商店") {
+          if (!item._pearl.isPearl) return false;
+          if (activePearlSub !== "all" && item._pearl.sub !== activePearlSub) return false;
+        } else if (activeCategory !== "すべて") {
+          if (item.category !== activeCategory) return false;
+        }
+
         if (keywords.length === 0) return true;
         const target = buildSearchTarget(item);
         return keywords.every(kw => target.includes(kw));
@@ -620,7 +758,7 @@
               </blockquote>
             `).join("")}</div>`
           : "";
-        
+
         const imagesHtml = (item.images && item.images.length > 0)
           ? `<div class="card-images">${item.images.map(src =>
               `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
@@ -635,10 +773,17 @@
           `
           : body.fullHtml;
 
+        const subBadgeHtml = item._pearl.isPearl
+          ? `<span class="badge badge-pearl">${escapeHtml(item.category === "パール商店" ? item._pearl.subLabel : "パール商店・" + item._pearl.subLabel)}</span>`
+          : "";
+
         return `
           <article class="card">
             <div class="card-header">
-              <span class="badge ${getBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
+              <div class="badge-group">
+                <span class="badge ${getBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
+                ${subBadgeHtml}
+              </div>
               <span class="card-date">${formatDate(item.timestamp)} ・ ${escapeHtml(item.author || "unknown")}</span>
             </div>
             ${titleHtml}
@@ -659,9 +804,10 @@
       try {
         const res = await fetch(`data.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("data.json の読み込みに失敗しました");
-        // 変更後：hidden が true の投稿は表示・検索対象から除外する
         const rawRecords = await res.json();
-        allRecords = rawRecords.filter(item => !item.hidden);
+        allRecords = rawRecords
+          .filter(item => !item.hidden)
+          .map(item => ({ ...item, _pearl: getPearlInfo(item) }));
         renderTabs();
         renderRecords();
       } catch (err) {
