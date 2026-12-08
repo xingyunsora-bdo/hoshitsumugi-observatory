@@ -826,8 +826,9 @@
           ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
           : "";
 
-        const isCostume = item._pearl && item._pearl.sub === "costume";
-        const galleryClass = isCostume ? "card-images costume-gallery" : "card-images";
+        // 変更後（パール商店カテゴリの記事すべてに適用）
+        const isPearlPost = item._pearl && item._pearl.isPearl;
+        const galleryClass = isPearlPost ? "card-images costume-gallery" : "card-images";
 
         const quotesHtml = (Array.isArray(item.quotes) && item.quotes.length > 0)
           ? `<div class="quote-list">${item.quotes.map(q => {
