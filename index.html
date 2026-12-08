@@ -320,18 +320,51 @@
       cursor: zoom-in;
     }
 
-    /* 衣装見本用（全身スクショが見切れないギャラリー表示） */
+    /* 衣装見本用（縦長・横長が混在しても枠の空白や見切れが出ない表示） */
     .card-images.costume-gallery {
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 10px;
+      display: block;
+      column-width: 220px;
+      column-gap: 10px;
+      margin-top: 12px;
+    }
+
+    .card-images.costume-gallery:has(> img:only-child) {
+      column-count: 1;
     }
 
     .card-images.costume-gallery img {
-      height: 300px;
-      max-height: 300px;
-      object-fit: contain;
-      background: var(--surface-sub);
-      padding: 4px;
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: initial;
+      margin-bottom: 10px;
+      break-inside: avoid;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      padding: 0;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease;
+    }
+
+    .card-images.costume-gallery img:hover {
+      border-color: var(--tag-pearl);
+    }
+
+    .card-images.costume-gallery img:only-child {
+      width: auto;
+      max-width: 100%;
+      max-height: 460px;
+    }
+
+    @media (max-width: 540px) {
+      .card-images.costume-gallery {
+        column-count: 2;
+      }
+      .card-images.costume-gallery:has(> img:only-child) {
+        column-count: 1;
+      }
     }
 
     .empty-state {
