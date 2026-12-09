@@ -1,7 +1,11 @@
+import argparse
+import base64
 import hashlib
 import io
 import json
+import os
 import re
+import tempfile
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -28,11 +32,76 @@ MAX_DIMENSION = 1280
 # 1記事あたりの保存上限枚数
 MAX_IMAGES_PER_ARTICLE = 12
 
-COSTUME_PATTERN = re.compile(r"\[新衣装\]|新衣装|衣装箱|衣装セット|アバター|パール商店")
+# Vision解析用パラメータ
+VISION_MODEL = "gpt-6-luna"
+MAX_VISION_IMAGES = 3      # 1衣装あたりAIに渡す代表画像の最大枚数
+VISION_MAX_SIDE = 960      # AI送信時の長辺上限（トークン節約）
+
+COSTUME_PATTERN = re.compile(r"\x5b新衣装\x5d|新衣装|衣装箱|衣装セット|アバター|パール商店")
 SKIP_URL_PATTERN = re.compile(
     r"(logo|icon|btn|button|sns|facebook|twitter|youtube|discord|banner_common|footer|header|spacer|blank)",
     re.IGNORECASE,
 )
+
+VISION_SYSTEM_PROMPT = """あなたはMMORPG「黒い砂漠」のパール商店・新衣装アーカイブの専門カタログ作成官です。
+提供される「衣装画像」と「公式の告知テキスト」から、検索およびAI知識ベース（RAG）用のメタデータを抽出し、指定されたJSON形式のみで出力してください。
+
+【出力JSONスキーマ】
+{
+  "concept": "衣装のデザインコンセプト要約（80〜140文字の日本語。系統・シルエット・主な装飾・配色・雰囲気を具体的に記述）",
+  "style_tags": ["検索用タグを5〜8個"],
+  "target_classes": ["対象クラス名の配列。不明な場合は空配列 []"],
+  "gimmick": "専用待機モーション・特殊エフェクト・部位着脱などのギミック情報。テキストに記載がない場合は空文字"
+}
+
+【style_tags の生成ルール（表記ゆれ防止）】
+以下の4つの観点を含め、簡潔な日本語名詞で5〜8個選定してください（先頭に # は付けないこと）。
+1. 系統・雰囲気（例: ファンタジー, 和風, 中華風, ゴシック, 鎧系, 現代風, 軍服, ドレス, 水着, カジュアル, 夏衣装, 冬衣装）
+2. 形状・アイテム（例: ロングコート, ミニスカート, マント, フード, 軽装, 重装鎧, ローブ, スーツ, 着物, 制服）
+3. 配色（必ず「〇〇ベース」の形式に統一。例: 黒ベース, 白ベース, 赤ベース, 青ベース, 金ベース）
+4. 特徴的パーツ（例: 翼, レース, 金装飾, ファー, 仮面, リボン, 金属パーツ, 帽子, サングラス）
+
+【厳守事項】
+- 画像から視覚的に確認できる特徴のみを記述し、存在しない装飾を推測・創作しないこと。
+- target_classes と gimmick は、原則として「公式の告知テキスト」に明記されている事実のみを抽出すること。
+- 出力は純粋なJSONオブジェクトのみとし、前置きやコードブロック記法は一切含めないこと。
+"""
+
+
+def load_openai_api_key() -> str:
+    env_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    for cfg_path in (BASE_DIR / "config.json", BASE_DIR.parent / "config.json"):
+        if cfg_path.exists():
+            try:
+                data = json.loads(cfg_path.read_text(encoding="utf-8"))
+                key = str(data.get("openai_api_key") or "").strip()
+                if key:
+                    return key
+            except Exception:
+                pass
+    return ""
+
+
+def atomic_write_json(path: Path, data: object) -> None:
+    """途中中断でも data.json が破損しないよう一時ファイル経由で保存する。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
+        raise
 
 
 def is_costume_target(record: dict, quote: dict | None = None) -> bool:
@@ -58,7 +127,6 @@ def extract_article_image_urls(page_url: str) -> list[str]:
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    # 黒い砂漠公式サイト・一般的なニュース記事の本文コンテナを優先探索
     body = (
         soup.select_one(".view_detail")
         or soup.select_one(".board_view")
@@ -105,13 +173,11 @@ def download_and_format_image(img_url: str, save_stem: str) -> str | None:
         if w < MIN_WIDTH or h < MIN_HEIGHT:
             return None
 
-        # 透過がある場合はRGBA、それ以外はRGBに変換
         if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
             img = img.convert("RGBA")
         else:
             img = img.convert("RGB")
 
-        # 縦横比を保ったまま最大長辺を MAX_DIMENSION に収める
         if max(w, h) > MAX_DIMENSION:
             img.thumbnail((MAX_DIMENSION, MAX_DIMENSION), Image.Resampling.LANCZOS)
 
@@ -138,8 +204,7 @@ def enrich_costume_images_in_record(record: dict) -> bool:
         url = (quote.get("url") or "").strip()
         if not url:
             continue
-        # すでに引用画像が保存済みならスキップ
-        if quote.get("images"):
+        if quote.get("images") or rec_images:
             continue
         if not is_costume_target(record, quote):
             continue
@@ -175,25 +240,175 @@ def enrich_costume_images_in_record(record: dict) -> bool:
     return updated
 
 
+def _encode_image_for_vision(rel_path: str) -> str | None:
+    """ローカル保存済みの衣装画像をリサイズして JPEG Base64 文字列に変換する。"""
+    img_path = BASE_DIR / rel_path
+    if not img_path.exists():
+        return None
+    try:
+        with Image.open(img_path) as im:
+            rgb = im.convert("RGB")
+            if max(rgb.size) > VISION_MAX_SIDE:
+                rgb.thumbnail((VISION_MAX_SIDE, VISION_MAX_SIDE), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            rgb.save(buf, format="JPEG", quality=85, optimize=True)
+        return base64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception:
+        return None
+
+
+def _pick_representative_images(record: dict) -> list[str]:
+    """レコード内から代表画像パスを最大 MAX_VISION_IMAGES 枚選抜する。"""
+    paths: list[str] = []
+    for p in record.get("images") or []:
+        if isinstance(p, str) and p not in paths:
+            paths.append(p)
+    for q in record.get("quotes") or []:
+        for p in q.get("images") or []:
+            if isinstance(p, str) and p not in paths:
+                paths.append(p)
+    if len(paths) <= MAX_VISION_IMAGES:
+        return paths
+    # 1枚目・中間・後半からバランス良く選出（全体像＋別アングルを拾いやすくする）
+    indices = [0, len(paths) // 2, len(paths) - 1]
+    picked = []
+    for i in indices:
+        if paths[i] not in picked:
+            picked.append(paths[i])
+    return picked[:MAX_VISION_IMAGES]
+
+
+def enrich_costume_metadata_in_record(record: dict, client, force: bool = False) -> bool:
+    """
+    ローカル保存済みの衣装画像と告知テキストを gpt-6-luna へ渡し、
+    concept / style_tags / target_classes / gimmick を自動生成して記録する。
+    """
+    if not is_costume_target(record):
+        return False
+    if not force and str(record.get("concept") or "").strip():
+        return False
+
+    rep_paths = _pick_representative_images(record)
+    encoded_imgs = [b64 for p in rep_paths if (b64 := _encode_image_for_vision(p))]
+    if not encoded_imgs:
+        return False
+
+    title = str(record.get("title") or "").strip()
+    content = str(record.get("content") or "").strip()
+    user_text = f"【タイトル】\n{title}\n\n【公式告知テキスト】\n{content or '（なし）'}"
+
+    user_content: list[dict] = [{"type": "text", "text": user_text}]
+    for b64 in encoded_imgs:
+        user_content.append(
+            {
+                "type": "image_url",
+                "image_url": {
+                    "url": f"data:image/jpeg;base64,{b64}",
+                    "detail": "high",
+                },
+            }
+        )
+
+    print(f"AIメタデータ解析中 ({len(encoded_imgs)}枚): {title[:45]}...")
+    try:
+        try:
+            resp = client.chat.completions.create(
+                model=VISION_MODEL,
+                messages=[
+                    {"role": "system", "content": VISION_SYSTEM_PROMPT},
+                    {"role": "user", "content": user_content},
+                ],
+                response_format={"type": "json_object"},
+                reasoning_effort="low",
+            )
+        except Exception:
+            resp = client.chat.completions.create(
+                model=VISION_MODEL,
+                messages=[
+                    {"role": "system", "content": VISION_SYSTEM_PROMPT},
+                    {"role": "user", "content": user_content},
+                ],
+                response_format={"type": "json_object"},
+            )
+
+        raw = (resp.choices[0].message.content or "").strip()
+        parsed = json.loads(raw)
+
+        concept = str(parsed.get("concept") or "").strip()
+        style_tags = [
+            str(t).lstrip("#").strip()
+            for t in (parsed.get("style_tags") or [])
+            if str(t).strip()
+        ]
+        target_classes = [
+            str(c).strip()
+            for c in (parsed.get("target_classes") or [])
+            if str(c).strip()
+        ]
+        gimmick = str(parsed.get("gimmick") or "").strip()
+
+        record["concept"] = concept
+        record["style_tags"] = list(dict.fromkeys(style_tags))
+        record["target_classes"] = list(dict.fromkeys(target_classes))
+        record["gimmick"] = gimmick
+
+        usage = getattr(resp, "usage", None)
+        tok_info = (
+            f"tok:{getattr(usage, 'prompt_tokens', 0)}+{getattr(usage, 'completion_tokens', 0)}"
+            if usage
+            else ""
+        )
+        print(f"  -> 完了: tags={record['style_tags']} {tok_info}")
+        return True
+    except Exception as e:
+        print(f"  [AI解析エラー] {title[:40]}: {e}")
+        return False
+
+
 def main():
+    parser = argparse.ArgumentParser(description="衣装画像取得 ＆ gpt-6-luna メタデータ自動生成")
+    parser.add_argument("--skip-images", action="store_true", help="新規画像ダウンロードをスキップしてAI解析のみ実行")
+    parser.add_argument("--skip-ai", action="store_true", help="AI解析をスキップして画像取得のみ実行")
+    parser.add_argument("--force-ai", action="store_true", help="既に concept があるレコードも再解析する")
+    parser.add_argument("--limit", type=int, default=0, help="AI解析する最大件数（0=無制限、テスト実行用）")
+    args = parser.parse_args()
+
     if not DATA_FILE.exists():
         print(f"{DATA_FILE} が見つかりません。")
         return
 
     records = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    changed_count = 0
+    img_changed = 0
+    ai_changed = 0
+
+    client = None
+    if not args.skip_ai:
+        api_key = load_openai_api_key()
+        if api_key:
+            from openai import OpenAI
+            client = OpenAI(api_key=api_key)
+        else:
+            print("⚠ OpenAI APIキーが見つからないため、AIメタデータ解析をスキップします。")
 
     for rec in records:
         if rec.get("hidden"):
             continue
-        if enrich_costume_images_in_record(rec):
-            changed_count += 1
 
-    if changed_count > 0:
-        DATA_FILE.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\n完了: {changed_count} 件のレコードに着用見本画像を追加しました。")
-    else:
-        print("\n新規に追加する着用見本画像はありませんでした。")
+        rec_updated = False
+        if not args.skip_images and enrich_costume_images_in_record(rec):
+            img_changed += 1
+            rec_updated = True
+
+        if client is not None and (args.limit <= 0 or ai_changed < args.limit):
+            if enrich_costume_metadata_in_record(rec, client, force=args.force_ai):
+                ai_changed += 1
+                rec_updated = True
+
+        # 1件更新するごとにアトミック保存（途中中断しても進捗が残る）
+        if rec_updated:
+            atomic_write_json(DATA_FILE, records)
+
+    print(f"\n完了: 画像追加 {img_changed} 件 / AIメタデータ生成 {ai_changed} 件")
 
 
 if __name__ == "__main__":
