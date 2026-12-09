@@ -601,12 +601,23 @@
       }
 
       // パール商店記事と確定した中でのサブ分類
-      if (/\[新衣装\]|新衣装|衣装箱|衣装セット|衣装|アバター|武器衣装|外見|下着/.test(fullText)) {
+      const headerText = `${titleAndTags} ${quoteTitles}`;
+      const isExplicitCostume =
+        String(item.id || "").startsWith("costume_")
+        || /\[新衣装\]|新衣装|衣装セット|アバター|武器衣装|メルブのアトリエ|外見|下着/.test(headerText);
+
+      if (isExplicitCostume) {
         return { isPearl: true, sub: "costume", subLabel: "新衣装・アバター" };
       }
 
-      if (/セール|割引|パッケージ|1\+1|パール箱|マイレージ|クーポン/.test(fullText)) {
+      // 割引・包み・パッケージ・期待値比較などは、本文中の「衣装箱」等より優先してセール枠へ
+      if (/セール|割引|パッケージ|包み|バンドル|1\+1|パール箱|マイレージ|クーポン|期待値/.test(fullText)) {
         return { isPearl: true, sub: "sale", subLabel: "セール・パッケージ" };
+      }
+
+      // セール系に該当せず、本文・引用に明確な衣装ワードがある場合のみ新衣装枠へ（単独の「衣装箱」「衣装」は除外）
+      if (/\[新衣装\]|新衣装|衣装セット|アバター|武器衣装|外見|下着/.test(fullText)) {
+        return { isPearl: true, sub: "costume", subLabel: "新衣装・アバター" };
       }
 
       return { isPearl: true, sub: "other", subLabel: "便利・ペット・その他" };
