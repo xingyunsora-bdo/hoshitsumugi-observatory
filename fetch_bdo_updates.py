@@ -23,6 +23,12 @@ DATA_FILE = BASE_DIR / "data.json"
 # ※fetch_discord.pyの非表示化処理を避けるため "discord" 以外にする
 DEFAULT_SOURCE = "official_update"
 DEFAULT_AUTHOR = "公式アップデート"
+PROTECTED_SOURCES = {"manual"}
+
+
+def is_protected_record(record: dict) -> bool:
+    """手動追記など、自動処理から保護すべきレコードかどうかを判定する。"""
+    return str(record.get("source") or "").strip().lower() in PROTECTED_SOURCES
 
 HEADERS = {
     "User-Agent": (
@@ -59,7 +65,7 @@ def extract_board_no(text: str):
 
 
 def collect_existing_board_nos(records: list) -> set:
-    """data.json内のDiscord投稿・既取得アプデ両方から _boardNo を収集"""
+    """data.json内の全レコード（手動追記・Discord・既取得アプデ）から _boardNo を収集"""
     existing = set()
     for item in records:
         item_id = str(item.get("id", ""))
@@ -70,6 +76,11 @@ def collect_existing_board_nos(records: list) -> set:
             bno = extract_board_no(u)
             if bno:
                 existing.add(bno)
+
+        for q in item.get("quotes", []) or []:
+            bno_q = extract_board_no(q.get("url", ""))
+            if bno_q:
+                existing.add(bno_q)
 
         bno_c = extract_board_no(item.get("content", ""))
         if bno_c:
@@ -177,7 +188,12 @@ def main():
     cutoff_date = datetime.now() - timedelta(days=MONTHS_BACK_DAYS)
     records = load_data_json()
     existing_board_nos = collect_existing_board_nos(records)
-
+    protected_ids = {
+        str(item.get("id") or "").strip()
+        for item in records
+        if is_protected_record(item) and item.get("id")
+    }
+    
     added_count = 0
     reached_cutoff = False
 
@@ -223,7 +239,10 @@ def main():
 
                 # Discord経由または過去実行で取得済みならスキップ
                 if board_no in existing_board_nos:
-                    continue
+                    # 手動追記・Discord経由・過去実行で登録済みの記事、または保護IDと衝突する場合はスキップ
+                    candidate_id = f"bdo_update_{board_no}"
+                    if board_no in existing_board_nos or candidate_id in protected_ids:
+                        continue
 
                 # 一覧で日付が取れなかった場合のみ詳細ページを確認
                 if not pub_dt:
