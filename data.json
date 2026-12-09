@@ -78,7 +78,22 @@
       "images/costumes/costume_10b950b9d3_09.webp",
       "images/costumes/costume_10b950b9d3_10.webp"
     ],
-    "hidden": false
+    "hidden": false,
+    "concept": "夏のビーチを思わせるスポーティーなライフガード衣装。ノースリーブのトップスとショートパンツの軽快なシルエットに、赤白の配色、バイザーや笛付きストラップ、腕の浮き具を合わせた明るく爽やかなデザイン。",
+    "style_tags": [
+      "夏衣装",
+      "スポーティー",
+      "ショートパンツ",
+      "軽装",
+      "赤ベース",
+      "バイザー",
+      "浮き具",
+      "笛"
+    ],
+    "target_classes": [
+      "全クラス"
+    ],
+    "gimmick": ""
   },
   {
     "id": "costume_26017",
@@ -114,7 +129,21 @@
       "images/costumes/costume_46429ec4fa_11.webp",
       "images/costumes/costume_46429ec4fa_12.webp"
     ],
-    "hidden": false
+    "hidden": false,
+    "concept": "チェスの女王を思わせる、気品と大胆さを備えたファンタジー衣装。黒と白を左右非対称に配した肌見せの多いボディスーツ風シルエットに、金色の装飾や細いベルト、白いケープと小さな冠を添え、優雅で威厳ある印象に仕上げている。",
+    "style_tags": [
+      "ファンタジー",
+      "女王風",
+      "ボディスーツ",
+      "ケープ",
+      "黒ベース",
+      "金装飾",
+      "冠"
+    ],
+    "target_classes": [
+      "女性クラス（シャイを除く）"
+    ],
+    "gimmick": ""
   },
   {
     "id": "costume_26088",
@@ -145,7 +174,21 @@
       "images/costumes/costume_d27dce0693_06.webp",
       "images/costumes/costume_d27dce0693_07.webp"
     ],
-    "hidden": false
+    "hidden": false,
+    "concept": "ダークファンタジー調の重厚な鎧姿で、肩や腕を覆う金属装甲にフードと長いマントを組み合わせたシルエット。黒を基調に銀色の装甲と鮮やかな緑の縁取り・胸元の装飾が映え、威圧感と神秘性を漂わせる。",
+    "style_tags": [
+      "ファンタジー",
+      "重装鎧",
+      "マント",
+      "フード",
+      "黒ベース",
+      "金属パーツ",
+      "緑の装飾"
+    ],
+    "target_classes": [
+      "全クラス"
+    ],
+    "gimmick": ""
   },
   {
     "id": "costume_26126",
@@ -170,7 +213,21 @@
     "images": [
       "images/costumes/costume_51192b626a_02.webp"
     ],
-    "hidden": false
+    "hidden": false,
+    "concept": "ハロウィンを思わせるアニマルモチーフの衣装。女性向けはヒョウ柄のノースリーブやミニドレスに猫耳風の飾りを合わせ、男性向けは黒いレザージャケットを中心に構成。茶・黒を基調とした、遊び心のあるワイルドな雰囲気。",
+    "style_tags": [
+      "ハロウィン",
+      "アニマル柄",
+      "ミニドレス",
+      "レザージャケット",
+      "茶色ベース",
+      "猫耳",
+      "ワイルド"
+    ],
+    "target_classes": [
+      "全クラス"
+    ],
+    "gimmick": ""
   },
   {
     "id": "costume_26219",
@@ -195,7 +252,21 @@
     "images": [
       "images/costumes/costume_e78c41c847_02.webp"
     ],
-    "hidden": false
+    "hidden": false,
+    "concept": "神聖な騎士を思わせるファンタジー系の重厚な全身鎧。白を基調に金色の縁取りを施し、角状の意匠を持つ兜や大きな肩当て、胸部の装飾、長いケープを備えた荘厳なデザイン。",
+    "style_tags": [
+      "ファンタジー",
+      "重装鎧",
+      "ケープ",
+      "白ベース",
+      "金装飾",
+      "角状の兜",
+      "肩当て"
+    ],
+    "target_classes": [
+      "全クラス"
+    ],
+    "gimmick": ""
   },
   {
     "id": "1579526109253603350",
@@ -478,7 +549,12 @@
     ],
     "reactions": [],
     "content": "黒い真珠飾りの包みの期待値は割引後の基本価格で1パールあたり26801165.7シルバーでプレミアム衣装箱を買って取引所に流すより8.53倍お得\nhttps://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=20033",
-    "images": [],
+    "images": [
+      "images/costumes/d26c3a2a0e_0_01.webp",
+      "images/costumes/d26c3a2a0e_0_02.webp",
+      "images/costumes/d26c3a2a0e_0_03.webp",
+      "images/costumes/d26c3a2a0e_0_04.webp"
+    ],
     "sections": [],
     "meta": {
       "ai_processed": true,
@@ -488,10 +564,27 @@
       {
         "url": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=20033",
         "title": "[パール商店] 11月12日(木)パール商店パッケージ及び新規商品を紹介",
-        "excerpt": "黒い真珠飾りの包み 70個：30,100パールから9,030パールに割引。ボーナスとして同包み30%割引クーポン1個付き。\n黒い真珠飾りの包み：430パールから193パールに割引。構成品は1個。\n「黒い真珠飾りの包み」の構成品、確率表は「確率表記」から確認できます。\n[BlackFriday] プレミアム衣装選択箱 5個：3,500パールから700パールに割引。"
+        "excerpt": "黒い真珠飾りの包み 70個：30,100パールから9,030パールに割引。ボーナスとして同包み30%割引クーポン1個付き。\n黒い真珠飾りの包み：430パールから193パールに割引。構成品は1個。\n「黒い真珠飾りの包み」の構成品、確率表は「確率表記」から確認できます。\n[BlackFriday] プレミアム衣装選択箱 5個：3,500パールから700パールに割引。",
+        "images": [
+          "images/costumes/d26c3a2a0e_0_01.webp",
+          "images/costumes/d26c3a2a0e_0_02.webp",
+          "images/costumes/d26c3a2a0e_0_03.webp",
+          "images/costumes/d26c3a2a0e_0_04.webp"
+        ]
       }
     ],
-    "hidden": false
+    "hidden": false,
+    "concept": "宮廷風のファンタジー衣装。ゆったりとした白い長袖ローブに金色の縁取りや細かな刺繍を施し、胸元には重ねた宝飾品を合わせている。宝石付きの冠や腕輪、胸飾りが豪華さを添え、格式と神秘性を感じさせる装い。",
+    "style_tags": [
+      "ファンタジー",
+      "ローブ",
+      "白ベース",
+      "金装飾",
+      "王冠",
+      "宝石装飾"
+    ],
+    "target_classes": [],
+    "gimmick": ""
   },
   {
     "id": "1578747230188343377",
