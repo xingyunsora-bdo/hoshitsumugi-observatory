@@ -151,7 +151,9 @@ def main():
                 else prev.get("source_url", "")
             )
 
-            records_by_id[msg_id] = {
+            merged_images = list(dict.fromkeys(saved_images + list(prev.get("images") or [])))
+
+            rec_data = {
                 "id": msg_id,
                 "source": prev.get("source", "discord"),
                 "category": category,
@@ -164,13 +166,19 @@ def main():
                 "urls": extract_urls(content),
                 "reactions": extract_reactions(msg),
                 "content": content,
-                "images": saved_images,
+                "images": merged_images,
                 "sections": prev.get("sections", []),
                 "meta": {
                     "ai_processed": prev_meta.get("ai_processed", False),
                     **prev_meta,
                 },
                 "quotes": prev.get("quotes", []),
+            }
+            for key in ("concept", "style_tags", "target_classes", "gimmick"):
+                if key in prev:
+                    rec_data[key] = prev[key]
+
+            records_by_id[msg_id] = rec_data
             }
 
     # 削除された投稿は消さずに hidden: True を付与（保護対象レコードは一切変更しない）
