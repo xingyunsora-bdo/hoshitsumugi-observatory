@@ -237,12 +237,10 @@ def main():
                     print(f"6か月前 ({cutoff_date.strftime('%Y-%m-%d')}) より古い記事に到達しました。")
                     break
 
-                # Discord経由または過去実行で取得済みならスキップ
-                if board_no in existing_board_nos:
-                    # 手動追記・Discord経由・過去実行で登録済みの記事、または保護IDと衝突する場合はスキップ
-                    candidate_id = f"bdo_update_{board_no}"
-                    if board_no in existing_board_nos or candidate_id in protected_ids:
-                        continue
+                # 手動追記・Discord経由・過去実行で登録済みの記事、または保護IDと衝突する場合はスキップ
+                candidate_id = f"bdo_update_{board_no}"
+                if board_no in existing_board_nos or candidate_id in protected_ids:
+                    continue
 
                 # 一覧で日付が取れなかった場合のみ詳細ページを確認
                 if not pub_dt:
