@@ -287,7 +287,6 @@ def _pick_representative_images(record: dict) -> list[str]:
 
 
 def enrich_costume_metadata_in_record(record: dict, client, force: bool = False) -> bool:
-    def enrich_costume_metadata_in_record(record: dict, client, force: bool = False) -> bool:
     """
     ローカル保存済みの衣装画像と告知テキストを gpt-6-luna へ渡し、
     concept / style_tags / target_classes / gimmick を自動生成して記録する。
@@ -297,6 +296,11 @@ def enrich_costume_metadata_in_record(record: dict, client, force: bool = False)
     if not is_costume_target(record):
         return False
     if not force and str(record.get("concept") or "").strip():
+        return False
+
+    rep_paths = _pick_representative_images(record)
+    encoded_imgs = [b64 for p in rep_paths if (b64 := _encode_image_for_vision(p))]
+    if not encoded_imgs:
         return False
 
     title = str(record.get("title") or "").strip()
