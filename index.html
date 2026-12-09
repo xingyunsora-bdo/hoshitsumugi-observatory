@@ -444,6 +444,62 @@
     .quote-link:hover {
       text-decoration: underline;
     }
+    
+    /* 衣装コンセプト・スタイルタグ（AIメタデータ） */
+    .costume-meta {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-sub);
+      border: 1px solid rgba(244, 114, 182, 0.28);
+    }
+
+    .costume-concept {
+      font-size: 0.88rem;
+      color: #dbe4ff;
+      line-height: 1.6;
+      margin: 0 0 8px 0;
+    }
+
+    .costume-meta-row {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .costume-meta-row strong {
+      color: var(--text);
+    }
+
+    .style-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .style-tag-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      background: rgba(244, 114, 182, 0.1);
+      color: #fbcfe8;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .style-tag-chip:hover {
+      background: rgba(244, 114, 182, 0.25);
+      border-color: var(--tag-pearl);
+    }
+
+    .style-tag-chip.active {
+      background: var(--tag-pearl);
+      border-color: var(--tag-pearl);
+      color: #111524;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -613,8 +669,81 @@
         ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""} ${q.url || ""}`).join(" ")
         : "";
       const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+      const styleTagText = Array.isArray(item.style_tags) ? item.style_tags.join(" ") : "";
+      const classText = Array.isArray(item.target_classes) ? item.target_classes.join(" ") : "";
       const pearlLabel = item._pearl && item._pearl.isPearl ? `パール商店 ${item._pearl.subLabel}` : "";
-      return `${item.category || ""} ${pearlLabel} ${item.title || ""} ${item.author || ""} ${tagText} ${item.content || ""} ${secText} ${quoteText}`.toLowerCase();
+      return [
+        item.category || "",
+        pearlLabel,
+        item.title || "",
+        item.author || "",
+        tagText,
+        styleTagText,
+        classText,
+        item.concept || "",
+        item.gimmick || "",
+        item.content || "",
+        secText,
+        quoteText
+      ].join(" ").toLowerCase();
+    }
+
+    function toggleSearchTag(tag) {
+      const input = document.getElementById("searchInput");
+      const current = input.value.trim();
+      const tokens = current ? current.split(/\s+/) : [];
+      const lowerTag = tag.toLowerCase();
+      const existsIdx = tokens.findIndex(t => t.toLowerCase() === lowerTag);
+
+      if (existsIdx >= 0) {
+        tokens.splice(existsIdx, 1);
+      } else {
+        tokens.push(tag);
+      }
+
+      input.value = tokens.join(" ");
+      renderRecords();
+    }
+
+    function renderCostumeMeta(item, keywords) {
+      const concept = String(item.concept || "").trim();
+      const styleTags = Array.isArray(item.style_tags) ? item.style_tags.filter(Boolean) : [];
+      const targetClasses = Array.isArray(item.target_classes) ? item.target_classes.filter(Boolean) : [];
+      const gimmick = String(item.gimmick || "").trim();
+
+      if (!concept && styleTags.length === 0 && targetClasses.length === 0 && !gimmick) {
+        return "";
+      }
+
+      const conceptHtml = concept
+        ? `<p class="costume-concept">${formatText(concept, keywords)}</p>`
+        : "";
+
+      const classesHtml = targetClasses.length > 0
+        ? `<div class="costume-meta-row"><strong>対象クラス：</strong>${formatText(targetClasses.join(" / "), keywords)}</div>`
+        : "";
+
+      const gimmickHtml = gimmick
+        ? `<div class="costume-meta-row"><strong>ギミック：</strong>${formatText(gimmick, keywords)}</div>`
+        : "";
+
+      const chipsHtml = styleTags.length > 0
+        ? `<div class="style-tag-list">${styleTags.map(tag => {
+            const isActive = keywords.includes(tag.toLowerCase());
+            const safeTag = escapeHtml(tag);
+            const jsTag = tag.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+            return `<button type="button" class="style-tag-chip${isActive ? " active" : ""}" onclick="toggleSearchTag('${jsTag}')">#${safeTag}</button>`;
+          }).join("")}</div>`
+        : "";
+
+      return `
+        <div class="costume-meta">
+          ${conceptHtml}
+          ${classesHtml}
+          ${gimmickHtml}
+          ${chipsHtml}
+        </div>
+      `;
     }
 
     function renderSectionsBody(item, keywords) {
