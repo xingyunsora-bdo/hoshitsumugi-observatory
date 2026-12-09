@@ -11,7 +11,13 @@ DATA_FILE = Path("data.json")
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 MAX_ITEMS_PER_RUN = 5  # 1回の自動実行でAI処理する最大件数（コスト暴走防止）
 MAX_SOURCE_CHARS = 35000  # 12000 → 35000 に拡大
+PROTECTED_SOURCES = {"manual"}
 
+
+def is_protected_record(record: dict) -> bool:
+    """手動追記など、自動処理から保護すべきレコードかどうかを判定する。"""
+    return str(record.get("source") or "").strip().lower() in PROTECTED_SOURCES
+    
 client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
 
@@ -134,7 +140,7 @@ def main():
     updated = False
 
     for item in records:
-        if item.get("hidden"):
+        if item.get("hidden") or is_protected_record(item):
             continue
         if processed_count >= MAX_ITEMS_PER_RUN:
             break
