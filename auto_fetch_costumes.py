@@ -43,6 +43,11 @@ SKIP_IMG_PATTERN = re.compile(
 
 JST = timezone(timedelta(hours=9))
 
+PROTECTED_SOURCES = {"manual"}
+
+def is_protected_record(record: dict) -> bool:
+    """手動追記など、自動処理から保護すべきレコードかどうかを判定する。"""
+    return str(record.get("source") or "").strip().lower() in PROTECTED_SOURCES
 
 def extract_board_no(url: str) -> str:
     """URLから記事固有の _boardNo（または boardNo）を抽出する"""
@@ -56,12 +61,19 @@ def extract_board_no(url: str) -> str:
 
 
 def collect_existing_ids(records: list[dict]) -> set[str]:
-    """data.json 内にすでに登録されている記事の _boardNo / URL を収集"""
+    """data.json 内にすでに登録されている記事の id / _boardNo / URL を収集"""
     existing = set()
     for rec in records:
-        rec_id = str(rec.get("id") or "")
-        if rec_id.startswith("costume_"):
-            existing.add(rec_id.replace("costume_", "", 1))
+        rec_id = str(rec.get("id") or "").strip()
+        if rec_id:
+            existing.add(rec_id)
+            if rec_id.startswith("costume_"):
+                existing.add(rec_id.replace("costume_", "", 1))
+        for u in rec.get("urls") or []:
+            u_str = str(u or "").strip()
+            if u_str:
+                existing.add(u_str)
+                existing.add(extract_board_no(u_str))
         for q in rec.get("quotes") or []:
             u = (q.get("url") or "").strip()
             if u:
@@ -288,6 +300,11 @@ def main():
         records = json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
     existing_ids = collect_existing_ids(records)
+    protected_ids = {
+        str(rec.get("id") or "").strip()
+        for rec in records
+        if is_protected_record(rec) and rec.get("id")
+    }
     candidates = fetch_new_costume_links()
 
     if not candidates:
@@ -296,7 +313,13 @@ def main():
 
     new_records = []
     for item in candidates:
-        if item["url"] in existing_ids or item["board_no"] in existing_ids:
+        candidate_id = f"costume_{item['board_no']}"
+        if (
+            candidate_id in protected_ids
+            or candidate_id in existing_ids
+            or item["url"] in existing_ids
+            or item["board_no"] in existing_ids
+        ):
             continue
         print(f"新規 [新衣装] 記事を取得中: {item['title']}")
         rec = scrape_costume_article(item)
