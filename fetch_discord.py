@@ -21,7 +21,12 @@ HEADERS = {"Authorization": f"Bot {TOKEN}"}
 
 URL_PATTERN = re.compile(r"https?://[^\s<>]+")
 TAG_PATTERN = re.compile(r"(?:^|\s)#([^\s#]+)")
+PROTECTED_SOURCES = {"manual"}
 
+
+def is_protected_record(record: dict) -> bool:
+    """手動追記など、自動処理から保護すべきレコードかどうかを判定する。"""
+    return str(record.get("source") or "").strip().lower() in PROTECTED_SOURCES
 
 def load_existing_data():
     if DATA_FILE.exists():
@@ -91,7 +96,13 @@ def extract_reactions(msg):
 
 def main():
     existing = load_existing_data()
-    records_by_id = {item["id"]: item for item in existing}
+    records_by_id = {}
+    no_id_records = []
+    for item in existing:
+        if item.get("id") is not None:
+            records_by_id[str(item["id"])] = item
+        else:
+            no_id_records.append(item)
 
     # チャンネルごとに「現在Discord上に残っているID」を記録
     active_ids_by_category = {}
@@ -109,13 +120,16 @@ def main():
         active_ids_by_category[category] = {str(m["id"]) for m in messages}
 
         for msg in messages:
-            msg_id = str(msg["id"])
-            prev = records_by_id.get(msg_id, {})
-            # ここから下は既存のレコード作成・マージ処理をそのまま維持
             if msg.get("author", {}).get("bot"):
                 continue
 
-            msg_id = msg["id"]
+            msg_id = str(msg["id"])
+            prev = records_by_id.get(msg_id, {})
+
+            # 保護対象ソース（manual等）とIDが衝突した場合は上書きせずスキップ
+            if prev and is_protected_record(prev):
+                continue
+
             content = msg.get("content", "").strip()
             attachments = msg.get("attachments", [])
 
@@ -129,7 +143,6 @@ def main():
                     if img_path:
                         saved_images.append(img_path)
 
-            prev = records_by_id.get(msg_id, {})
             prev_meta = prev.get("meta", {}) if isinstance(prev.get("meta"), dict) else {}
 
             source_url = (
@@ -152,7 +165,6 @@ def main():
                 "reactions": extract_reactions(msg),
                 "content": content,
                 "images": saved_images,
-                # 将来AI翻訳・整形で生成した構造化データを保持
                 "sections": prev.get("sections", []),
                 "meta": {
                     "ai_processed": prev_meta.get("ai_processed", False),
@@ -161,9 +173,13 @@ def main():
                 "quotes": prev.get("quotes", []),
             }
 
-    # 削除された投稿は消さずに hidden: True を付与（現存する投稿は False）
-    all_records = []
+    # 削除された投稿は消さずに hidden: True を付与（保護対象レコードは一切変更しない）
+    all_records = list(no_id_records)
     for rec in records_by_id.values():
+        if is_protected_record(rec):
+            all_records.append(rec)
+            continue
+
         cat = rec.get("category", "")
         if rec.get("source") == "discord" and cat in active_ids_by_category:
             if str(rec["id"]) not in active_ids_by_category[cat]:
