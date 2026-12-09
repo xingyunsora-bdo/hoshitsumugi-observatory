@@ -179,7 +179,7 @@ def main():
                     rec_data[key] = prev[key]
 
             records_by_id[msg_id] = rec_data
-            }
+            
 
     # 削除された投稿は消さずに hidden: True を付与（保護対象レコードは一切変更しない）
     all_records = list(no_id_records)
