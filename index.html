@@ -995,6 +995,8 @@
           ? `<span class="badge badge-pearl">${escapeHtml(item.category === "パール商店" ? item._pearl.subLabel : "パール商店・" + item._pearl.subLabel)}</span>`
           : "";
 
+        const costumeMetaHtml = renderCostumeMeta(item, keywords);
+
         return `
           <article class="card">
             <div class="card-header">
