@@ -36,6 +36,12 @@ MAX_IMAGES_PER_ARTICLE = 12
 VISION_MODEL = "gpt-6-luna"
 MAX_VISION_IMAGES = 3      # 1衣装あたりAIに渡す代表画像の最大枚数
 VISION_MAX_SIDE = 960      # AI送信時の長辺上限（トークン節約）
+PROTECTED_SOURCES = {"manual"}
+
+
+def is_protected_record(record: dict) -> bool:
+    """手動追記など、自動処理から保護すべきレコードかどうかを判定する。"""
+    return str(record.get("source") or "").strip().lower() in PROTECTED_SOURCES
 
 COSTUME_PATTERN = re.compile(r"\x5b新衣装\x5d|新衣装|衣装箱|衣装セット|アバター|パール商店")
 SKIP_URL_PATTERN = re.compile(
@@ -193,6 +199,8 @@ def download_and_format_image(img_url: str, save_stem: str) -> str | None:
 
 def enrich_costume_images_in_record(record: dict) -> bool:
     """1件のレコード内の引用URLから未取得の着用見本画像を取得して保存する"""
+    if is_protected_record(record):
+        return False
     quotes = record.get("quotes")
     if not isinstance(quotes, list) or not quotes:
         return False
@@ -279,6 +287,10 @@ def _pick_representative_images(record: dict) -> list[str]:
 
 
 def enrich_costume_metadata_in_record(record: dict, client, force: bool = False) -> bool:
+    if is_protected_record(record):
+        return False
+    if not is_costume_target(record):
+        return False
     """
     ローカル保存済みの衣装画像と告知テキストを gpt-6-luna へ渡し、
     concept / style_tags / target_classes / gimmick を自動生成して記録する。
@@ -391,7 +403,7 @@ def main():
             print("⚠ OpenAI APIキーが見つからないため、AIメタデータ解析をスキップします。")
 
     for rec in records:
-        if rec.get("hidden"):
+        if rec.get("hidden") or is_protected_record(rec):
             continue
 
         rec_updated = False
