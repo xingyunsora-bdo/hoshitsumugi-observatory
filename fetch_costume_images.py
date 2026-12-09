@@ -43,7 +43,8 @@ def is_protected_record(record: dict) -> bool:
     """手動追記など、自動処理から保護すべきレコードかどうかを判定する。"""
     return str(record.get("source") or "").strip().lower() in PROTECTED_SOURCES
 
-COSTUME_PATTERN = re.compile(r"\x5b新衣装\x5d|新衣装|衣装箱|衣装セット|アバター|パール商店")
+COSTUME_STRICT_PATTERN = re.compile(r"\x5b新衣装\x5d|新衣装|衣装セット|アバター|武器衣装|メルブのアトリエ")
+NON_COSTUME_SALE_PATTERN = re.compile(r"包み|期待値|シルバー効率|パール箱|1\+1|マイレージ|クーポン")
 SKIP_URL_PATTERN = re.compile(
     r"(logo|icon|btn|button|sns|facebook|twitter|youtube|discord|banner_common|footer|header|spacer|blank)",
     re.IGNORECASE,
@@ -111,20 +112,38 @@ def atomic_write_json(path: Path, data: object) -> None:
 
 
 def is_costume_target(record: dict, quote: dict | None = None) -> bool:
-    """新衣装・パール商店の引用記事かどうかを判定"""
+    """新衣装・アバター記事かどうかを判定（包み・セール比較記事の誤爆を除外）"""
+    if str(record.get("id") or "").startswith("costume_"):
+        return True
+
+    tags_text = " ".join(record.get("tags") or [])
     if record.get("category") in ("公式アップデート", "活動ログ・時給"):
-        tags = " ".join(record.get("tags") or [])
-        if "パール商店" not in tags:
+        if "パール商店" not in tags_text:
             return False
 
-    parts = [
-        record.get("title", ""),
-        record.get("content", ""),
-        " ".join(record.get("tags") or []),
+    quote_titles = [quote.get("title", "")] if quote else [
+        q.get("title", "") for q in (record.get("quotes") or []) if isinstance(q, dict)
     ]
+    header_text = " ".join([record.get("title", ""), tags_text, *quote_titles])
+
+    # タイトル・タグ・引用タイトルに明確な新衣装ワードがあれば対象
+    if COSTUME_STRICT_PATTERN.search(header_text):
+        return True
+
+    body_parts = [record.get("content", "")]
     if quote:
-        parts.extend([quote.get("title", ""), quote.get("excerpt", "")])
-    return bool(COSTUME_PATTERN.search(" ".join(parts)))
+        body_parts.append(quote.get("excerpt", ""))
+    else:
+        body_parts.extend(
+            q.get("excerpt", "") for q in (record.get("quotes") or []) if isinstance(q, dict)
+        )
+    full_text = f"{header_text} {' '.join(body_parts)}"
+
+    # 包み・期待値・セール比較記事は、本文に「衣装箱」等が含まれても除外
+    if NON_COSTUME_SALE_PATTERN.search(full_text):
+        return False
+
+    return bool(COSTUME_STRICT_PATTERN.search(full_text))
 
 
 def extract_article_image_urls(page_url: str) -> list[str]:
