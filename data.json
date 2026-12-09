@@ -549,12 +549,7 @@
     ],
     "reactions": [],
     "content": "黒い真珠飾りの包みの期待値は割引後の基本価格で1パールあたり26801165.7シルバーでプレミアム衣装箱を買って取引所に流すより8.53倍お得\nhttps://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=20033",
-    "images": [
-      "images/costumes/d26c3a2a0e_0_01.webp",
-      "images/costumes/d26c3a2a0e_0_02.webp",
-      "images/costumes/d26c3a2a0e_0_03.webp",
-      "images/costumes/d26c3a2a0e_0_04.webp"
-    ],
+    "images": [],
     "sections": [],
     "meta": {
       "ai_processed": true,
@@ -574,14 +569,15 @@
       }
     ],
     "hidden": false,
-    "concept": "宮廷風のファンタジー衣装。ゆったりとした白い長袖ローブに金色の縁取りや細かな刺繍を施し、胸元には重ねた宝飾品を合わせている。宝石付きの冠や腕輪、胸飾りが豪華さを添え、格式と神秘性を感じさせる装い。",
+    "concept": "白い長袖のゆったりしたローブに金色の縁取りや細かな文様を配し、宝石付きの冠と首飾り、腕輪を重ねた装い。白と金を基調に、豪奢で異国の宮廷を思わせる雰囲気です。",
     "style_tags": [
       "ファンタジー",
+      "宮廷風",
       "ローブ",
       "白ベース",
       "金装飾",
-      "王冠",
-      "宝石装飾"
+      "冠",
+      "宝石"
     ],
     "target_classes": [],
     "gimmick": ""
