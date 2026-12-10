@@ -1,12 +1,15 @@
 name: Sync Forum QnA
 
 on:
+  schedule:
+    # 毎日 JST 08:15（UTC 23:15）に自動実行
+    - cron: "15 23 * * *"
   workflow_dispatch:
     inputs:
       max_pages:
-        description: "1回の実行で巡回する最大ページ数（テスト時は 1 推奨）"
+        description: "1回の実行で巡回する最大ページ数（通常は 3〜5 推奨）"
         required: true
-        default: "1"
+        default: "3"
         type: string
       reset_backfill:
         description: "1ページ目から2年分の再スキャンを行う場合は true"
