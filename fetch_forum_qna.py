@@ -173,6 +173,11 @@ def fetch_qna_list_page(session: requests.Session, page: int, now_jst: datetime)
                 if m_ans:
                     answer_count = int(m_ans.group(1))
 
+        answer_nodes = soup.select(
+            ".answer_list > li, .qna_answer_list > li, .answer_item, .answer_box, "
+            ".comment_list > li, .reply_list > li, .comment_item"
+        )
+        
         posted_dt = parse_forum_datetime(row_text, now_jst)
         items.append({
             "question_no": q_no,
@@ -273,7 +278,7 @@ def format_qna_with_ai(client: OpenAI, detail: dict) -> dict | None:
     payload = {
         "title": detail["raw_title"],
         "question": detail["raw_question"][:3000],
-        "answers": [a[:2000] for a in detail["raw_answers"][:8]],
+        "answers": [a[:2000] for a in detail["raw_answers"][:20]],
         "is_accepted": detail["is_accepted"],
     }
     try:
