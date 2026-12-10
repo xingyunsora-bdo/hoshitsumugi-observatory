@@ -254,6 +254,7 @@ def build_observatory_record(ai_item: dict, raw_post: dict) -> dict:
     """選別済みポストを星紡の天文台 data.json スキーマへ変換する。"""
     post_id = str(raw_post["id"])
     post_url = f"https://x.com/i/web/status/{post_id}"
+    category = DEFAULT_X_CATEGORY
 
     category = str(ai_item.get("category") or "").strip()
     if category not in ALLOWED_CATEGORIES:
