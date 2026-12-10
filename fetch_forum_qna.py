@@ -81,7 +81,7 @@ def load_state() -> dict:
     default_state = {
         "backfill_completed": False,
         "next_backfill_page": 1,
-        "known_topics": {},  # {topic_no: {"answer_count": int, "updated": str}}
+        "known_topics": {},  # {question_no: {"answer_count": int, "updated": str}}
         "last_run_at": None,
     }
     if not QNA_STATE_FILE.exists():
@@ -126,93 +126,137 @@ def parse_forum_datetime(text: str, now_jst: datetime) -> datetime | None:
 
 
 def fetch_qna_list_page(session: requests.Session, page: int, now_jst: datetime) -> list[dict]:
-    """一覧ページからスレッドURL・回答数・投稿日の概略を取得する。"""
-    resp = session.get(QNA_LIST_URL, params={"Page": page}, timeout=20)
+    """知識のオアシス一覧ページから質問URL・回答数・投稿日を取得する。"""
+    params = {
+        "_pageNo": page,
+        "_pageSize": 15,
+        "_searchType": 0,
+        "_sortType": 0,
+        "_filterType": 0,
+    }
+    resp = session.get(QNA_LIST_URL, params=params, timeout=20)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
+    page_title = soup.title.get_text(strip=True) if soup.title else "(titleなし)"
     items = []
     seen_nos = set()
 
-    # _topicNo を含むリンクを基点に親行（li / tr）を解析
-    for a in soup.select('a[href*="_topicNo="]'):
+    # 実URLは ForumQna/Detail?_questionNo=XXXXXX
+    for a in soup.select('a[href*="_questionNo="]'):
         href = a.get("href") or ""
         full_url = urljoin(FORUM_BASE_URL, href)
         qs = parse_qs(urlparse(full_url).query)
-        topic_no = (qs.get("_topicNo") or [""])[0].strip()
-        if not topic_no or topic_no in seen_nos:
+        q_no = (qs.get("_questionNo") or [""])[0].strip()
+        if not q_no or q_no in seen_nos:
             continue
-        seen_nos.add(topic_no)
+        seen_nos.add(q_no)
 
-        row = a.find_parent(["li", "tr", "div"])
+        row = a.find_parent(["li", "tr"]) or a.find_parent("div")
         row_text = row.get_text(" ", strip=True) if row else a.get_text(" ", strip=True)
 
-        # 回答数・コメント数の抽出（UI表記の揺れに対応）
-        answer_count = 0
-        m_ans = re.search(r"(?:回答|コメント)\s*[:：]?\s*(\d+)", row_text)
-        if m_ans:
-            answer_count = int(m_ans.group(1))
-        else:
-            # タイトル末尾の [2] や (2) 形式のフォールバック
-            m_bracket = re.search(r"[\[\(](\d+)[\]\)]\s*$", a.get_text(" ", strip=True))
-            if m_bracket:
-                answer_count = int(m_bracket.group(1))
+        # 回答数の抽出（一覧では日付(UTC+9)の直後や専用要素に数字が入る）
+        answer_count: int | None = None
+        if row:
+            ans_el = row.select_one('[class*="answer"], [class*="reply"], [class*="comment"]')
+            if ans_el:
+                m_el = re.search(r"(\d+)", ans_el.get_text(" ", strip=True))
+                if m_el:
+                    answer_count = int(m_el.group(1))
+
+        if answer_count is None:
+            m_utc = re.search(r"\(UTC\+9\)\s*(\d+)\b", row_text)
+            if m_utc:
+                answer_count = int(m_utc.group(1))
+            else:
+                m_ans = re.search(r"(?:回答|コメント)\s*[:：]?\s*(\d+)", row_text)
+                if m_ans:
+                    answer_count = int(m_ans.group(1))
 
         posted_dt = parse_forum_datetime(row_text, now_jst)
         items.append({
-            "topic_no": topic_no,
-            "url": f"{FORUM_BASE_URL}/JP/ja-JP/Forum/ForumTopic/Detail?_topicNo={topic_no}",
+            "question_no": q_no,
+            "url": f"{FORUM_BASE_URL}/JP/ja-JP/Forum/ForumQna/Detail?_questionNo={q_no}",
             "raw_title": a.get_text(" ", strip=True),
             "answer_count": answer_count,
             "posted_dt": posted_dt,
         })
 
-    print(f"  [一覧解析] HTTP {resp.status_code} / 検出スレッド数: {len(items)} 件")
+    print(f"  [一覧解析] HTTP {resp.status_code} / HTML {len(resp.text)}文字 / title={page_title} / 検出: {len(items)}件")
     for preview in items[:3]:
-        print(f"    例: topicNo={preview['topic_no']} / 回答数判定={preview['answer_count']} / 日付={preview['posted_dt']} / {preview['raw_title'][:25]}")
+        print(
+            f"    例: questionNo={preview['question_no']} / 回答数={preview['answer_count']} "
+            f"/ 日付={preview['posted_dt']} / {preview['raw_title'][:28]}"
+        )
 
     return items
 
 
 def fetch_qna_detail(session: requests.Session, url: str, now_jst: datetime) -> dict | None:
-    """個別スレッドページから質問本文・投稿日時・回答一覧・採択有無を取得する。"""
+    """個別質問ページから質問本文・投稿日時・回答一覧・解決/採択有無を取得する。"""
     resp = session.get(url, timeout=20)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    # タイトル・質問本文・投稿日時（Pearl Abyss フォーラムの標準クラス＋フォールバック）
-    title_el = soup.select_one(".topic_title, .view_title, h2, h3")
+    # 質問セクション候補
+    q_container = soup.select_one(
+        ".qna_question, .question_area, .question_wrap, .question_box, .view_detail_area, .board_view"
+    )
+    scope = q_container or soup
+
+    title_el = scope.select_one(
+        ".question_title, .qna_title, .topic_title, .view_title, h2, h3"
+    )
     raw_title = title_el.get_text(" ", strip=True) if title_el else ""
 
-    body_el = soup.select_one(".topic_desc, .view_cont, .board_view_cont, article")
+    body_el = scope.select_one(
+        ".question_desc, .question_cont, .qna_desc, .contents_area, .topic_desc, .view_cont, .board_view_cont, article"
+    )
     raw_question = body_el.get_text("\n", strip=True) if body_el else ""
-    if not raw_question:
-        return None
 
-    date_el = soup.select_one(".topic_date, .view_date, .date, time")
+    date_el = scope.select_one(".date, .question_date, .topic_date, .view_date, time")
     asked_dt = parse_forum_datetime(date_el.get_text(" ", strip=True) if date_el else "", now_jst)
 
-    # 回答（コメント）要素の抽出
+    # 回答セクション候補
     raw_answers = []
     is_accepted = False
     answered_dt = None
 
-    comment_nodes = soup.select(".comment_list > li, .reply_list > li, .comment_item, .answer_item")
-    for node in comment_nodes:
+    answer_nodes = soup.select(
+        ".answer_list > li, .qna_answer_list > li, .answer_item, .answer_box, "
+        ".comment_list > li, .reply_list > li, .comment_item, [class*='answer_wrap'] li"
+    )
+    for node in answer_nodes:
         node_text = node.get_text(" ", strip=True)
-        if any(k in node_text for k in ("ベストアンサー", "採択", "Selected", "Best")):
+        if any(k in node_text for k in ("ベストアンサー", "採択", "解決済", "Selected", "Best")):
             is_accepted = True
 
-        ans_body_el = node.select_one(".comment_desc, .reply_cont, .comment_text, p")
+        ans_body_el = node.select_one(
+            ".answer_desc, .answer_cont, .contents_area, .comment_desc, .reply_cont, .comment_text"
+        )
         ans_text = ans_body_el.get_text("\n", strip=True) if ans_body_el else node.get_text("\n", strip=True)
         ans_text = ans_text.strip()
-        if ans_text and ans_text not in raw_answers:
+        if ans_text and ans_text != raw_question and ans_text not in raw_answers:
             raw_answers.append(ans_text)
 
-        c_date_el = node.select_one(".date, .comment_date, time")
+        c_date_el = node.select_one(".date, .answer_date, .comment_date, time")
         c_dt = parse_forum_datetime(c_date_el.get_text(" ", strip=True) if c_date_el else "", now_jst)
         if c_dt and (answered_dt is None or c_dt > answered_dt):
             answered_dt = c_dt
+
+    # 詳細ページ解析の診断ログ（質問または回答が0件なら候補クラスを出力）
+    if not raw_question or not raw_answers:
+        found_classes = sorted({
+            c for tag in soup.select("[class]") for c in tag.get("class", [])
+            if any(k in c.lower() for k in ("qna", "quest", "answ", "reply", "comm", "cont", "desc", "view"))
+        })[:20]
+        print(
+            f"  [詳細診断] url={url} / 質問文字数={len(raw_question)} / 回答検出={len(raw_answers)}件 "
+            f"/ 候補クラス={found_classes}"
+        )
+
+    if not raw_question:
+        return None
 
     return {
         "raw_title": raw_title,
@@ -296,11 +340,11 @@ def main():
             break
 
         if not list_items:
-            reached_2year_limit = True
+            print("一覧からスレッドを検出できなかったため終了します。")
             break
 
         for item in list_items:
-            tno = item["topic_no"]
+            qno = item["question_no"]
             posted_dt = item["posted_dt"]
 
             # 一覧時点で2年より古いと判明した場合は打ち切り
@@ -309,19 +353,23 @@ def main():
                 reached_2year_limit = True
                 break
 
-            # 回答0件はスキップ
-            if item["answer_count"] <= 0:
+            # 一覧で確実に「回答0件」と判定できた場合のみスキップ
+            if item["answer_count"] == 0:
                 continue
 
-            prev = known_topics.get(tno)
-            if prev and int(prev.get("answer_count", 0)) >= item["answer_count"]:
+            prev = known_topics.get(qno)
+            if (
+                prev
+                and item["answer_count"] is not None
+                and int(prev.get("answer_count", 0)) >= item["answer_count"]
+            ):
                 continue
 
             time.sleep(REQUEST_INTERVAL_SEC)
             try:
                 detail = fetch_qna_detail(session, item["url"], now_jst)
             except Exception as e:
-                print(f"  [詳細取得エラー] topicNo={tno}: {e}")
+                print(f"  [詳細取得エラー] questionNo={qno}: {e}")
                 continue
 
             if not detail or not detail["raw_answers"]:
@@ -332,17 +380,20 @@ def main():
                 reached_2year_limit = True
                 break
 
+            if prev and int(prev.get("answer_count", 0)) >= len(detail["raw_answers"]):
+                continue
+
             ai_res = format_qna_with_ai(client, detail)
-            known_topics[tno] = {
+            known_topics[qno] = {
                 "answer_count": len(detail["raw_answers"]),
                 "updated": now_jst.isoformat(),
             }
 
             if not ai_res:
-                print(f"  [除外] topicNo={tno}（未解決・ノイズ判定）")
+                print(f"  [除外] questionNo={qno}（未解決・ノイズ判定）")
                 continue
 
-            rec_id = f"qna_{tno}"
+            rec_id = f"qna_{qno}"
             tags = []
             for t in ["Q&A", *[str(x) for x in (ai_res.get("tags") or [])]]:
                 cleaned = t.lstrip("#").strip()
@@ -352,10 +403,10 @@ def main():
             answered_iso = (detail["answered_dt"] or asked_dt).isoformat()
             record_map[rec_id] = {
                 "id": rec_id,
-                "topic_no": tno,
+                "question_no": qno,
                 "source": "forum_qna",
                 "category": "Q&A・攻略知識",
-                "title": str(ai_res.get("title") or detail["raw_title"]).strip(),
+                "title": str(ai_res.get("title") or detail["raw_title"] or item["raw_title"]).strip(),
                 "author": "知識のオアシス（自動収集）",
                 "timestamp": asked_dt.isoformat(),
                 "answered_at": answered_iso,
