@@ -534,7 +534,7 @@
   </div>
 
   <script>
-    const CATEGORIES = ["すべて", "パール商店", "有益情報・資料", "公式アップデート", "所感・観測メモ", "活動ログ・時給"];
+    const CATEGORIES = ["すべて", "パール商店", "有益情報・資料", "公式アップデート", "所感・観測メモ", "活動ログ・時給", "X反応"];
     const PEARL_SUBS = [
       { key: "all", label: "すべて" },
       { key: "costume", label: "新衣装・アバター" },
@@ -584,8 +584,8 @@
       // 明示的に「パール商店」カテゴリ、または #パール商店 タグがある場合
       const explicitPearl = item.category === "パール商店" || /#?パール商店/.test(tagText);
 
-      // 公式アップデートまとめ・活動ログは誤爆防止のため原則除外（明示タグがある場合のみ許可）
-      const excludedCats = ["公式アップデート", "活動ログ・時給"];
+      // 公式アップデートまとめ・活動ログ・X反応は誤爆防止のため原則除外（明示タグがある場合のみ許可）
+      const excludedCats = ["公式アップデート", "活動ログ・時給", "X反応"];
       if (!explicitPearl && excludedCats.includes(item.category)) {
         return { isPearl: false, sub: null, subLabel: "" };
       }
