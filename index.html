@@ -531,6 +531,58 @@
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.45);
     }
+    /* X反応カード（要約表示＋原文折りたたみ） */
+    .x-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .x-raw-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: var(--surface-sub);
+      color: #7dd3fc;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .x-raw-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+
+    .x-source-link {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .x-source-link:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    .x-raw-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-left: 3px solid #38bdf8;
+    }
+
+    .x-raw-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
   </style>
 </head>
 <body>
@@ -894,6 +946,68 @@
       }
     }
 
+    function parseXPostContent(item) {
+      const content = String(item.content || "");
+      const sepMatch = content.match(/\n*---\s*原文\s*---\n*/);
+      if (!sepMatch) return null;
+
+      const summary = content.slice(0, sepMatch.index).trim();
+      let rawPart = content.slice(sepMatch.index + sepMatch[0].length).trim();
+
+      let postUrl = String(item.source_url || "").trim();
+      const urlMatch = rawPart.match(/\n*元ポスト[:：]\s*(https?:\/\/\S+)\s*$/);
+      if (urlMatch) {
+        if (!postUrl) postUrl = urlMatch[1];
+        rawPart = rawPart.slice(0, urlMatch.index).trim();
+      }
+
+      return { summary, rawText: rawPart, postUrl };
+    }
+
+    function renderXPostBody(item, keywords) {
+      const parsed = parseXPostContent(item);
+      if (!parsed || !parsed.rawText) return null;
+
+      const rawHit = keywords.length > 0
+        && keywords.some(kw => parsed.rawText.toLowerCase().includes(kw));
+      const closedLabel = rawHit ? "原文確認（検索ヒット）" : "原文確認";
+
+      const summaryHtml = parsed.summary
+        ? `<div class="card-content">${formatText(parsed.summary, keywords)}</div>`
+        : "";
+
+      const linkHtml = parsed.postUrl
+        ? `<a class="x-source-link" href="${escapeHtml(parsed.postUrl)}" target="_blank" rel="noopener noreferrer">🔗 元ポストを開く</a>`
+        : "";
+
+      return `
+        ${summaryHtml}
+        <div class="x-actions">
+          <button type="button" class="x-raw-btn" data-closed-label="${escapeHtml(closedLabel)}" onclick="toggleXRaw(this)">${escapeHtml(closedLabel)}</button>
+          ${linkHtml}
+        </div>
+        <div class="x-raw-box hidden">
+          <div class="x-raw-label">原文</div>
+          <div class="card-content">${formatText(parsed.rawText, keywords)}</div>
+        </div>
+      `;
+    }
+
+    function toggleXRaw(btn) {
+      const card = btn.closest(".card");
+      const rawBox = card.querySelector(".x-raw-box");
+      if (!rawBox) return;
+
+      const isHidden = rawBox.classList.contains("hidden");
+      if (isHidden) {
+        rawBox.classList.remove("hidden");
+        btn.textContent = "原文を閉じる";
+      } else {
+        rawBox.classList.add("hidden");
+        btn.textContent = btn.dataset.closedLabel || "原文確認";
+      }
+    }
+
     function renderTabs() {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = "";
@@ -991,10 +1105,26 @@
       }
 
       list.innerHTML = filtered.map(item => {
-        const hasSections = Array.isArray(item.sections) && item.sections.length > 0;
-        const body = hasSections
-          ? renderSectionsBody(item, keywords)
-          : renderContentBody(item, keywords);
+        const isXPost = item.source === "x_api" || item.category === "X反応";
+        const xBodyHtml = isXPost ? renderXPostBody(item, keywords) : null;
+
+        let bodyHtml = "";
+        if (xBodyHtml) {
+          bodyHtml = xBodyHtml;
+        } else {
+          const hasSections = Array.isArray(item.sections) && item.sections.length > 0;
+          const body = hasSections
+            ? renderSectionsBody(item, keywords)
+            : renderContentBody(item, keywords);
+
+          bodyHtml = body.collapsible
+            ? `
+              <div class="view-short">${body.shortHtml}</div>
+              <div class="view-full hidden">${body.fullHtml}</div>
+              <button type="button" class="toggle-btn" onclick="toggleCard(this)">全文を表示</button>
+            `
+            : body.fullHtml;
+        }
 
         const titleHtml = item.title
           ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
@@ -1027,14 +1157,6 @@
               `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
             ).join("")}</div>`
           : "";
-
-        const bodyHtml = body.collapsible
-          ? `
-            <div class="view-short">${body.shortHtml}</div>
-            <div class="view-full hidden">${body.fullHtml}</div>
-            <button type="button" class="toggle-btn" onclick="toggleCard(this)">全文を表示</button>
-          `
-          : body.fullHtml;
 
         const subBadgeHtml = item._pearl.isPearl
           ? `<span class="badge badge-pearl">${escapeHtml(item.category === "パール商店" ? item._pearl.subLabel : "パール商店・" + item._pearl.subLabel)}</span>`
