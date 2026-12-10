@@ -48,7 +48,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add qna_data.json qna_state.json 2>/dev/null || true
+          if [ -f qna_data.json ]; then git add qna_data.json; fi
+          if [ -f qna_state.json ]; then git add qna_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update Forum QnA knowledge base"
             git pull --rebase origin main
