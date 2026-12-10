@@ -265,6 +265,43 @@
     "hidden": false
   },
   {
+    "id": "bdo_update_34919",
+    "source": "official_update",
+    "category": "公式アップデート",
+    "title": "12月10日（木）最新バージョンアップデートのお知らせ",
+    "author": "公式アップデート",
+    "timestamp": "2026-12-10T00:00:00+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=34919"
+    ],
+    "reactions": [],
+    "content": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=34919",
+    "images": [],
+    "sections": [
+      {
+        "heading": "アップデート概要",
+        "body": "2026年12月10日（木）に、黒い砂漠の最新バージョンが適用されました。\n\nログイン中の場合は、ゲームを終了して再度ログインすると、アップデート内容がゲーム内に反映されます。"
+      },
+      {
+        "heading": "適用内容",
+        "body": "今後実装予定のコンテンツに関連する一部アイテムの名称を修正しました。"
+      },
+      {
+        "heading": "お詫び",
+        "body": "本件により冒険者の皆様にご迷惑をおかけしたことをお詫び申し上げます。今後とも黒い砂漠をよろしくお願いいたします。"
+      }
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [],
+    "hidden": false
+  },
+  {
     "id": "guide_20261209_beginner",
     "source": "manual",
     "category": "有益情報・資料",
