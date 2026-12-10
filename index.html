@@ -19,6 +19,7 @@
       --tag-log: #52c99b;
       --tag-update: #f59e0b;
       --tag-pearl: #f472b6;
+      --tag-qna: #60a5fa;
     }
 
     * { box-sizing: border-box; }
@@ -469,7 +470,7 @@
     .quote-link:hover {
       text-decoration: underline;
     }
-    
+
     /* 衣装コンセプト・スタイルタグ（AIメタデータ） */
     .costume-meta {
       margin-top: 10px;
@@ -525,12 +526,13 @@
       color: #111524;
       font-weight: 700;
     }
-    
+
     .badge-x {
       background: rgba(56, 189, 248, 0.16);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.45);
     }
+
     /* X反応カード（要約表示＋原文折りたたみ） */
     .x-actions {
       display: flex;
@@ -583,6 +585,83 @@
       color: #7dd3fc;
       margin-bottom: 4px;
     }
+
+    /* 公式Q&A要約カード（検索キーワード入力時のみ表示） */
+    .qna-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px;
+      font-size: 0.82rem;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .qna-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(96, 165, 250, 0.3);
+    }
+
+    .card.is-qna-card {
+      border-left: 3px solid var(--tag-qna);
+    }
+
+    .badge-qna {
+      background: rgba(96, 165, 250, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+    }
+
+    .qna-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .qna-tag-chip {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(96, 165, 250, 0.08);
+      color: #bfdbfe;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .qna-tag-chip:hover {
+      background: rgba(96, 165, 250, 0.22);
+      border-color: var(--tag-qna);
+    }
+
+    .qna-tag-chip.active {
+      background: var(--tag-qna);
+      border-color: var(--tag-qna);
+      color: #111524;
+      font-weight: 700;
+    }
+
+    .qna-footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(44, 54, 90, 0.8);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .qna-official-link {
+      font-size: 0.82rem;
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .qna-official-link:hover {
+      color: #dbeafe;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -593,7 +672,7 @@
         <div class="meta-status" id="statusText">読み込み中...</div>
       </div>
       <div class="controls">
-        <input type="search" id="searchInput" placeholder="キーワード検索（スペース区切りでAND検索）" />
+        <input type="search" id="searchInput" placeholder="キーワード検索（スペース区切りでAND検索・公式Q&Aも横断検索）" />
         <select id="sortSelect" aria-label="並び順">
           <option value="desc">新しい順</option>
           <option value="asc">古い順</option>
@@ -623,6 +702,7 @@
     const COLLAPSE_LINES = 8;
 
     let allRecords = [];
+    let qnaRecords = [];
     let activeCategory = "すべて";
     let activePearlSub = "all";
 
@@ -746,6 +826,16 @@
       });
     }
 
+    function formatDateShort(isoString) {
+      const d = new Date(isoString);
+      if (isNaN(d.getTime())) return String(isoString || "").slice(0, 10);
+      return d.toLocaleDateString("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+    }
+
     function getBadgeClass(category) {
       if (category === "パール商店") return "badge-pearl";
       if (category === "有益情報・資料") return "badge-info";
@@ -760,10 +850,22 @@
       const secText = Array.isArray(item.sections)
         ? item.sections.map(s => `${s.heading || ""} ${s.body || ""}`).join(" ")
         : "";
+      const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
+
+      // 公式Q&A要約は原文（raw_question/raw_answers）を除き、タイトル・要約・タグのみを検索対象にする
+      if (item._isQna) {
+        return [
+          "公式q&a",
+          "知識のオアシス",
+          item.title || "",
+          tagText,
+          secText
+        ].join(" ").toLowerCase();
+      }
+
       const quoteText = Array.isArray(item.quotes)
         ? item.quotes.map(q => `${q.title || ""} ${q.excerpt || ""} ${q.url || ""}`).join(" ")
         : "";
-      const tagText = Array.isArray(item.tags) ? item.tags.join(" ") : "";
       const styleTagText = Array.isArray(item.style_tags) ? item.style_tags.join(" ") : "";
       const classText = Array.isArray(item.target_classes) ? item.target_classes.join(" ") : "";
       const pearlLabel = item._pearl && item._pearl.isPearl ? `パール商店 ${item._pearl.subLabel}` : "";
@@ -784,16 +886,19 @@
     }
 
     function toggleSearchTag(tag) {
+      const cleanTag = String(tag || "").replace(/^#/, "").trim();
+      if (!cleanTag) return;
+
       const input = document.getElementById("searchInput");
       const current = input.value.trim();
       const tokens = current ? current.split(/\s+/) : [];
-      const lowerTag = tag.toLowerCase();
+      const lowerTag = cleanTag.toLowerCase();
       const existsIdx = tokens.findIndex(t => t.toLowerCase() === lowerTag);
 
       if (existsIdx >= 0) {
         tokens.splice(existsIdx, 1);
       } else {
-        tokens.push(tag);
+        tokens.push(cleanTag);
       }
 
       input.value = tokens.join(" ");
@@ -1008,6 +1113,126 @@
       }
     }
 
+    // 公式Q&A要約カード描画（原文は表示せず、AI要約＋タグ＋公式リンクのみ）
+    function renderQnaCard(item, keywords) {
+      const sectionsHtml = (Array.isArray(item.sections) ? item.sections : []).map(sec => `
+        <div class="section-block">
+          ${sec.heading ? `<div class="section-heading">▸ ${formatText(sec.heading, keywords)}</div>` : ""}
+          <div class="card-content">${formatText(sec.body || "", keywords)}</div>
+        </div>
+      `).join("");
+
+      const tags = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
+      const tagsHtml = tags.length > 0
+        ? `<div class="qna-tag-list">${tags.map(tag => {
+            const clean = String(tag).replace(/^#/, "").trim();
+            const isActive = keywords.includes(clean.toLowerCase());
+            const jsTag = clean.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+            return `<button type="button" class="qna-tag-chip${isActive ? " active" : ""}" onclick="toggleSearchTag('${jsTag}')">#${escapeHtml(clean)}</button>`;
+          }).join("")}</div>`
+        : "";
+
+      const footerHtml = item.source_url
+        ? `<div class="qna-footer">
+            <a class="qna-official-link" href="${escapeHtml(item.source_url)}" target="_blank" rel="noopener noreferrer">
+              公式フォーラム（知識のオアシス）で元スレッドを見る ↗
+            </a>
+          </div>`
+        : "";
+
+      return `
+        <article class="card is-qna-card">
+          <div class="card-header">
+            <div class="badge-group">
+              <span class="badge badge-qna">公式Q&amp;A要約</span>
+            </div>
+            <span class="card-date">${formatDateShort(item.timestamp)} ・ 知識のオアシス</span>
+          </div>
+          ${item.title ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>` : ""}
+          ${sectionsHtml}
+          ${tagsHtml}
+          ${footerHtml}
+        </article>
+      `;
+    }
+
+    function renderMainCard(item, keywords) {
+      const isXPost = item.source === "x_api" || item.category === "X反応";
+      const xBodyHtml = isXPost ? renderXPostBody(item, keywords) : null;
+
+      let bodyHtml = "";
+      if (xBodyHtml) {
+        bodyHtml = xBodyHtml;
+      } else {
+        const hasSections = Array.isArray(item.sections) && item.sections.length > 0;
+        const body = hasSections
+          ? renderSectionsBody(item, keywords)
+          : renderContentBody(item, keywords);
+
+        bodyHtml = body.collapsible
+          ? `
+            <div class="view-short">${body.shortHtml}</div>
+            <div class="view-full hidden">${body.fullHtml}</div>
+            <button type="button" class="toggle-btn" onclick="toggleCard(this)">全文を表示</button>
+          `
+          : body.fullHtml;
+      }
+
+      const titleHtml = item.title
+        ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
+        : "";
+
+      const isPearlPost = item._pearl && item._pearl.isPearl;
+      const galleryClass = isPearlPost ? "card-images costume-gallery" : "card-images";
+
+      const quotesHtml = (Array.isArray(item.quotes) && item.quotes.length > 0)
+        ? `<div class="quote-list">${item.quotes.map(q => {
+            const qImages = (Array.isArray(q.images) && q.images.length > 0)
+              ? `<div class="${galleryClass}">${q.images.map(src =>
+                  `<img src="${escapeHtml(src)}" loading="lazy" alt="引用見本画像" onclick="openModal('${escapeHtml(src)}')" />`
+                ).join("")}</div>`
+              : "";
+            return `
+              <blockquote class="quote-card ${item._pearl.isPearl ? "quote-pearl" : ""}" style="margin:0;">
+                <div class="quote-title">引用：${formatText(q.title || "参照記事", keywords)}</div>
+                <div class="quote-excerpt">${formatText(q.excerpt || "", keywords)}</div>
+                ${q.url ? `<a class="quote-link" href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(q.url)}</a>` : ""}
+                ${qImages}
+              </blockquote>
+            `;
+          }).join("")}</div>`
+        : "";
+
+      const imagesHtml = (item.images && item.images.length > 0)
+        ? `<div class="${galleryClass}">${item.images.map(src =>
+            `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
+          ).join("")}</div>`
+        : "";
+
+      const subBadgeHtml = item._pearl.isPearl
+        ? `<span class="badge badge-pearl">${escapeHtml(item.category === "パール商店" ? item._pearl.subLabel : "パール商店・" + item._pearl.subLabel)}</span>`
+        : "";
+
+      const costumeMetaHtml = renderCostumeMeta(item, keywords);
+
+      return `
+        <article class="card">
+          <div class="card-header">
+            <div class="badge-group">
+              <span class="badge ${getBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
+              ${subBadgeHtml}
+            </div>
+            <span class="card-date">${formatDate(item.timestamp)} ・ ${escapeHtml(item.author || "unknown")}</span>
+          </div>
+          ${titleHtml}
+          ${bodyHtml}
+          ${costumeMetaHtml}
+          ${quotesHtml}
+          ${imagesHtml}
+        </article>
+      `;
+    }
+
     function renderTabs() {
       const container = document.getElementById("categoryTabs");
       container.innerHTML = "";
@@ -1077,7 +1302,8 @@
       const keywords = query ? query.split(/\s+/) : [];
       const sortOrder = document.getElementById("sortSelect").value;
 
-      let filtered = allRecords.filter(item => {
+      // 1. 通常アーカイブ（data.json）の絞り込み
+      let filteredMain = allRecords.filter(item => {
         if (activeCategory === "パール商店") {
           if (!item._pearl.isPearl) return false;
           if (activePearlSub !== "all" && item._pearl.sub !== activePearlSub) return false;
@@ -1090,97 +1316,50 @@
         return keywords.every(kw => target.includes(kw));
       });
 
-      filtered.sort((a, b) => {
+      filteredMain.sort((a, b) => {
         const diff = new Date(b.timestamp) - new Date(a.timestamp);
         return sortOrder === "desc" ? diff : -diff;
       });
 
-      document.getElementById("statusText").textContent =
-        `表示中: ${filtered.length}件 / 全${allRecords.length}件`;
+      // 2. 公式Q&A要約（qna_data.json）：検索キーワード入力時かつ「すべて」タブ選択時のみ横断検索
+      let filteredQna = [];
+      if (keywords.length > 0 && activeCategory === "すべて" && qnaRecords.length > 0) {
+        filteredQna = qnaRecords.filter(item => {
+          const target = buildSearchTarget(item);
+          return keywords.every(kw => target.includes(kw));
+        });
+
+        filteredQna.sort((a, b) => {
+          const diff = new Date(b.timestamp) - new Date(a.timestamp);
+          return sortOrder === "desc" ? diff : -diff;
+        });
+      }
+
+      const totalShown = filteredMain.length + filteredQna.length;
+      const statusEl = document.getElementById("statusText");
+      if (filteredQna.length > 0) {
+        statusEl.textContent =
+          `表示中: ${totalShown}件（アーカイブ ${filteredMain.length}件 + 公式Q&A ${filteredQna.length}件）`;
+      } else {
+        const qnaNote = qnaRecords.length > 0 ? ` ・ 公式Q&A検索対応 ${qnaRecords.length}件` : "";
+        statusEl.textContent = `表示中: ${filteredMain.length}件 / 全${allRecords.length}件${qnaNote}`;
+      }
 
       const list = document.getElementById("recordList");
-      if (filtered.length === 0) {
+      if (totalShown === 0) {
         list.innerHTML = '<div class="empty-state">該当する観測記録はありません。</div>';
         return;
       }
 
-      list.innerHTML = filtered.map(item => {
-        const isXPost = item.source === "x_api" || item.category === "X反応";
-        const xBodyHtml = isXPost ? renderXPostBody(item, keywords) : null;
+      const mainHtml = filteredMain.map(item => renderMainCard(item, keywords)).join("");
+      const qnaHtml = filteredQna.length > 0
+        ? `
+          <div class="qna-divider">公式フォーラム「知識のオアシス」要約ヒット（${filteredQna.length}件）</div>
+          ${filteredQna.map(item => renderQnaCard(item, keywords)).join("")}
+        `
+        : "";
 
-        let bodyHtml = "";
-        if (xBodyHtml) {
-          bodyHtml = xBodyHtml;
-        } else {
-          const hasSections = Array.isArray(item.sections) && item.sections.length > 0;
-          const body = hasSections
-            ? renderSectionsBody(item, keywords)
-            : renderContentBody(item, keywords);
-
-          bodyHtml = body.collapsible
-            ? `
-              <div class="view-short">${body.shortHtml}</div>
-              <div class="view-full hidden">${body.fullHtml}</div>
-              <button type="button" class="toggle-btn" onclick="toggleCard(this)">全文を表示</button>
-            `
-            : body.fullHtml;
-        }
-
-        const titleHtml = item.title
-          ? `<h2 class="card-title">${formatText(item.title, keywords)}</h2>`
-          : "";
-
-        // 変更後（パール商店カテゴリの記事すべてに適用）
-        const isPearlPost = item._pearl && item._pearl.isPearl;
-        const galleryClass = isPearlPost ? "card-images costume-gallery" : "card-images";
-
-        const quotesHtml = (Array.isArray(item.quotes) && item.quotes.length > 0)
-          ? `<div class="quote-list">${item.quotes.map(q => {
-              const qImages = (Array.isArray(q.images) && q.images.length > 0)
-                ? `<div class="${galleryClass}">${q.images.map(src =>
-                    `<img src="${escapeHtml(src)}" loading="lazy" alt="引用見本画像" onclick="openModal('${escapeHtml(src)}')" />`
-                  ).join("")}</div>`
-                : "";
-              return `
-                <blockquote class="quote-card ${item._pearl.isPearl ? "quote-pearl" : ""}" style="margin:0;">
-                  <div class="quote-title">引用：${formatText(q.title || "参照記事", keywords)}</div>
-                  <div class="quote-excerpt">${formatText(q.excerpt || "", keywords)}</div>
-                  ${q.url ? `<a class="quote-link" href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(q.url)}</a>` : ""}
-                  ${qImages}
-                </blockquote>
-              `;
-            }).join("")}</div>`
-          : "";
-
-        const imagesHtml = (item.images && item.images.length > 0)
-          ? `<div class="${galleryClass}">${item.images.map(src =>
-              `<img src="${escapeHtml(src)}" loading="lazy" alt="添付画像" onclick="openModal('${escapeHtml(src)}')" />`
-            ).join("")}</div>`
-          : "";
-
-        const subBadgeHtml = item._pearl.isPearl
-          ? `<span class="badge badge-pearl">${escapeHtml(item.category === "パール商店" ? item._pearl.subLabel : "パール商店・" + item._pearl.subLabel)}</span>`
-          : "";
-
-        const costumeMetaHtml = renderCostumeMeta(item, keywords);
-
-        return `
-          <article class="card">
-            <div class="card-header">
-              <div class="badge-group">
-                <span class="badge ${getBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
-                ${subBadgeHtml}
-              </div>
-              <span class="card-date">${formatDate(item.timestamp)} ・ ${escapeHtml(item.author || "unknown")}</span>
-            </div>
-            ${titleHtml}
-            ${bodyHtml}
-            ${costumeMetaHtml}
-            ${quotesHtml}
-            ${imagesHtml}
-          </article>
-        `;
-      }).join("");
+      list.innerHTML = mainHtml + qnaHtml;
     }
 
     function openModal(src) {
@@ -1190,12 +1369,34 @@
 
     async function init() {
       try {
-        const res = await fetch(`data.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("data.json の読み込みに失敗しました");
-        const rawRecords = await res.json();
-        allRecords = rawRecords
+        const cacheBust = Date.now();
+        const [mainRes, qnaRes] = await Promise.all([
+          fetch(`data.json?t=${cacheBust}`),
+          fetch(`qna_data.json?t=${cacheBust}`).catch(() => null)
+        ]);
+
+        if (!mainRes.ok) throw new Error("data.json の読み込みに失敗しました");
+        const rawRecords = await mainRes.json();
+        allRecords = (Array.isArray(rawRecords) ? rawRecords : [])
           .filter(item => !item.hidden)
           .map(item => ({ ...item, _pearl: getPearlInfo(item) }));
+
+        if (qnaRes && qnaRes.ok) {
+          try {
+            const rawQna = await qnaRes.json();
+            qnaRecords = (Array.isArray(rawQna) ? rawQna : [])
+              .filter(item => !item.hidden)
+              .map(item => ({
+                ...item,
+                _isQna: true,
+                _pearl: { isPearl: false, sub: null, subLabel: "" }
+              }));
+          } catch (qnaErr) {
+            console.warn("qna_data.json の解析をスキップしました:", qnaErr);
+            qnaRecords = [];
+          }
+        }
+
         renderTabs();
         renderRecords();
       } catch (err) {
