@@ -500,6 +500,12 @@
       color: #111524;
       font-weight: 700;
     }
+    
+    .badge-x {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
   </style>
 </head>
 <body>
@@ -669,6 +675,7 @@
       if (category === "公式アップデート") return "badge-update";
       if (category === "所感・観測メモ") return "badge-memo";
       if (category === "活動ログ・時給") return "badge-log";
+      if (category === "X反応") return "badge-x";
       return "";
     }
 
