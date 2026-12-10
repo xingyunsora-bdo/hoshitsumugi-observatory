@@ -25,7 +25,8 @@ REQUEST_INTERVAL_SEC = 2.0  # 公式サーバー負荷配慮の待機時間
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; HoshitsumugiObservatoryBot/1.0; +https://xingyunsora-bdo.github.io/hoshitsumugi-observatory/)",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
 }
 
@@ -165,6 +166,10 @@ def fetch_qna_list_page(session: requests.Session, page: int, now_jst: datetime)
             "answer_count": answer_count,
             "posted_dt": posted_dt,
         })
+
+    print(f"  [一覧解析] HTTP {resp.status_code} / 検出スレッド数: {len(items)} 件")
+    for preview in items[:3]:
+        print(f"    例: topicNo={preview['topic_no']} / 回答数判定={preview['answer_count']} / 日付={preview['posted_dt']} / {preview['raw_title'][:25]}")
 
     return items
 
