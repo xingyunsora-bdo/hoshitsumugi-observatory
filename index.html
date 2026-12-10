@@ -892,6 +892,7 @@
         const btn = document.createElement("button");
         btn.className = "tab-btn"
           + (cat === "パール商店" ? " pearl-tab" : "")
+          + (cat === "X反応" ? " x-tab" : "")
           + (activeCategory === cat ? " active" : "");
         btn.textContent = `${cat} (${count})`;
         btn.onclick = () => {
