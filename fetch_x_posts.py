@@ -256,10 +256,6 @@ def build_observatory_record(ai_item: dict, raw_post: dict) -> dict:
     post_url = f"https://x.com/i/web/status/{post_id}"
     category = DEFAULT_X_CATEGORY
 
-    category = str(ai_item.get("category") or "").strip()
-    if category not in ALLOWED_CATEGORIES:
-        category = "所感・観測メモ"
-
     title = str(ai_item.get("title") or "").strip() or "X観測メモ（黒い砂漠）"
     summary = str(ai_item.get("summary") or "").strip()
     raw_text = str(raw_post.get("text") or "").strip()
