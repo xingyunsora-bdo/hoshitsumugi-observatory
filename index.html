@@ -102,19 +102,23 @@
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
+      align-items: center;
     }
 
     .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       white-space: nowrap;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      line-height: 1.2;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -122,6 +126,16 @@
     .tab-btn:hover {
       background: var(--surface-hover);
       color: var(--text);
+      border-color: #3f4d7a;
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .tab-btn.active {
@@ -140,6 +154,11 @@
     .tab-btn.x-tab.active {
       background: #38bdf8;
       border-color: #38bdf8;
+      color: #111524;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(17, 21, 36, 0.18);
       color: #111524;
     }
 
@@ -890,11 +909,12 @@
         }
 
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "tab-btn"
           + (cat === "パール商店" ? " pearl-tab" : "")
           + (cat === "X反応" ? " x-tab" : "")
           + (activeCategory === cat ? " active" : "");
-        btn.textContent = `${cat} (${count})`;
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="tab-count">${count}</span>`;
         btn.onclick = () => {
           activeCategory = cat;
           if (cat !== "パール商店") {
