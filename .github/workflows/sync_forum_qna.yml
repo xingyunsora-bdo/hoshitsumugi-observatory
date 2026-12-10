@@ -1,0 +1,58 @@
+name: Sync Forum QnA
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "1回の実行で巡回する最大ページ数（テスト時は 1 推奨）"
+        required: true
+        default: "1"
+        type: string
+      reset_backfill:
+        description: "1ページ目から2年分の再スキャンを行う場合は true"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  sync-qna:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 openai
+
+      - name: Run fetch_forum_qna.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.reset_backfill }}" = "true" ]; then
+            python fetch_forum_qna.py --max-pages "${{ github.event.inputs.max_pages }}" --reset-backfill
+          else
+            python fetch_forum_qna.py --max-pages "${{ github.event.inputs.max_pages }}"
+          fi
+
+      - name: Commit and push QnA data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qna_data.json qna_state.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Forum QnA knowledge base"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi
