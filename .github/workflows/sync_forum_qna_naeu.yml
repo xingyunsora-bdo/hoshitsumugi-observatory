@@ -1,0 +1,79 @@
+name: Sync Forum QnA (NA/EU Translated)
+
+on:
+  schedule:
+    # 毎日 JST 08:45（UTC 23:45）に自動実行（日本版 08:15 と30分ずらし）
+    - cron: "45 23 * * *"
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "1回の実行で巡回する最大ページ数（テストは 1、回収は 3〜5 推奨）"
+        required: true
+        default: "1"
+        type: string
+      reset_backfill:
+        description: "1ページ目から2年分の再スキャンを行う場合は true"
+        required: true
+        default: false
+        type: boolean
+      use_playwright:
+        description: "NA/EUのBot保護対策でPlaywrightを使用する場合は true"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  sync-qna-naeu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        env:
+          USE_PLAYWRIGHT: ${{ github.event.inputs.use_playwright || 'true' }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 openai
+          if [ "$USE_PLAYWRIGHT" = "true" ]; then
+            pip install playwright
+            playwright install chromium
+          fi
+
+      - name: Run fetch_forum_qna_naeu.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MAX_PAGES: ${{ github.event.inputs.max_pages || '3' }}
+          RESET_BACKFILL: ${{ github.event.inputs.reset_backfill || 'false' }}
+          USE_PLAYWRIGHT: ${{ github.event.inputs.use_playwright || 'true' }}
+        run: |
+          ARGS="--max-pages $MAX_PAGES"
+          if [ "$RESET_BACKFILL" = "true" ]; then
+            ARGS="$ARGS --reset-backfill"
+          fi
+          if [ "$USE_PLAYWRIGHT" = "true" ]; then
+            ARGS="$ARGS --use-playwright"
+          fi
+          python fetch_forum_qna_naeu.py $ARGS
+
+      - name: Commit and push QnA data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f qna_data.json ]; then git add qna_data.json; fi
+          if [ -f qna_state_naeu.json ]; then git add qna_state_naeu.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Forum QnA knowledge base (NA/EU translated)"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi
