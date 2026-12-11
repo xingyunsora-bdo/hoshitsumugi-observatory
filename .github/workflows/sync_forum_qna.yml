@@ -9,7 +9,7 @@ on:
       max_pages:
         description: "1回の実行で巡回する最大ページ数（通常は 3〜5 推奨）"
         required: true
-        default: "3"
+        default: "5"
         type: string
       reset_backfill:
         description: "1ページ目から2年分の再スキャンを行う場合は true"
@@ -40,11 +40,13 @@ jobs:
       - name: Run fetch_forum_qna.py
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MAX_PAGES: ${{ github.event.inputs.max_pages || '3' }}
+          RESET_BACKFILL: ${{ github.event.inputs.reset_backfill || 'false' }}
         run: |
-          if [ "${{ github.event.inputs.reset_backfill }}" = "true" ]; then
-            python fetch_forum_qna.py --max-pages "${{ github.event.inputs.max_pages }}" --reset-backfill
+          if [ "$RESET_BACKFILL" = "true" ]; then
+            python fetch_forum_qna.py --max-pages "$MAX_PAGES" --reset-backfill
           else
-            python fetch_forum_qna.py --max-pages "${{ github.event.inputs.max_pages }}"
+            python fetch_forum_qna.py --max-pages "$MAX_PAGES"
           fi
 
       - name: Commit and push QnA data
