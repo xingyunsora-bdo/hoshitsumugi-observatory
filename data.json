@@ -1,5 +1,38 @@
 [
   {
+    "id": "bdo_update_34920",
+    "source": "official_update",
+    "category": "公式アップデート",
+    "title": "12月11日（金）セキュリティモジュールの最新バージョンアップデート",
+    "author": "公式アップデート",
+    "timestamp": "2026-12-11T00:00:00+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=34920"
+    ],
+    "reactions": [],
+    "content": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=34920",
+    "images": [],
+    "sections": [
+      {
+        "heading": "アップデートのお知らせ",
+        "body": "2026年12月11日（金）、セキュリティモジュールを最新バージョンにアップデートしました。"
+      },
+      {
+        "heading": "適用内容",
+        "body": "セキュリティモジュールの互換性を強化し、最新バージョンに更新しました。"
+      }
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [],
+    "hidden": false
+  },
+  {
     "id": "x_2131172751100825619",
     "source": "x_api",
     "category": "X反応",
