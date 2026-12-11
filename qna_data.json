@@ -1,5 +1,374 @@
 [
   {
+    "id": "qna_naeu_1377",
+    "question_no": "1377",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "シーズンキャラクターのクラスを変更する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-12-11T01:27:16.996205+09:00",
+    "answered_at": "2026-12-11T01:27:16.996205+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1377",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#シーズンキャラクター",
+      "#クラス変更",
+      "#キャラクター削除",
+      "#シーズン報酬"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "レベル28のシーズンキャラクターで選んだクラスを後悔しています。このままシーズンを進めて卒業するべきか、別のクラスに変更するべきかを知りたいです。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "別のクラスで遊びたい場合は、現在のシーズンキャラクターを削除して新しいシーズンキャラクターを作成できます。ただし、すでに獲得したシーズン限定報酬は再度獲得できません。削除前に、キャラクターの所持品を倉庫へ移しておきましょう。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hello! I've made a season character, but regret the choice of class (for rn). I am currently level 28, and don't know how if continuing to play with this character until gruaduation would grant this one bonuses that any following characters wont be able to get as well? Should i play to lvl cap in the saeason pass and just graduate or what's the most optimal choice?\nAny advice welcomed, thank you!",
+    "raw_answers": [
+      "Hi, welcome! You can always delete the seasonal character to create a new seasonal character, just note that the season-exclusive rewards you already obtained cannot be obtained again, so make sure you transfer everything to a storage first so you can pick it up on your new character. You don't lose out on anything by changing characters, especially not that early on! Experiment as much as you want until you find a class you like :)"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1376",
+    "question_no": "1376",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "伝承ウィッチの詠唱が速くなる条件",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-12-07T09:00:00+09:00",
+    "answered_at": "2026-12-07T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1376",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ウィッチ",
+      "#伝承",
+      "#詠唱速度",
+      "#スキル連携",
+      "#スキル特化"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "伝承ウィッチを操作中、速度上昇バフを使っていないのに、突然スキルの詠唱が速くなることがある。詠唱速度が変化する条件を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "スキルを適切な順番で連携すると、詠唱動作が速くなる場合があります。また、スキル特化に詠唱速度上昇が付いていると、発動中に詠唱が速くなります。スキルのパッシブ「真：元素の流れ」で、即時詠唱が発生する条件を確認できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Does anyone know why my succ witch sometimes gets a random boost of attack speed out of no where? I'm not speed-spelling, Z-buffing, or anything, but sometimes my character will just randomly start casting faster as if I had Z-buffed.",
+    "raw_answers": [
+      "Hey, witch gets fast cast animation if you chain skills correctly or if you have speed addons on any of the skills. You can check in your skills passive called \"Prime: Elemental Flow\" which will explain exactly when instacast of skills happen."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1375",
+    "question_no": "1375",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "キャラクター転換でコピーした装備の強化",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-12-06T09:00:00+09:00",
+    "answered_at": "2026-12-06T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1375",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#キャラクター転換",
+      "#装備コピー",
+      "#装備強化",
+      "#最大耐久度"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクター転換でコピーした装備を、コピー先のキャラクターで強化できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "コピーした装備そのものは強化できません。元の装備を強化すると、その変更はコピー装備にも反映されます。最大耐久度の減少も反映されます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "can i enchance copied items on tag character?",
+    "raw_answers": [
+      "No, you can only enhance the original item. Any enhancements done to an item while tagged will reflect on the copy as well, including reductions to max durability."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1374",
+    "question_no": "1374",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ハイパーブーストの条件を確認する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-12-05T09:00:00+09:00",
+    "answered_at": "2026-12-05T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1374",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ハイパーブースト",
+      "#オルビア・アカデミー",
+      "#冒険日誌",
+      "#復帰プレイヤー"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "復帰プレイヤーが、既存キャラクターでハイパーブーストを進める方法を知りたい。必要な依頼や特典の条件を確認する場所も知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ハイパーブーストの進行には、複数の依頼系列とオルビア・アカデミーの課題を完了する必要があります。必要条件や特典は、ESCメニューから「冒険日誌の本棚」を開き、「日誌」欄の「オルビア・アカデミー日誌」を確認してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "HOW DO I HYPERBOOST MY EXISTING CHARACTER SINCE I'M A RETURNING PLAYER?",
+    "raw_answers": [
+      "To complete HYPERBOOST you have to complete various questlines and Olvia Academy. You can check all of the HYPERBOOST tasks in this note here\nhttps://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10364&countryType=en-US\n. Olvia Academy Journal in game is one of places where you can check all requirements to get all HYPERBOOST perks. To check this out you can press ESC > Adventure Log Bookshelf > and in Journal sections first entry is \"Olvia Academy Journal\" which should guide you well through it"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1373",
+    "question_no": "1373",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ギルド隊長が長期間不在の場合の交代方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-12-03T09:00:00+09:00",
+    "answered_at": "2026-12-03T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1373",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ギルド隊長",
+      "#ギルド",
+      "#ギルドウィンドウ",
+      "#役職変更"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ギルド隊長が長期間ログインしていない場合、メンバーがギルド隊長になる方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ギルド隊長が2週間以上ログインしていない場合、対象となる役職のギルドメンバーは、ギルドウィンドウ（G）の概要ページに表示されるアイコンからギルド隊長への昇格を申請できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "como ser maestro de gremio si mi maestro no se conecta hace mucho",
+    "raw_answers": [
+      "Si el maestro del gremio lleva más de dos semanas sin iniciar sesión, los miembros del gremio que tengan determinados rangos pueden aceptar el cargo en la interfaz de usuario del gremio (G). En la página de resumen debería aparecer un nuevo icono que te permita aceptar el ascenso a maestro del gremio."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1372",
+    "question_no": "1372",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "既存キャラクターをシーズンキャラクターにできる？",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-12-01T09:00:00+09:00",
+    "answered_at": "2026-12-01T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1372",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#シーズンキャラクター",
+      "#シーズン",
+      "#キャラクター作成"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "すでに作成済みのキャラクターを、シーズンキャラクターに変更できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "既存キャラクターをシーズンキャラクターに変更することはできません。キャラクター作成時にシーズンキャラクターとして作成する必要があります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Can an existing (made) character become a seasonal character?",
+    "raw_answers": [
+      "No, that is not possible. A character has to be created as a seasonal char"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1370",
+    "question_no": "1370",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "アグリスの熱気を使用する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-11-25T09:00:00+09:00",
+    "answered_at": "2026-11-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1370",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#アグリスの熱気",
+      "#狩り",
+      "#アイコン操作"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "アグリスの熱気をどのように使用するか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "画面左上に並ぶ小さなアイコンのうち、焚き火のようなアイコンを右クリックすると、アグリスの熱気を使用できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Use agris fever",
+    "raw_answers": [
+      "To use aagris ffever you can RMB little firplace icon on top left small icons on your screen, if you were curious how to obtain it fell free to let us know and we will try to help out. <3"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1369",
+    "question_no": "1369",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "馬車から落ちて釣り竿を持つ不具合への対処",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-11-24T09:00:00+09:00",
+    "answered_at": "2026-11-24T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1369",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#馬車",
+      "#通信切断",
+      "#同期ずれ",
+      "#釣り竿",
+      "#不具合"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "馬車で移動中、放置していないのにキャラクターが馬車から落ち、道路上で釣り竿を持った状態になることがあります。この現象は不具合でしょうか。対処方法はありますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "通信の同期ずれや一時的な切断後の再接続で発生する不具合とされています。再接続後に移動状態が正しく復元されず、釣りを再開しようとする動作が繰り返される場合があります。ゲームを完全に終了して再起動すると解消することがあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "why am i falling off the wagon whilst traing and finding myself standing in the road weilding a fishing rod? This happens when i am monitoring the game not just when i am AFK, is it not a glitch that can be fixed?",
+    "raw_answers": [
+      "Because of our favourite friend desync. Soemtimes the game disconnects while AFK, and it does not properly reconnect and set you back on the wagon",
+      "oooo this bug is still biting people huh? as Minarya says, it's triggered by the desync/disconnect reconnect cycle, which can sometimes happen without a message...\n... but why fishing rods? because they instituted a VERY aggressive disconnect handler that tries to restart the activity you were doing when the disconnect happened.... but either only taught it to do that for fishing, or it just gets stuck on that as a default.... and because of a bad condition in the code, it keeps trying restart fishing, over and over and over, .... untill you restart the game completely... or maybe untill you manage to actually start fishing."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762319",
     "question_no": "762319",
     "source": "forum_qna",
