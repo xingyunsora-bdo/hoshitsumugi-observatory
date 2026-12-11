@@ -51,7 +51,7 @@ jobs:
       - name: Run fetch_forum_qna_naeu.py
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          MAX_PAGES: ${{ github.event.inputs.max_pages || '3' }}
+          MAX_PAGES: ${{ github.event.inputs.max_pages || '2' }}
           RESET_BACKFILL: ${{ github.event.inputs.reset_backfill || 'false' }}
           USE_PLAYWRIGHT: ${{ github.event.inputs.use_playwright || 'true' }}
         run: |
