@@ -173,11 +173,6 @@ def fetch_qna_list_page(session: requests.Session, page: int, now_jst: datetime)
                 if m_ans:
                     answer_count = int(m_ans.group(1))
 
-        answer_nodes = soup.select(
-            ".answer_list > li, .qna_answer_list > li, .answer_item, .answer_box, "
-            ".comment_list > li, .reply_list > li, .comment_item"
-        )
-        
         posted_dt = parse_forum_datetime(row_text, now_jst)
         items.append({
             "question_no": q_no,
@@ -215,39 +210,59 @@ def fetch_qna_detail(session: requests.Session, url: str, now_jst: datetime) -> 
     raw_title = title_el.get_text(" ", strip=True) if title_el else ""
 
     body_el = scope.select_one(
-        ".question_desc, .question_cont, .qna_desc, .contents_area, .topic_desc, .view_cont, .board_view_cont, article"
+        ".question_desc, .question_cont, .qna_desc, .contents_area, .fr-view, .topic_desc, .view_cont, .board_view_cont, article"
     )
     raw_question = body_el.get_text("\n", strip=True) if body_el else ""
 
     date_el = scope.select_one(".date, .question_date, .topic_date, .view_date, time")
     asked_dt = parse_forum_datetime(date_el.get_text(" ", strip=True) if date_el else "", now_jst)
 
-    # 回答セクション候補
-    raw_answers = []
+    # 回答セクション抽出（本文中の箇条書き<li>誤分割を防止しつつ回答ブロック単位で取得）
+    raw_answers: list[str] = []
     is_accepted = False
     answered_dt = None
 
     answer_nodes = soup.select(
         ".answer_list > li, .qna_answer_list > li, .answer_item, .answer_box, "
-        ".comment_list > li, .reply_list > li, .comment_item, [class*='answer_wrap'] li"
+        ".comment_list > li, .reply_list > li, .comment_item"
     )
+
+    # 標準クラスで未検出時は answer_wrap 系をブロック単位でフォールバック取得
+    if not answer_nodes:
+        wrap_nodes = soup.select("[class*='answer_wrap']")
+        if wrap_nodes:
+            direct_items = soup.select("[class*='answer_wrap'] > ul > li, [class*='answer_wrap'] > ol > li")
+            valid_direct = [
+                el for el in direct_items
+                if not el.find_parent(class_=re.compile(r"(fr-view|editor|desc|cont|body|text)", re.I))
+            ]
+            answer_nodes = valid_direct if valid_direct else wrap_nodes
+
     for node in answer_nodes:
         node_text = node.get_text(" ", strip=True)
         if any(k in node_text for k in ("ベストアンサー", "採択", "解決済", "Selected", "Best")):
             is_accepted = True
 
-        ans_body_el = node.select_one(
-            ".answer_desc, .answer_cont, .contents_area, .comment_desc, .reply_cont, .comment_text"
+        # 入れ子になった本文要素の重複抽出を防止しつつ複数回答ブロックに対応
+        body_els = node.select(
+            ".answer_desc, .answer_cont, .contents_area, .fr-view, .comment_desc, .reply_cont, .comment_text"
         )
-        ans_text = ans_body_el.get_text("\n", strip=True) if ans_body_el else node.get_text("\n", strip=True)
-        ans_text = ans_text.strip()
-        if ans_text and ans_text != raw_question and ans_text not in raw_answers:
-            raw_answers.append(ans_text)
+        if body_els:
+            body_ids = {id(el) for el in body_els}
+            top_body_els = [el for el in body_els if not any(id(p) in body_ids for p in el.parents)]
+            for b_el in top_body_els:
+                ans_text = b_el.get_text("\n", strip=True).strip()
+                if ans_text and ans_text != raw_question and ans_text not in raw_answers:
+                    raw_answers.append(ans_text)
+        else:
+            ans_text = node.get_text("\n", strip=True).strip()
+            if ans_text and ans_text != raw_question and ans_text not in raw_answers:
+                raw_answers.append(ans_text)
 
-        c_date_el = node.select_one(".date, .answer_date, .comment_date, time")
-        c_dt = parse_forum_datetime(c_date_el.get_text(" ", strip=True) if c_date_el else "", now_jst)
-        if c_dt and (answered_dt is None or c_dt > answered_dt):
-            answered_dt = c_dt
+        for c_date_el in node.select(".date, .answer_date, .comment_date, time"):
+            c_dt = parse_forum_datetime(c_date_el.get_text(" ", strip=True), now_jst)
+            if c_dt and (answered_dt is None or c_dt > answered_dt):
+                answered_dt = c_dt
 
     # 詳細ページ解析の診断ログ（質問または回答が0件なら候補クラスを出力）
     if not raw_question or not raw_answers:
