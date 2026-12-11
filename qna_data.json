@@ -453,6 +453,151 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1366",
+    "question_no": "1366",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "錬金石をUキーで発動できない場合",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-11-02T09:00:00+09:00",
+    "answered_at": "2026-11-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1366",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#錬金石",
+      "#錬金石の発動",
+      "#Uキー",
+      "#装備効果"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "錬金石を装備しているのに、Uキーを押しても発動できないのはなぜですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "仕様変更により、錬金石は耐久度を消費して手動で発動する方式ではなくなりました。装備すると効果が常時適用されるため、Uキーで発動する必要はありません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I can not activate alchemy stone with hotkey U, any one know why that is, thanks Denally",
+    "raw_answers": [
+      "Hi there, a few weeks ago alchemy stones were changed to now be permanently active without consuming charge. That is why you cannot activate it since its a passive buff now that applies as soon as you equip it."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1364",
+    "question_no": "1364",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "伝承ヴァルキリーのスキルがCTに入らない理由",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-10-29T09:00:00+09:00",
+    "answered_at": "2026-10-29T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1364",
+    "is_accepted": false,
+    "answer_count": 6,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ヴァルキリー",
+      "#伝承",
+      "#スキルCT",
+      "#覚醒",
+      "#真スキル"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "伝承ヴァルキリーでスキルをスキルCT欄に登録しても、発動せずCTにも入らない。スキル後に指定キーを長押ししても、追加動作が起きない理由を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "伝承では、このスキルは独立して発動するものではなく、習得すると真スキルの威力を強化する効果として働きます。そのため、スキル自体は使用されず、個別のCTにも入りません。一方、覚醒では対応するスキルの後に追加動作として発動し、専用のCTが発生します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hello good evening everyone\nI placed this skill on my cd bar and I have tried to activate it but it never enters CD. Could any Valkyrie main explain this skill to me please?",
+    "raw_answers": [
+      "Think of this skill as a flow, after pressing shift+f (for the actual skill) hold f for it to flow and add the extra damage, or if you are using Sword of Judgement, hold rmb. I just tested it with my skill cd slot and it definitely shows on the skill cd slot, plus I have used it a million million times and it definitely goes on cooldown. Are you playing awakening or succession?",
+      "Here is a picture of it.",
+      "Succession, I try to hold RMB after sword of judgement or F after shift+f and it doenst enter on cd and neither does anything different than when I am not holding F or RMB... Can you send me a gif or video of how it is supposed to look please?",
+      "On Succession, it basically becomes a passive effect. If you hover the tool tip for the prime version of the skill, you will see that it has boosted damage with the ultimate unlocked.",
+      "Oh, so it doesnt work on sucession like it does on awakening? Thats why it doesnt enter cd?",
+      "Yupp, because it is never \"used\" it never enters a CD state but it is still buffing the other skills. On awakening, you will see an extra little animation added at the end of divine power that is the ultimate version actually being used, which puts it on its own unique CD."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1363",
+    "question_no": "1363",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ヌーベルの出現場所と砂漠のポータル",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-10-28T09:00:00+09:00",
+    "answered_at": "2026-10-28T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1363",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ヌーベル",
+      "#ワールドボス",
+      "#砂漠のポータル",
+      "#ヒストリア廃墟",
+      "#アクマン寺院"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "サブキャラクターでヌーベルの出現場所付近にあるポータルへ入ったところ、目的地で迷ってしまいました。ヌーベルへ行くにはどうすればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ヌーベルはポータルの先ではなく、ワールドマップ上の出現場所に現れます。出現場所付近にあるポータルは、狩場であるヒストリア廃墟またはアクマン寺院につながるもので、ヌーベルの出現場所から離れています。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Nouver, I think im at the portal wit a alt but i went in and was completely lost ;-;",
+    "raw_answers": [
+      "Nouver does not have portals, it appears in the overworld at the spawn location. Any portal that is close to that location will lead to either Hystria or Aakman, which are grindspots, and far away from the nouver spawn"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762317",
     "question_no": "762317",
     "source": "forum_qna",
