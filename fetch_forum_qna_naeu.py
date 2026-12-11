@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import random
 import re
 import tempfile
 import time
@@ -22,7 +23,9 @@ QNA_LIST_URL = f"{FORUM_BASE_URL}/en-US/Forum/Qna"
 UTC = timezone.utc
 JST = timezone(timedelta(hours=9))
 LOOKBACK_DAYS = 730  # 2年以内
-REQUEST_INTERVAL_SEC = 2.5  # 海外サーバー・Bot対策への配慮
+REQUEST_INTERVAL_MIN = 4.5  # Bot保護回避のための待機下限（秒）
+REQUEST_INTERVAL_MAX = 7.5  # Bot保護回避のための待機上限（秒）
+MAX_CONSECUTIVE_BLOCKS = 3  # 連続ブロック上限（超過時はページを進めず安全中断）
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 
 HEADERS = {
@@ -86,6 +89,14 @@ _RE_EN_MONTH_DATE = re.compile(
 _RE_ISO_DATE = re.compile(r"(20\d{2})[./-](\d{1,2})[./-](\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?")
 
 
+class BotBlockedError(RuntimeError):
+    """Incapsula等のBot保護により取得できなかった際の例外。"""
+
+
+def sleep_jitter(min_sec: float = REQUEST_INTERVAL_MIN, max_sec: float = REQUEST_INTERVAL_MAX) -> None:
+    time.sleep(random.uniform(min_sec, max_sec))
+
+
 def atomic_write_json(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
@@ -127,7 +138,7 @@ def load_state() -> dict:
 
 def _is_bot_blocked_html(html: str) -> bool:
     low = (html or "").lower()
-    if len(low) < 2500 and any(
+    if len(low) < 5000 and any(
         sig in low
         for sig in ("_incapsula_resource", "incapsula incident", "request unsuccessful", "reese84", "datadome")
     ):
@@ -136,7 +147,7 @@ def _is_bot_blocked_html(html: str) -> bool:
 
 
 class PageFetcher:
-    """通常の requests と、Bot対策突破用の Playwright Chromium を切り替えられる取得クラス。"""
+    """requests と Bot対策強化済み Playwright Chromium を切り替えられる取得クラス。"""
 
     def __init__(self, use_playwright: bool = False):
         self.use_playwright = use_playwright
@@ -144,39 +155,81 @@ class PageFetcher:
         self.session.headers.update(HEADERS)
         self._pw = None
         self._browser = None
+        self._context = None
         self._page = None
 
         if self.use_playwright:
             from playwright.sync_api import sync_playwright
 
             self._pw = sync_playwright().start()
-            self._browser = self._pw.chromium.launch(headless=True)
-            context = self._browser.new_context(
-                user_agent=HEADERS["User-Agent"],
-                locale="en-US",
-                viewport={"width": 1280, "height": 900},
+            self._browser = self._pw.chromium.launch(
+                headless=True,
+                args=[
+                    "--disable-blink-features=AutomationControlled",
+                    "--no-sandbox",
+                ],
             )
-            self._page = context.new_page()
+            self._reset_context()
 
-    def get_html(self, url: str, params: dict | None = None) -> tuple[int, str]:
+    def _reset_context(self) -> None:
+        if self._context is not None:
+            try:
+                self._context.close()
+            except Exception:
+                pass
+        self._context = self._browser.new_context(
+            user_agent=HEADERS["User-Agent"],
+            locale="en-US",
+            timezone_id="UTC",
+            viewport={"width": 1280, "height": 900},
+        )
+        self._context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
+        )
+        self._page = self._context.new_page()
+
+    def get_html(self, url: str, params: dict | None = None, max_retries: int = 2) -> tuple[int, str]:
         if params:
             req = requests.Request("GET", url, params=params).prepare()
             target_url = req.url or url
         else:
             target_url = url
 
-        if self.use_playwright and self._page is not None:
-            resp = self._page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
-            # 動的描画・JSチャレンジ完了を短時間待機
-            self._page.wait_for_timeout(1500)
-            status = resp.status if resp else 200
-            return status, self._page.content()
+        if not self.use_playwright or self._page is None:
+            resp = self.session.get(target_url, timeout=25)
+            resp.raise_for_status()
+            if _is_bot_blocked_html(resp.text):
+                raise BotBlockedError(f"Bot保護検知: {target_url}")
+            return resp.status_code, resp.text
 
-        resp = self.session.get(target_url, timeout=25)
-        resp.raise_for_status()
-        return resp.status_code, resp.text
+        for attempt in range(max_retries + 1):
+            resp = self._page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
+            self._page.wait_for_timeout(2000)
+            html = self._page.content()
+            status = resp.status if resp else 200
+
+            # IncapsulaのJSチャレンジ画面なら自動リダイレクト完了を待つ
+            if _is_bot_blocked_html(html):
+                self._page.wait_for_timeout(6000)
+                html = self._page.content()
+
+            if not _is_bot_blocked_html(html):
+                return status, html
+
+            if attempt < max_retries:
+                wait_sec = 15 + attempt * 10
+                print(f"  [Bot保護待機] チャレンジ未完了のため {wait_sec}秒 クールダウンして再試行します ({attempt + 1}/{max_retries})...")
+                time.sleep(wait_sec)
+                self._reset_context()
+
+        raise BotBlockedError(f"Bot保護検知（リトライ上限）: {target_url}")
 
     def close(self) -> None:
+        if self._context is not None:
+            try:
+                self._context.close()
+            except Exception:
+                pass
         if self._browser is not None:
             try:
                 self._browser.close()
@@ -195,7 +248,6 @@ def parse_naeu_datetime(text: str, now_jst: datetime, prefer_last: bool = False)
     if not s:
         return None
 
-    # 絶対日付（Dec 7, 2026 など）を優先検出。一覧行は末尾に投稿日があるため prefer_last=True で末尾採用
     en_matches = list(_RE_EN_MONTH_DATE.finditer(s))
     if en_matches:
         m = en_matches[-1] if prefer_last else en_matches[0]
@@ -215,7 +267,6 @@ def parse_naeu_datetime(text: str, now_jst: datetime, prefer_last: bool = False)
         mm = int(m.group(5)) if m.group(5) else 0
         return datetime(y, mo, d, hh, mm, tzinfo=UTC).astimezone(JST)
 
-    # 相対時刻（English）
     m_min = re.search(r"(\d+)\s*(?:min|mins|minute|minutes)\s*ago", s, re.I)
     if m_min:
         return now_jst - timedelta(minutes=int(m_min.group(1)))
@@ -244,11 +295,6 @@ def fetch_qna_list_page(fetcher: PageFetcher, page: int, now_jst: datetime) -> l
         "_filterType": 0,
     }
     status_code, html = fetcher.get_html(QNA_LIST_URL, params=params)
-    if _is_bot_blocked_html(html):
-        raise RuntimeError(
-            "NA/EUフォーラムのBot保護（Incapsula）にブロックされました。--use-playwright を付けて再実行してください。"
-        )
-
     soup = BeautifulSoup(html, "html.parser")
     page_title = soup.title.get_text(strip=True) if soup.title else "(titleなし)"
     items = []
@@ -266,7 +312,6 @@ def fetch_qna_list_page(fetcher: PageFetcher, page: int, now_jst: datetime) -> l
         row = a.find_parent(["li", "tr"]) or a.find_parent("div")
         row_text = row.get_text(" ", strip=True) if row else a.get_text(" ", strip=True)
 
-        # 回答数抽出（NA/EU 一覧では「3 Days ago  1  Author , Dec 7, 2026 (UTC)」の形式）
         answer_count: int | None = None
         if row:
             ans_el = row.select_one('[class*="answer"], [class*="reply"], [class*="comment"]')
@@ -284,7 +329,6 @@ def fetch_qna_list_page(fetcher: PageFetcher, page: int, now_jst: datetime) -> l
                 if m_ans:
                     answer_count = int(m_ans.group(1))
 
-        # 一覧行では末尾の日付がスレッド作成日（例: Dec 7, 2026 (UTC)）
         posted_dt = parse_naeu_datetime(row_text, now_jst, prefer_last=True)
         items.append({
             "question_no": q_no,
@@ -307,10 +351,6 @@ def fetch_qna_list_page(fetcher: PageFetcher, page: int, now_jst: datetime) -> l
 def fetch_qna_detail(fetcher: PageFetcher, url: str, now_jst: datetime) -> dict | None:
     """個別質問ページから質問本文・投稿日時・回答一覧・ベストアンサー有無を取得する。"""
     _status_code, html = fetcher.get_html(url)
-    if _is_bot_blocked_html(html):
-        print(f"  [Bot保護検知] 詳細ページ取得不可: {url}（--use-playwright 推奨）")
-        return None
-
     soup = BeautifulSoup(html, "html.parser")
 
     q_container = soup.select_one(
@@ -331,7 +371,6 @@ def fetch_qna_detail(fetcher: PageFetcher, url: str, now_jst: datetime) -> dict 
     date_el = scope.select_one(".date, .question_date, .topic_date, .view_date, time")
     asked_dt = parse_naeu_datetime(date_el.get_text(" ", strip=True) if date_el else "", now_jst)
 
-    # 回答ブロック単位で抽出（箇条書き<li>誤分割防止・重複除外）
     raw_answers: list[str] = []
     is_accepted = False
     answered_dt = None
@@ -427,7 +466,7 @@ def translate_and_format_qna_with_ai(client: OpenAI, detail: dict) -> dict | Non
 
 def main():
     parser = argparse.ArgumentParser(description="NA/EU 知識のオアシスから2年以内のQ&Aを翻訳収集して qna_data.json へ統合")
-    parser.add_argument("--max-pages", type=int, default=3, help="1回の実行で巡回する最大ページ数")
+    parser.add_argument("--max-pages", type=int, default=2, help="1回の実行で巡回する最大ページ数")
     parser.add_argument("--reset-backfill", action="store_true", help="1ページ目から2年分の再スキャンを行う")
     parser.add_argument("--use-playwright", action="store_true", help="Bot保護回避のためPlaywright Chromiumを使用する")
     args = parser.parse_args()
@@ -455,11 +494,12 @@ def main():
         existing_records: list[dict] = []
         if QNA_DATA_FILE.exists():
             existing_records = json.loads(QNA_DATA_FILE.read_text(encoding="utf-8"))
-        # 日本版(qna_*)とNA/EU版(qna_naeu_*)をID単位で安全に共存させる
         record_map = {str(r["id"]): r for r in existing_records if r.get("id")}
 
         known_topics: dict = state["known_topics"]
         reached_2year_limit = False
+        aborted_by_bot_block = False
+        consecutive_blocks = 0
         added_or_updated = 0
 
         mode_label = "Playwright" if args.use_playwright else "requests"
@@ -472,6 +512,10 @@ def main():
             print(f"--- NA/EU 一覧 Page {page} を取得中 ---")
             try:
                 list_items = fetch_qna_list_page(fetcher, page, now_jst)
+            except BotBlockedError as e:
+                print(f"[NA/EU一覧Bot保護] Page {page}: {e}")
+                aborted_by_bot_block = True
+                break
             except Exception as e:
                 print(f"[NA/EU一覧取得エラー] Page {page}: {e}")
                 break
@@ -479,6 +523,8 @@ def main():
             if not list_items:
                 print("一覧からスレッドを検出できなかったため終了します。")
                 break
+
+            page_had_block = False
 
             for item in list_items:
                 qno = item["question_no"]
@@ -500,9 +546,19 @@ def main():
                 ):
                     continue
 
-                time.sleep(REQUEST_INTERVAL_SEC)
+                sleep_jitter()
                 try:
                     detail = fetch_qna_detail(fetcher, item["url"], now_jst)
+                    consecutive_blocks = 0
+                except BotBlockedError as e:
+                    consecutive_blocks += 1
+                    page_had_block = True
+                    print(f"  [Bot保護検知] {e} (連続 {consecutive_blocks}/{MAX_CONSECUTIVE_BLOCKS})")
+                    if consecutive_blocks >= MAX_CONSECUTIVE_BLOCKS:
+                        print("  [安全中断] 連続ブロック上限に達したため、今回のページ位置を保持して終了します。")
+                        aborted_by_bot_block = True
+                        break
+                    continue
                 except Exception as e:
                     print(f"  [NA/EU詳細取得エラー] questionNo={qno}: {e}")
                     continue
@@ -570,11 +626,16 @@ def main():
                 added_or_updated += 1
                 print(f"  [保存] {rec_id}: {record_map[rec_id]['title']}")
 
-            if reached_2year_limit:
+            if reached_2year_limit or aborted_by_bot_block:
                 break
 
-            state["next_backfill_page"] = page + 1
-            time.sleep(REQUEST_INTERVAL_SEC)
+            # このページで1件でもBot保護による取りこぼしがあれば次ページへ進めない
+            if not page_had_block:
+                state["next_backfill_page"] = page + 1
+            else:
+                print(f"  [進捗維持] Page {page} に未取得分が残ったため、次回も同じページから再確認します。")
+
+            sleep_jitter()
 
         if reached_2year_limit:
             state["backfill_completed"] = True
