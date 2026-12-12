@@ -598,6 +598,53 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1358",
+    "question_no": "1358",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "黒い祠で使う光の宝玉とは",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-10-06T09:00:00+09:00",
+    "answered_at": "2026-10-06T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1358",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#黒い祠",
+      "#光の宝玉",
+      "#災厄",
+      "#トッケビ",
+      "#ボス攻略"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い祠のボス討伐報酬である「光の宝玉」は、何に使うアイテムなのか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "光の宝玉は、災厄1～7の黒い祠でボスにオーラを付与するために使います。適切なオーラがあると戦闘が大幅に楽になります。目安として、光の玉の数は災厄レベルより1個少ない程度にするとよく、数が足りないと戦闘が非常に難しくなります。災厄8以上では使用できません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hola, Alguien sabe que es la Gema Luminosa? Recompensa de Dokkebi al derrotar jefes del santuario oscuro.",
+    "raw_answers": [
+      "Puedes usar la Gema Lumiosa para añadir \"auras\" a la hora de enfrentarte a los jefes del santuario oscuro en las calamidades 1 a 7. Si luchas en calamidades de nivel superior, ya no sirve para nada. En las calamidades hasta la 7, contar con las auras adecuadas hace que los combates sean mucho más fáciles. Por lo general, es recomendable tener como máximo un orbe de luz menos que el nivel de dificultad, ya que, de lo contrario, el combate resulta casi imposible."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762317",
     "question_no": "762317",
     "source": "forum_qna",
@@ -637,6 +684,379 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1357",
+    "question_no": "1357",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "「ベリアへ」の受注方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-28T09:00:00+09:00",
+    "answered_at": "2026-09-28T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1357",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ベリアへ",
+      "#バレノス依頼",
+      "#メイン依頼",
+      "#闇の精霊"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「レッドノーズ、インプ隊長」を完了した後、依頼一覧にない「ベリアへ」が「ベリアに立ち込める暗雲」の前提条件として表示され、進行方法が分からない。クロスロードでは「これ以上の栄誉はない」と「恐怖だけが真実を明らかにする」を選択している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "「レッドノーズ、インプ隊長」の討伐後、闇の精霊に話しかけて「いや、あなたのためじゃない」（[バレノス] Nuh-uh, It's Not For You）を進める。その後クリフに話しかけると「ベリアへ」（[バレノス] To Velia）が自動で受注される。続けてジャレット、ベリア西のグリフォン乗り場にいるモモ、モモの東側にいる衛兵ハンス、アールスティンの順に話しかけると、依頼が進行する。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How am I supposed to get the quest 'To Velia'? The next quest in my log, directly after 'Red Nose, The Imp Boss', is 'Dark Clouds Over Velia', with the Velia quest being listed as a requirement despite not being in the log. I chose 'No Greater Honor' & 'Only Fear Reveals the Truth' for crossroads.",
+    "raw_answers": [
+      "Defeat red nose\nTalk to the black spirit (Main Quest>> [Balenos] Nuh-uh, It's Not For You)\nTalk to Cliff (Automatically >> [Balenos] To Velia),\nTalk to to Jarrette (automatically >> [Balenos] Tiny Nose in Chains)\nTalk to Momo (griffon station west of Velia, unskipable cutscene),\nTalk to Hans (guard just east of Momo, skippable cutscene, automatic >> [Balenos] Dark Clouds Over Velia),\nTalk to Alustin (outside second house on the right past Hans)"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1355",
+    "question_no": "1355",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "クーポンコードの登録方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-23T09:00:00+09:00",
+    "answered_at": "2026-09-23T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1355",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#クーポン登録",
+      "#クーポンコード",
+      "#イベント報酬",
+      "#メール"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "イベントクーポンコード「26AUTUMNGREETING」の登録方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ゲーム内でESCメニューを開き、「冒険者支援」から「クーポン登録」を選択します。入力画面に「26AUTUMNGREETING」を入力して使用すると、報酬がメール（B）に届きます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How to reedem?\nSpecial code for event: 26AUTUMNGREETING",
+    "raw_answers": [
+      "In game, you can open the Esc menu, and then click on F11 (or on \"Adventurer Support\"), then choose the option 5 (Redeem Coupon Code). Enter the code in the window that pops up (you can copy paste. Then click on the Use button and the rewards will be sent to your Mailbox (B)"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1354",
+    "question_no": "1354",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ナクシオンの鹿から秋イベントアイテムを入手する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-23T09:00:00+09:00",
+    "answered_at": "2026-09-23T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1354",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ナクシオン",
+      "#解体",
+      "#解体ナイフ",
+      "#イベントアイテム"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ナクシオンの鹿を解体すると、イベントアイテム「Bountiful Autumn meat」を入手できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "通常の解体を行えば、イベントアイテムを入手できる可能性があります。解体ナイフを使った通常の解体が対象で、依頼中の演出やインタラクションによる解体は対象外です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Can you get Bountiful Autumn meat from the deer in Narcion?",
+    "raw_answers": [
+      "The Event Item is obtainable trough any form of normal Butchering. (Stuff like quest animations and interactions wont count but any normal use of the Butcher knife will have a chance)"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1353",
+    "question_no": "1353",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "労働者に木箱を作らせる方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-18T09:00:00+09:00",
+    "answered_at": "2026-09-18T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1353",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#労働者",
+      "#木箱製作",
+      "#工房",
+      "#拠点投資",
+      "#倉庫"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ジャガイモやブラックストーン粉末、木材などの材料は持っているものの、労働者に木箱を製作させる方法が分からない。労働者は雇用済み。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "製作する箱に対応した工房と、その工房がある拠点に貢献度を投資します。労働者を雇った都市の倉庫に必要な材料を預け、近くの都市で雇用した労働者を工房に割り当てて製作を開始してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "dont know how to put my workers to work ,i have potatoes and black powder and the wood to make crates,i have looked for a command or anything ,also have the workers logins , really stuck on this",
+    "raw_answers": [
+      "Hello! You must invest into a nearby node that has a Crate Crafting node. Costa Farm near Heidel for example has a Pumpkin Crate node. You invest into it, make sure you have enough Contribution Points for it and then you can use a worker in the nearest city to pack your crates!",
+      "Hello there Adventurer! Here is some basic guide on how the workers works\nWorkers Guide - BDFoundry\nFor a worker to work for a specific crate, You must invest into the Node and the workshop itself. The materials need to be in the storage of where the worker is hired with, Let's say your worker is from Heidel then the materials for the crate your making must be in Heidel storage as well.\nIf you have any other questions, you can join our BDO Official Discord through this link and ask in specific help channels =)\nBDO Official Discord"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1351",
+    "question_no": "1351",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "生活服をキャラクターに表示する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-12T09:00:00+09:00",
+    "answered_at": "2026-09-12T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1351",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#生活服",
+      "#衣装",
+      "#装備ウィンドウ",
+      "#キャラクター表示"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "装備ウィンドウの生活服用タブに移動した後、装備した生活服がキャラクターに表示されなくなりました。見た目を表示するための設定があるのでしょうか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "装備中の衣装がキャラクターに表示されます。生活服の見た目を表示したい場合は、現在の衣装を外して生活服を装備してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "So ever since they moved the life skill clothes to the new life skill gear tab in the equipment window, the clothes are no longer visible on your character when worn. Am i missing somthing to toggle them on? I liked the way some of them looked.",
+    "raw_answers": [
+      "Hello! Your currently equipped costume will show on your character. If you want to use a Life Skill outfit, you have to unequip your current costume and equip the Life Skill outfit."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1350",
+    "question_no": "1350",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "釣り竿や火縄銃を装備する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-12T09:00:00+09:00",
+    "answered_at": "2026-09-12T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1350",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#生活道具",
+      "#釣り竿",
+      "#火縄銃",
+      "#釣り",
+      "#狩猟"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "釣り竿や火縄銃などの生活道具を装備できません。どこにセットすれば使えるようになりますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "生活道具装備の統合後は、バッグ（I）を開き、左上の切替から「生活」を選択します。「釣り」や「狩猟」のページで、釣り竿や火縄銃をそれぞれ対応するスロットにセットしてください。釣り竿を使うときは、妖精アイコンの隣にある「行動変更」アイコン、または対応するショートカットで姿勢を切り替えます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Can't equip matchlock fishing chair etc. HELP",
+    "raw_answers": [
+      "This has been changed with the lifeskill gear integration. Open your inventory (I), which will show your combat gear, same as before, but now you can select \"Life\" (on the top left side of the inventory circle. Then select \"Fishing\", \"Hunting\" on that page and place your fishing rod, matchlock etc. in their respective places. Only then you can equip your fishing rod by changing your characters stance with the Change Stance icon (right next to the fairy icon) or hotkey."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1349",
+    "question_no": "1349",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "狩猟向けの光明石セットと採集効果",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-11T09:00:00+09:00",
+    "answered_at": "2026-09-11T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1349",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#狩猟",
+      "#光明石",
+      "#死の一撃",
+      "#採集",
+      "#Yawning Hedgehog"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "生活系と戦闘系の光明石セットを併用できる場合、狩猟には「死の一撃（Deathblow）」と「影の背後（Behind the Shadow）」のどちらが適しているか、または別のセットがよいか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "回答者や周囲の狩猟プレイヤーは「死の一撃」を使用しており、「影の背後」より効果が高いと考えている（後者は未検証）。また、採集用の「Yawning Hedgehog」セットも装着するのがおすすめ。狩猟対象の採集時に効果が適用され、3つの光明石効果が狩猟中にも発動する。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Now that lifeskill and combat LS sets can be stacked, which\ncombat set\nwould you recommend for hunting? I was thinking either\nDeathblow\n(for the extra critical chance) or\nBehind the Shadow\n(for the extra Back Attack damage), or would you pick something else entirely?",
+    "raw_answers": [
+      "Hello! Myself and all the hunter's I've asked have been using the Deathblow set. I have not personally tested Behind the Shadow, but I do not think it will personally perform up to Deathblow. One thing I wanted to mention, was to make sure you have gathering artifacts set to Yawning Hedgehog as well! All 3 lightstone effects will stack while hunting, as the Yawning Hedgehog effect will apply when gathering the hunted monster :D"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1348",
+    "question_no": "1348",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "T9幻想馬をT10へ覚醒させる方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-09T09:00:00+09:00",
+    "answered_at": "2026-09-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1348",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#微睡みの幻想馬",
+      "#T10馬",
+      "#幻想馬",
+      "#神話の香炉",
+      "#王家のシダの根"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "レベル61のウィザードがT10馬を所持している一方、新しく作成した別キャラクターではT9幻想馬を所持している。T9馬をT10へ強化する方法と、最初のT10馬の入手経路を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "T9馬をT10（微睡みの幻想馬）へ覚醒させるには、同じ種類のレベル30の幻想馬をオス・メス1頭ずつ用意し、神話の香炉を持ってメディアの石尻尾の丘馬牧場にいる厩舎番から「神話覚醒」を行います。神話の香炉は終末の月の香炉型などを使って製作し、炎の粉末・火炎の角・神話の羽根・神話の粉などが必要です。神話の粉は忘却の花、王家のシダの根、千年草、自然の実、ブラックストーン粉末から製作できます。忘却の花はレベル15以上の馬を皇室納品することで入手でき、王家のシダの根は週依頼「風のように飛べ」や日依頼「備えあれば憂いなし」などが主な入手先です。最初のT10馬は新規冒険者向けの配布や報酬で入手した可能性がありますが、質問文だけでは具体的な入手経路は特定できません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hello, I just started playing the game. I chose the Wizard class first and leveled that character to 61. That character has a T10 horse, but on another character I just created, I have a T9 Dream Horse. How can I upgrade this horse to T10? I have no idea how my first character's horse became T10 in the first place.",
+    "raw_answers": [
+      "Hello, to answer your question about the T10 first, new Adventurers get this horse for free when they start the game. The T9 you got most likely also came from such rewards.\nRegarding making a T10 that's a bit of a process to go through. You will need 2 T9 Horses on level 30 1 Male and 1 Female. Those Horses you then bring to the Stone Tail Horse Ranch in Mediah to use the Stablekeeper there and select the Mythical Awakening option it provides. To use this function you will need a Mythical Censer of which we are currently getting some for login rewards but they can also be obtained through event seals and crafting them which is the main way of getting them.\nTo craft them you will need to buy an Old Moon Censer Mold which can be bought for 20m silver at any Old Moon Shop. This will be crafted into an Old Moon Censer with 1 of the 3 options listed on the items description.\nTo enhance this Censer into a mythical one you will also need 10x Powder of Flame, 10x Fire Horn, 10x Mythical Feather and 10x Mythical Powder.\nThe Mythical Powder being the hardest one to get as it cant just be bought like the other items.\nTo craft Mythical Powder you will need. Flower of Oblivion x10, Royal Fern Root x10, Everlasting Herb x10, Fruit of Nature x10 and Black Stone Powder x10.\nMost of these can be bought besides 2 items which are: Flower of Oblivion is obtained by Imperial Delivering Horses T6 - T8 at level 15 or above at Stable Keepers. And Royal Fern Roots will be obtained mostly trough completing the weekly quest \"Fly Like the Wind\" and the Daily Quest \"No worries for the prepared\". You can also check your Manage Currency UI and look up Fern Root to check if you got any exchanges worth making. Ferns are time gated and will be the biggest burden. With that it would be roughly summed up how to get a T10 horse.\nBe aware those are endgame horses and as a new player not exactly meant to push for."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -684,6 +1104,99 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1344",
+    "question_no": "1344",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ハイデル倉庫が満杯で見えないアイテムを確認する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-03T09:00:00+09:00",
+    "answered_at": "2026-09-03T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1344",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ハイデル倉庫",
+      "#倉庫の容量",
+      "#アイテム紛失",
+      "#光明石",
+      "#黒い精霊のプレゼント箱"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ハイデル倉庫が満杯になり、生活コンテンツ関連のアイテムがなくなったように見えます。アイテムを取り戻すにはどうすればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "倉庫が満杯でも、アイテムが失われたとは限りません。倉庫からアイテムを取り出して空きを作ると、表示されていなかったアイテムが倉庫に現れることがあります。追加インベントリや倉庫、黒い精霊のプレゼント箱にもないか確認してください。それでも光明石が見つからない場合は、公式サポートへ問い合わせてください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "my heidel storage run out of space and i lost lot of things about life skills, what can i do to recover?¿",
+    "raw_answers": [
+      "You dont loose anything - when your storage in heidel is full just get the stuff out so its not full anymore - the items instantly appear in the heidel storage - as example i had today 222 / 192 items in heidel - and after collecting stuff the other stuff appear - overwise lightstone / artifacts might be in the extra inventory - also some stuff was send to warehouse / Black Spirit Safe\nThe only thing some ppl report is that they missing some lightstones - if thats the case please submit a ticket to the official support"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1343",
+    "question_no": "1343",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ハイデルの栄光の製作方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-09-03T09:00:00+09:00",
+    "answered_at": "2026-09-03T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1343",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ハイデルの栄光",
+      "#家具工房",
+      "#労働者",
+      "#ヤーズの調合袋"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "領地用家具「ハイデルの栄光」を作るための素材は揃っているものの、ヤーズの調合袋では王冠しか選択できず、ほかの素材が暗転していて合成できません。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "素材はヤーズの調合袋で合成するのではなく、ハイデル5-3の家具工房で労働者に製作させます。家具工房を用意して労働者を割り当て、王冠・ライオン像・台座の素材をハイデルの倉庫に預けると、労働者が素材を使って「ハイデルの栄光」を製作します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hi I am trying to craft the glory of Heidel for my manor. I have all the components but on the last stage to combine them in  yazs pouch I can only get the crown to move from my inventory, the other two components stay blacked out. Did anyone else have this problem",
+    "raw_answers": [
+      "Hello, to combine Crown of Honor, Indomitable Lion of Serendia and Pedestal of the Peoples Throne into Glorynof Heidel,\nyou will need to obtain the Furniture Workshop in Heidel 5-3 and send a worker there to craft your items together by leaving them in the storage for the worker to pick up and use."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762312",
     "question_no": "762312",
     "source": "forum_qna",
@@ -721,6 +1234,705 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1342",
+    "question_no": "1342",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "エダニアIIの巨大真珠貝の採集場所",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-22T09:00:00+09:00",
+    "answered_at": "2026-08-22T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1342",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#エダニア",
+      "#巨大真珠貝",
+      "#水中採集",
+      "#採集経験値"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "エダニアIIで水中採集の経験値を得るため、巨大真珠貝を採集できる場所を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "主な採集場所は3か所です。オーリス海岸（Aulis Coast）の西、ヘルメシア（Hermesia）の南壁の西、マルカタナン（Markathanan）のアイコンより北にある半島の北側に、それぞれ約15個の巨大真珠貝があります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "New spot of Giant Pearl Clam for gathering underwater XP in edania II?",
+    "raw_answers": [
+      "Hello Benza! There are 3 main new GIant Pearl Clam spots in Edania II. West of Aulis Coast, West of Hermesia's southern wall, and North of the peninsula above Markathanan's icon on the map. Each spot contains about 15 Giant Pearl Clams"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1341",
+    "question_no": "1341",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "卒業前に削除したシーズンキャラの作成券",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-20T09:00:00+09:00",
+    "answered_at": "2026-08-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1341",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#シーズンキャラクター",
+      "#シーズンキャラクター作成券",
+      "#シーズン卒業",
+      "#キャラクター削除",
+      "#シーズンパス"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "シーズンキャラクターを卒業前に削除した場合、シーズンキャラクター作成券は消費されるのでしょうか。卒業済みキャラクターは3人で、卒業前に削除したキャラクターが2人いるため、残りの作成券の数を確認したい状況です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "シーズンキャラクター作成券は、キャラクターの卒業時に消費されます。卒業前に削除しただけでは消費されません。また、作成券を消費するまではシーズンパスがリセットされないため、シーズンキャラクターを作成・削除しても新しいシーズンパスは利用できません。作成券の初期配布は2枚で、それ以降は運営からの配布やパール商店での購入などで入手します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hi,if I create a season character in Black Desert and delete it before graduating, will I lose one of my five season character\ncreation slots? Many comments says \"no\" but i think i did. I have 5 black points deavtivated seasonal character creation signs\nbut i have only 3 real graduated chars, and i deleted 2, so idk.",
+    "raw_answers": [
+      "No, the season tickets are consumed only when you graduate a character. Please note though that the season pass does not reset until a ticket has been consumed, so you dont get a new season pass if you keep creating and deleting season chars.\nAs for your specific case, did you have 5 tickets at the start? Since you only get 2 when you begin the game, and more only whenever PA issues a free one or if you buy then via the pearl shop. This might be the explanation why you no longer have any tickets."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1340",
+    "question_no": "1340",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "エダニアIIでの採鉱場所",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-17T09:00:00+09:00",
+    "answered_at": "2026-08-17T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1340",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#エダニア",
+      "#採鉱",
+      "#バナジウム鉱石",
+      "#チタニウム鉱石",
+      "#採集ルート"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "エダニアIIで、バナジウム鉱石やチタニウム鉱石が採れる岩石の採集ルートを探している。以前はルサルカで中規模のルートを利用していた。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "アベロナ山（Mount Abelona）の少し北に岩石が多く集まる場所がある。また、ヴルカノイド拠点（Vulcanoid node）の北にある島にも岩石が多い。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hiii! has anyone found a good rotation of rocks in edania II? i had a medium rotation in rusalka...(rocks give u vanadium or titanium)",
+    "raw_answers": [
+      "I found an area slightly north of Mount Abelona with a ton of rocks. The island north of the Vulcanoid node also has a good amount!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1339",
+    "question_no": "1339",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "採集できる玄武岩の場所",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-15T09:00:00+09:00",
+    "answered_at": "2026-08-15T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1339",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#玄武岩",
+      "#採集",
+      "#採集場所",
+      "#アレシオン神殿"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "採集可能な玄武岩が見つかる場所を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "アレシオン神殿（Aresion Temple）の北側、地図の中央より少し右寄りにあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Has anyone found the location of gatherable basalt and are you willing to share?",
+    "raw_answers": [
+      "north of Aresion Temple, slightly right of center"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1336",
+    "question_no": "1336",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "画面上部中央の通知をオフにする方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-10T09:00:00+09:00",
+    "answered_at": "2026-08-10T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1336",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#通知設定",
+      "#アラート",
+      "#画面表示"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "画面上部中央に表示される通知を消す方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ゲーム内の設定を開き、「通知」または「アラート」の項目から、表示したくない通知をオフにします。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Bonjour,\nje souhaiterais savoir comment désactivé les notifications du haut central",
+    "raw_answers": [
+      "Bonjour,\nDans vos options, allez dans \"Alertes\", et désactivez les alertes désirées. :)"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1334",
+    "question_no": "1334",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "アイテム検索でカポティアのイヤリングが見つからない場合",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-08T09:00:00+09:00",
+    "answered_at": "2026-08-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1334",
+    "is_accepted": false,
+    "answer_count": 5,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#カポティアイヤリング",
+      "#アイテム検索",
+      "#搭乗物バッグ",
+      "#アイテム紛失",
+      "#サポート"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "レベル63達成報酬の真IIIカポティアイヤリングを受け取ったはずですが、Ctrl＋Fのアイテム検索でも所持キャラクターが分からず、見つけられません。交換や強化はしていない場合、どこを確認すればよいでしょうか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "Ctrl＋Fのアイテム検索では、馬などの搭乗物のバッグ内は検索されない場合があります。搭乗物のバッグや輸送中の荷物も確認してください。それでも見つからない場合は、サポートへ問い合わせると、アイテムの所在や消失状況を調査してもらえることがあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How can I find out what happened to my TRI(III) Capotia Earring? Got one for reaching lvl 63 on one of my chracters and it has been claimed/cleared according to reward log, but I can't find the item (with ctrl+f) and I do not know on which character I claimed it. And no, I did not upgrade or exchange it. In fact, I still have 21 dreamy gems of balance to upgrade it to PEN (if I could just find the item). I am aware, the item's deprecated, but it's still good for an alt character and this is driving me nuts.",
+    "raw_answers": [
+      "Press ctrl + F and look for \"capotia\". Ofcourse yo ucan look for any other item in there too.\nThis will show all items on all storages and characters you have that contain what you wrote\nIf you dont find it like that you should write a support ticket as they can tell you if you might have deleted it or\nif it actually disappeared.",
+      "Thanks for the quick answer, but, as I said, I already did look for it with ctrl+f (see second line of my post), guess I'll be off to write a ticket then. Quick question: is it even possible for items to just disappear?",
+      "Items like this don't really just disappear. It must be a bug or that you accidentialy deleted the item.",
+      "Update: Support was quick and helpful. They found out that this item was indeed missing and restored it for me. They didn't say what happened with it, though. I'm quite certain I did not delete it by accident.",
+      "one place that \"find\" doesn't look..... is inside mount inventory... I don't think it checks transport wagons either"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1333",
+    "question_no": "1333",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "チャットで家名を表示する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-08T09:00:00+09:00",
+    "answered_at": "2026-08-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1333",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#チャット",
+      "#家名",
+      "#キャラクター名",
+      "#UI設定"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "チャット欄で、キャラクター名ではなく家名を表示する方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "Enterキーでチャット欄を開き、入力欄の手前にある表示切替から「家名」または「キャラクター名」を選択します。この設定で変わるのは自分のチャット画面での表示であり、他のプレイヤー側で自分の名前をどう表示するかは指定できません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Using family name in chat.",
+    "raw_answers": [
+      "Not 100% sure what you mean but if you want to see peoples family names instead of their character names in chat you simply press enter to open the chat and infront of your chat bar you can select if family or character names are displayed.\nBecause of that you cant choose if your character or family name appears in somebody elses chat."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1332",
+    "question_no": "1332",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "水晶・光明石などの装着メニューを開く方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-07T09:00:00+09:00",
+    "answered_at": "2026-08-07T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1332",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#水晶装着",
+      "#光明石",
+      "#遺物インベントリ",
+      "#改良石"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "水晶や光明石、改良石などを装着・使用するメニューをどこから開くのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "インベントリ下部の、パールとシルバーの表示の上にあるアイコンから各メニューを開けます。水晶は「水晶装着」、光明石は「遺物インベントリ」、改良石は「改良石」のメニューを選び、所持品や目的に応じて操作してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "INFUSION",
+    "raw_answers": [
+      "If you want to infuse reforge/ lightstones/ crystals you simply navigate to the bottom of your inventory above your pearls and silver amount.\nThere you will find symbols of gem stones if you hover over them it says Transfusion, Artefact Inventory and Reforge Stones.\nYou simply open the respective menu for what you want to infuse and fro mthere it depends on what you got and want to infuse."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1331",
+    "question_no": "1331",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "神秘の触媒の入手方法と使い道",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-05T09:00:00+09:00",
+    "answered_at": "2026-08-05T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1331",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#神秘の触媒",
+      "#錬金",
+      "#生活コンテンツ",
+      "#錬金副産物"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "錬金で入手できる「神秘の触媒」とは何か、どのように使うのかを知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "神秘の触媒は、生活コンテンツの錬金で獲得できる副産物です。さまざまなアイテムや報酬と交換できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "rätselhafter katalysator",
+    "raw_answers": [
+      "Es ist ein Nebenprodukt, dass man bei dem Lifeskill Alchemie bekommen kann:\nhttps://bdocodex.com/de/item/9781/\nDu kannst es gegen verschiedene Optionen austauschen."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1330",
+    "question_no": "1330",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "シャカトゥの印章が交換欄に見つからない",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-03T09:00:00+09:00",
+    "answered_at": "2026-08-03T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1330",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#シャカトゥの印章",
+      "#輝くシャカトゥの印章",
+      "#交換用インベントリ",
+      "#アイテム交換"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「Umwerfenden Shakatu-Siegel（シャカトゥの印章）」が交換用インベントリに表示されない。どこで確認できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "「Umwerfenden Shakatu-Siegel」は「Strahlenden Shakatu-Siegel（輝くシャカトゥの印章）」を指す。所持していれば交換用インベントリに表示されるため、アイテム名を確認する。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Wo finde ich bitte die Umwerfenden Shakatu-Siegel?  Im Tauschinventar nicht vorhanden.",
+    "raw_answers": [
+      "Die \"Umwerfenden Shakatu Siegel\" sind eigentlich die \"Strahlenden Shakatu Siegel\" welche du, sofern du welche besitzt, im Tauschinventar finden müsstest."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1328",
+    "question_no": "1328",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "秒時計で育成を短縮した場合に逃す要素",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-03T09:00:00+09:00",
+    "answered_at": "2026-08-03T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1328",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#フガルの秒時計",
+      "#シーズンキャラクター",
+      "#キャラクター育成",
+      "#トゥバラ装備"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "シーズンキャラクターを釣りに使い、新キャラクターは通常キャラクターとして作成後、フガルの秒時計でレベル61にした。トゥバラ装備を用意して伝承クエストも完了したが、この育成方法でシーズンパスの報酬やフガルの支援など、通常の進行で得られる重要な要素を逃すのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "以前からプレイしており、既存キャラクターで該当するメイン依頼を完了し、報酬も受け取っている場合は、通常の進行を繰り返さなくても大きな不利益はない。装備段階によっては、急成長向けの進行報酬を得るために別途条件を満たす必要がある場合があるが、必要なコンテンツが恒久的に解放できなくなるわけではない。シーズンパスやフガルの支援については、回答では具体的に説明されていない。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "New char as normal with pocket watch.\nTo get the event rewards I created an Agent as normal char (keeping my current season char fisher ;)), pushed him to 61 with a pocket watch coming right out of the tutorial at level 1. Equipped PEN Tuvala from stock and weapons from blacksmith, did the succession quest and are now getting him skill points and exp for 62 by tagging.\nThis was an hour max of effort, and I'm wondering what do I miss out by this shortcut? The season pass goodies, yes. Can I get the Fughar support by transferring a graduation cap? Anything essential I miss out on not going the regular way?",
+    "raw_answers": [
+      "If this is not your first character then you do not miss out on anything. I am asuming you have questlines completed on your previous character so all rewards from those should be already claimed, there is no downside just some convinience for players who have been playing for a while not to have to repeat it all tons of times. You only might need to do some stuff to get acess to items from the superboost progression if you are at the gear where you need that stuff but you shouldnt be locked out of anything and can still do whatever game requires you to do."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1327",
+    "question_no": "1327",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "朝の国開始のキャラクターでバレノスへ進む方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-02T09:00:00+09:00",
+    "answered_at": "2026-08-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1327",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#朝の国",
+      "#バレノスのメイン依頼",
+      "#メイン依頼",
+      "#マグヌス",
+      "#シーズンキャラクター"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "シーズンキャラクターの開始地域に朝の国を選び、レベル56で伝承依頼を完了しました。朝の国のメイン依頼を進めた後も「朝の国：ソウル」しか受注できず、マグヌスでベリアへ移動してもバレノスのメイン依頼を始められないため、キャラクターを削除せずに進行する方法を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "キャラクターを削除する必要はありません。開始時に選んだ朝の国の依頼ラインを最後まで完了すると、バレノスのメイン依頼に進めます。マグヌスで大陸へ移動できていても、依頼ラインの進行条件は別です。朝の国の依頼は水晶スロットの解放や冒険日誌による攻撃力獲得にも関係します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I created an agent as a season character and chose LOML as start location and want to leave (I know, my bad there).\nAnd now I'm lvl 56, I've done the succession quest and finished all the main story quests in LOML but it doesnt allow me to accept any other main story quest, only the Seoul questline. Is there any way to leave this island one time for all without deleting the character? I tried using the Magnus to leave and trying to accept the Balenos main questline when in Velia but it didnt allow me to. The black spirit spawned and then nothing happened.",
+    "raw_answers": [
+      "I believe you will have to complete the questline you started to get acess to Balenos one. You do not need to delete that character as LoML questline is anyways one of more important queslines you need to do to get acess to additional crystal slots and some AP from journals so nothing is lost. If you have magnus to main land already thats completely fine too since you can acess all of the content anyways."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1326",
+    "question_no": "1326",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "メイド・執事とカスタマイズ可能な従者の用途",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-08-02T09:00:00+09:00",
+    "answered_at": "2026-08-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1326",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#メイド",
+      "#執事",
+      "#従者",
+      "#倉庫",
+      "#キャラクターカスタマイズ"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠に登場するメイドや執事、カスタマイズ可能な従者には、ゲーム内でどのような用途があるのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "メイドや執事は、遠隔で倉庫からアイテムを取り出して所持品へ移すなど、実用的な機能を持つ。一方、外見をカスタマイズできる従者はスクリーンショットや動画撮影向けの要素で、回答では実用的な機能はないとされている。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Do attendants have a use in black desert?",
+    "raw_answers": [
+      "Ateendants or maids in black desert are very useful feature that allows you to move stuff from storages to your inventory remotely. If you mean attendant as just character we can customize to appear as one of your maids then its purely cosmetic.",
+      "The customizable attendants, not the maids and butlers whose appearance you can't customize, are basically only for taking screenshots or videos. Kinda fun if you're into that sort of thing. Otherwise no. It'd be neat if we could fight with them and stuff though. I suppose that would discourage people from partying up with other players though."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1323",
+    "question_no": "1323",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "BDOのアンチチートとバージョン確認方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-07-09T09:00:00+09:00",
+    "answered_at": "2026-07-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1323",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#XIGNCODE",
+      "#アンチチート",
+      "#ゲームファイル",
+      "#バージョン確認"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠PC版で使用されているアンチチートシステムと、そのバージョンの確認方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "回答によると、アンチチートにはXIGNCODEが使用されている。具体的なバージョン番号は示されておらず、ゲームのインストールフォルダー内で確認するよう案内されている。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Qué anticheat usa el BDO y que versión?",
+    "raw_answers": [
+      "BDO utiliza Xigncode como sistema anticheat. Puedes consultar la versión en la carpeta de archivos de BDO."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1321",
+    "question_no": "1321",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "冒険日誌の入手方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-07-08T09:00:00+09:00",
+    "answered_at": "2026-07-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1321",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#冒険日誌",
+      "#黒い精霊",
+      "#依頼",
+      "#レベル53"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "冒険日誌を入手する方法を知りたい。キャラクターはレベル53に到達している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "レベル53以上になると受けられる黒い精霊の依頼を完了すると入手できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "como obtener manual de aventuras?",
+    "raw_answers": [
+      "Hola, tal y como se indica en la descripción del objeto, lo consigues al completar una misión de los espíritus negros tras alcanzar el nivel 53:\nhttps://bdocodex.com/es/item/12801/"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -764,6 +1976,240 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1319",
+    "question_no": "1319",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "バアマキアの通常モードをソロで進められない",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-07-01T09:00:00+09:00",
+    "answered_at": "2026-07-01T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1319",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#アトラクシオン",
+      "#バアマキア",
+      "#ストーリーモード",
+      "#ソロ攻略"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "バアマキアの通常モードで、短剣を所持しているのにバアの庭園からバアのゆりかごへ移動できません。知識獲得のためにパーティーを組まずに進めようとしています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "アトラクシオンの通常モードはソロでは攻略できません。ソロで進める場合はストーリーモードを利用してください。ストーリーモードでも知識を獲得できるため、知識目的ならこちらで進行できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "In Vahmelkea (normal mode), I can't teleport from the vaha garden to the vaha cradle, even though I have the dagger. Any tips?  I don't know if it matters, but I'm trying normal mode alone without a team. For a knowledge...",
+    "raw_answers": [
+      "You cannot do normal Atoraxxion alone. This is only possible in the story mode version of the dungeon. As this also gives you knowledge, you should be able to do everything there instead."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1317",
+    "question_no": "1317",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "チロ装備を4部位揃えても称号がもらえない理由",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-06-25T09:00:00+09:00",
+    "answered_at": "2026-06-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1317",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#チロ装備",
+      "#船舶装備",
+      "#称号",
+      "#統合取引所"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "チロの船舶装備を4部位持っているのに、「大船長」の称号が獲得できない。称号を得るために追加で必要な条件があるのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "この称号は、青等級の船舶装備素材を統合取引所で販売できた時期に限って獲得できたもので、現在は入手できない。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "tengo las 4 partes de chiro por que no me sale el titulo de gran capitan\nalguien sabe que hay que hacer",
+    "raw_answers": [
+      "Captain title for owning 4 parts of Chiro gear was available only untill the blue gear piece parts were not able to be sold on the marketplace. Title for geting them is unavailable currently."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1311",
+    "question_no": "1311",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "村や都市の貢献度投資先が見つからない場合",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-06-13T09:00:00+09:00",
+    "answered_at": "2026-06-13T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1311",
+    "is_accepted": false,
+    "answer_count": 3,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#貢献度",
+      "#住居購入",
+      "#倉庫",
+      "#荘園",
+      "#拠点解放"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "地図上では村や都市に貢献度の投資先が複数表示されるのに、実際に確認できる住居や工房などの数が表示数より少ないことがあります。表示されている投資先の場所や種類を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "地図に表示される投資先には、住居や工房だけでなく、倉庫管理人から貢献度で借りる倉庫も含まれます。ほかに、地域によっては荘園が投資先として数えられる場合や、地図を傾けないと見つけにくい建物、特定のNPCとの会話や依頼で解放される拠点が含まれることもあります。倉庫管理人の貸し出し項目や、地図の視点を変えた建物、未解放の拠点を確認してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Cant find place in town to invest CP while UI showing I can invest more.\nTowns&Cities show amount of places you can invest CP when you hover over them on map. I.e. Nampo Moddle Village show 6 total places to invest, Dokkebi Forest 4 places, Grana 19, etc  Things is in some places I cant seem to find that amount.  I.e. Nampo show 6 places but there are only 4 housing, lodigngs, workshops, to buy, Same in Dalebol Village there are 5 in village but it shows there should be 7, it repeats in some other places as well, but not in all places.\nCan anyone help me what I am missing i.e. in those examples I provided?",
+    "raw_answers": [
+      "Could it potentially be that you don't have a value pack so you can't invest in them from a distance? OR you don't have enough energy to invest from a distance? (Investing in nodes on your map costs 10 energy)\nIf it's not either of those, are you certian that you have physically gone to the node and spoken with the node manager? Youy have to have done that before you can remotely invest in the node.\nHopefully one of those things helps!",
+      "In most villages and cities you can rent storage containers for CP and other stuff like accessoires form the storage mananger. They are not shown on the map but are shonw in the counter at  the map. I guess these are the missing 2 investments.",
+      "Some include 2 extra for a manor (Yukjo, Moodle, Dalbeol, Heidal)\nSome are just hard to see in default top down view (Dokkebi Forest used to have to tilt to see the northernmost \"house\", same for Pujare Island second fishery)\nNot sure if any houses are like this, but some nodes are......\nRequires unlock (short quest, talk to a particular NPC, discovery EX:Rhua Tree Stub requires a node manager convo to unlock worker nodes),"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1310",
+    "question_no": "1310",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "「黒結晶取引権」で会話が進まない場合",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-06-13T09:00:00+09:00",
+    "answered_at": "2026-06-13T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1310",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#カルフェオン",
+      "#黒結晶取引権",
+      "#依頼進行",
+      "#バルクス",
+      "#フリードリ・ドフリクソン"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "依頼「[カルフェオン] 黒結晶取引権」で、案内マーカーに従ってフリードリ・ドフリクソンに話しかけてもバルクスに会話を遮られ、依頼を進行できない。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "フリードリの隣にいるバルクスではなく、エレベーター前の階下にいる別のバルクスに先に話しかける。依頼が進行した後、フリードリ・ドフリクソンに話しかける。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Is the [Calpheon] Black Crystal Trade Rights quest bugged?\nI can't hand it in.  Talking to Valks doesn't advance the quest.  The marker tells me to go to Fridri Dofricson but attemping to talk to him results in Valks interupting me and telling me to talk to Fridri !  I've tried relogging and dropping / re-acquiring the quest but I'm stuck.",
+    "raw_answers": [
+      "OK I found the problem... yes it is bugged but there's a workaround.  The marker took me to Fridri but I needed to speak to Valks first... but not the Valks that's stood next to Fridri (not the one that interrupts you).  After an hour of scratching my head, I found a\ndifferent\nValks downstairs just in front of the elevator.  I spoke to him and that advanced the quest.  Then I could talk to Fridri."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1309",
+    "question_no": "1309",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ギルド同盟の仕組み",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-06-07T09:00:00+09:00",
+    "answered_at": "2026-06-07T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1309",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ギルド同盟",
+      "#ギルド",
+      "#拠点戦",
+      "#占領戦"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠のギルド同盟がどのような機能で、ギルド同士がどう協力できるのかを知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ギルド同盟は、複数のギルドが同盟を組み、拠点戦や占領戦に協力して参加するための仕組みです。各ギルドは独立したまま、同盟として連携できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Funcionamiento de la alianza entre hermandades",
+    "raw_answers": [
+      "https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=59#17"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
