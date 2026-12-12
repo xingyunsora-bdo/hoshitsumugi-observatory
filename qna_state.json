@@ -1,6 +1,6 @@
 {
-  "backfill_completed": false,
-  "next_backfill_page": 6,
+  "backfill_completed": true,
+  "next_backfill_page": 1,
   "known_topics": {
     "762222": {
       "answer_count": 2,
@@ -339,5 +339,5 @@
       "updated": "2026-12-11T09:34:29.561568+09:00"
     }
   },
-  "last_run_at": "2026-12-11T09:34:29.561568+09:00"
+  "last_run_at": "2026-12-12T09:10:40.603836+09:00"
 }
