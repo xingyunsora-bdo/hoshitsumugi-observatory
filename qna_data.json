@@ -2215,6 +2215,100 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1306",
+    "question_no": "1306",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "キャラクター変更で緊急脱出が再使用待機になる",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-06-04T09:00:00+09:00",
+    "answered_at": "2026-06-04T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1306",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#緊急脱出",
+      "#再使用待機時間",
+      "#キャラクター変更",
+      "#サーバー変更"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクターを変更するたびに緊急脱出が再使用待機状態になるのは、仕様でしょうか。戦闘中の悪用を防ぐためであれば、キャラクター変更に待ち時間を設ける案も提案されています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "キャラクター変更またはサーバー変更を行うと、緊急脱出は再使用待機状態になります。回答では、これは仕様とされています。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Is it a bug or working as intended that my Emergency Escape gets put on cooldown every time I switch characters? If it is intended to stop people from abusing escape in combat, could they possibly put in an option to delay the character switch so that the Emergency Escape cooldown is not invoked?",
+    "raw_answers": [
+      "It is inteded that Emergency Escape goes on cooldown for every character or server swap. If you wish to suggest such a delay (aka waiting 5 minutes) you can do so via the forums, but since even with a delay it would be possible to abuse the function (e.g. when your character is left in a hostile environment), I would not expect too much from it."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1305",
+    "question_no": "1305",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "労働者の節約スキルと箱製作の材料返還",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-05-25T09:00:00+09:00",
+    "answered_at": "2026-05-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1305",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#労働者",
+      "#労働者スキル",
+      "#貿易箱",
+      "#箱製作",
+      "#材料返還"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "バレンシアの労働者に「Thrifty（節約）」スキルを持たせ、1回の作業で同種の合板を20個使って箱を4個製作しているが、合板が返還されない。作業全体で使う材料数が判定対象になるのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "材料返還の判定は、まとめて製作する箱の合計数ではなく、箱1個ごとの必要材料数に対して行われます。同種の合板を合計20個使って4個作る場合、箱1個あたりの使用数は5個なので、10個以上の材料を必要とする箱が条件のスキルは対象になりません。箱1個あたり同種の合板を10個以上使うレシピで試してください。スキルの判定は製作物ごとに行われるため、発動率が低い場合は返還を確認するまで時間がかかることもあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Worker Skills and Crate Packing\nHi all, I've spent some time perfecting several artisan workers in Valencia for crate trading. It was a big project. For example, a worker will have Adv. Timber Packing (+3), and Thrifty (A, B, and C). My understanding was that if a worker's task consumed 10 or more of a material, the Thrifty skill can get procc'd to refund 10% of the material. In my case, the workers are consuming 20 plywood (of each type required) per action to make 4 crates. The 4 crates get produced as a singular (1) system message-- leading me to believe it uses all the mats at once. Perhaps I've been exceptionally unlucky so far, but I've never seen a refund of 2 plywood (of each type required) when packing the crates. Why is this? I honestly thought I was min/maxing the game as intended? Thanks for any advice here!\n-V",
+    "raw_answers": [
+      "Hello, so after checking what you mean the only thing that would make snese and my best guess would be that skills are not stacking with eachother and if you were producing a crate that uses 10 plywood per 1 crate this would work. From what you described you are using total of 20 plywood per type which means your crates you are trying to produce are 5 materials per crate and so with this logic this skill is not applicable in this scenario as original material required per crate do not exceed 10. You can easily test this by setting worker to produce crate that uses 10 plywood of 1 type per crafte and see if skill proc changes. Adittionally 10% is not much depending on how long you have been observing your work cycles this could also be a factor to take in account.",
+      "By all indications the skills roll individually, and are rolled per item (rather than than per period)\nYou'd want to pick one of the crates that individually requires 10+ of a material for the thrifty skill to count"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762304",
     "question_no": "762304",
     "source": "forum_qna",
@@ -2299,6 +2393,103 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1299",
+    "question_no": "1299",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "一等航海士を入手する依頼の受注方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-05-06T09:00:00+09:00",
+    "answered_at": "2026-05-06T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1299",
+    "is_accepted": false,
+    "answer_count": 3,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#一等航海士",
+      "#プリオクス",
+      "#大洋探検",
+      "#船首像",
+      "#物々交換"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "重帆船などで雇用できる一等航海士は、どこで依頼を受けて入手できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "依頼でプリオクスを入手するには、依頼ウィンドウ（O）の「おすすめ」から進められる「大洋探検」依頼ラインを進行し、「カーンの心臓、月の目を探して」を完了してください。別の依頼では、「華麗な船首像（Prachtvolle Gallionsfigur）」を所持した状態でベリア村のトラナン・アンダーフォーに話しかけると受注できます。この船首像は海ワニからドロップするほか、特殊物々交換で入手できる場合があります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "wo findet man die quest für den ersten offizier?\nVielen Lieben Dank für die Hilfe",
+    "raw_answers": [
+      "Den Quest kannst du von Tranan Zechenheil erhalten, wenn du das Item \"Prachtvolle Gallionsfigur\" im Inventar hast:\nhttps://bdocodex.com/de/quest/1100/90/",
+      "This was deleted by the writer.",
+      "Der ersten Offizier den man nur über Quest bekommt ist Priox - um die Quest bei Priox angezeigt zu bekommen muss die Quest [Die Große Expedition] Auf der Suche nach dem Herzen von Khan, dem Auge des Mondes abgeschlossen sein - die Expedition Questline findest du unter O > Vorschläge\nEs gibt dann noch den über die Galionsfigur, die bei den Krokodilen droppen kann und dann noch den ersten Offizier über das Bartern - wo eben das Item über Special Bartern auftauchen kann."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1298",
+    "question_no": "1298",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ギアスのヘルム改良に時間が染み込んだブラックストーンは不要",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-05-02T09:00:00+09:00",
+    "answered_at": "2026-05-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1298",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ギアスのヘルム",
+      "#ジェティナ",
+      "#ボス装備改良",
+      "#時間が染み込んだブラックストーン",
+      "#真Vボス装備"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ジェティナから交換したギアスのヘルムを真Vにする際、「時間が染み込んだブラックストーン」が必要と表示されます。このアイテムの入手方法や、代わりに使える強化方法を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "「時間が染み込んだブラックストーン」はシーズンでトゥバラ装備の強化に使われていたアイテムで、現在は入手できません。ジェティナから交換した真IVボス装備の強化画面に表示される場合は、実際に使う素材ではなく紛らわしい表示です。通常の強化ではなく、ボス装備改良石を5段階分作成し、黒い精霊の「改良」から順に改良して真Vにします。改良石の作成費用は高額になる場合があるため、必要素材の費用と統合取引所で真V装備を購入する価格を比べてから進めるのがおすすめです。5段階目の改良石にはボス装備の溶解が必要で、真III装備1個、真II装備2個、または真I装備3個を使えます。ボス武器も素材にできます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Where or how can I get \"Time-worn Black Stone\" ?  it's needed to enhance Giarth's Helm to PEN and there's no option to use something else.. but the game acts like it doesn't exist.",
+    "raw_answers": [
+      "Time-worn Black Stones no longer exist (Bonus info: they used to be special seasonal server items to enhance Tuvala gear).\nQuestion for you: Are you trying to enhance a TET Giath's Helmet that you got from Jetina for exchanging a PEN Tuvala piece? And is it showing you a greyed-out Time-worn Black Stone in the enhancement material slot? If so, that's a (misleading) placeholder.\nYou cannot actually\nenhance\nTET Jetina gear pieces normally. Instead, you have to craft 5 special Reform Stones and use your black spirit's Reform option to upgrade your helmet with them. I recommend looking up a guide on this specifically, as it's a bit in depth, but IMPORTANT NOTE: the total cost of crafting the Reform Stones is\nvery\nexpensive. You're given a good chunk of the necessary materials for your first stone as a new player, but I recommend tallying up the material cost and comparing with the Central Market price of simply buying the PEN boss piece before committing to the Reform Stone path. When I did it a couple weeks ago it was almost even.\nOne small trick that is not in many guides: For the 5th reform stone you have to melt down boss gears (either one TRI gear, two DUO gears, or three PRI gears). Any boss grade gear works for this, including boss\nweapons\n. If you search through all of the different class boss weapons on the market, you may be able to find a random TRI weapon that someone is selling for way less than a TRI armor piece.",
+      "Businessox is spot on! Here is\na helpful guide\nfrom BDOFoundry as well about this process."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762300",
     "question_no": "762300",
     "source": "forum_qna",
@@ -2335,6 +2526,51 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1297",
+    "question_no": "1297",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "航海経験値の稼ぎ方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-29T09:00:00+09:00",
+    "answered_at": "2026-04-29T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1297",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#航海",
+      "#航海経験値",
+      "#船舶"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠で航海経験値を効率よく獲得する方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "各種バフを活用して船の速度を上げ、海上を航行する。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "ganar experiencia en Náutica",
+    "raw_answers": [
+      "Navega con muchos buffs y velocidad en el océano."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -2381,6 +2617,147 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1291",
+    "question_no": "1291",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ギルドが複数の拠点を占領する条件",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-20T09:00:00+09:00",
+    "answered_at": "2026-04-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1291",
+    "is_accepted": false,
+    "answer_count": 4,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#拠点戦",
+      "#拠点占領",
+      "#ギルド",
+      "#ギルドレベル"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "PC版『黒い砂漠』では、ギルドが最大3つまで拠点を占領できますか？占領にギルドレベルなどの条件があるかも知りたいです。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "PC版では、ギルドは複数の拠点を占領できます。特別なギルドレベルなどの条件はなく、それぞれの拠点戦に勝利する必要があります。回答では、占領数の上限が3つかどうかは確認されていません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hello, my questions are about both Black Desert Online/Mobile  -  Are Guilds from either game able to occupy multiple nodes up to 3 total? If so are there conditions that have to be met in order to do this such as Guild Level, or anything else?",
+    "raw_answers": [
+      "I cannot say about Mobile, but in BDO yes guilds can occupy multiple nodes. There are no requirements for it other than winning the respective nodewar",
+      "Thank you for the information you have on BDO in respect to the subject question, now all I need is to find out whether the same holds true in BDM as well. All I guess I could ask from this point is whether any Game Developers from both games hover around here by chance. If so, then hopefully they will provide an answer on the matter. Is there anyone you may know who may have an answer?",
+      "Devs are not around here on the forums. For two reasons. One, devs do dev work, and player interactions are handled by GMs / CMs. Secondly, Devs are in Korea, while this is the NAEU website.\nIf you want to find out how the mobile game works, join the discord or reddit for it, or ask on their forums to get assistance.",
+      "Thank you very much! I suppose I'll have to do that - Part of the reason I am here asking about Mobile as well is I didn't see a traditional Forum setup on their website so after thinking it over some, I thought maybe they utilized this forum for both games. It was a tad farfetched to think so I know, but I know this game from my PC days mainly and knowing it has a traditional forum had me believing this was the best place to ask my quesion for both games. I appreciate the answers, and again thank you!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1290",
+    "question_no": "1290",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "君王補助武器の追加素材の作り方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-18T09:00:00+09:00",
+    "answered_at": "2026-04-18T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1290",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#君王武器",
+      "#補助武器",
+      "#カプラス石",
+      "#魔力の破片"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "君王武器の製作に、真Vブラックスター武器2個に加えて「夜明けの石」も必要になったのか、いつからの変更なのかを質問している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "回答によると、この追加素材の要件は君王補助武器向けに導入されたものです。カプラス石20,000個と魔力の破片100個を使って石を作成します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Seit wann braucht man denn bei allen Gebieterwaffen zusätzlich zu den 2 PEN Blackstar noch diesen Stein der Dämmerung ?",
+    "raw_answers": [
+      "Dies wurde bei der Offhand interplementiert das machst du mit 20k Caphras und 100 Magiesplitter"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1289",
+    "question_no": "1289",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "跳躍の精髄（武器）の入手方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-17T09:00:00+09:00",
+    "answered_at": "2026-04-17T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1289",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#トゥバラ",
+      "#跳躍の精髄",
+      "#フガール",
+      "#装備強化"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "トゥバラ武器を真Vからさらに強化するために必要な「跳躍の精髄（武器）」の入手先が分からず、フガールから受け取れるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "「跳躍の精髄（武器）」（Essenz des Sprungs (Waffe)）は、フガールから受けられる依頼で入手できます。この依頼は家門につき1回のみで、シーズン限定ではありません。依頼が表示されない場合は、依頼ウィンドウ（Oキー）ですべての依頼種別を有効にしてください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hallo meine lieben, ich hab da eine Frage bezüglich meiner Tuvala Ausrüstung. Es handelt sich um meine Hauptwaffe. Ich habe meine Tuvala Sacramentum auf Pen (V) vertärkt. Nun laut der Beschreibung kann ich diese Waffe weiter verstärken, jedoch benötige ich (Essenz des Sprungs (Waffe)). Das Problem hierbei ist, ich habe absolut keine Ahnung wo ich diese Essenz herbekommen soll. Ich bräuchte da unbedingt Hilfe, denn ich habe vor meine Waffe auf die Stufe Dec(X) zu bringen und diese dann zu Fughar bringen und  anschließend umzutauschen zu einer Pen(V) Schwarzstern Waffe",
+    "raw_answers": [
+      "Diese Essenz des Sprungs bekommst Du einmalig bei Fughar. Hat nichts mit der Season zu tun. Diese Quest ist Familienweit, daher kann man sie auch nur einmal machen. Vergiss nicht bei den Quests ( O-Taste ) alle Quests zu aktivieren."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762298",
     "question_no": "762298",
     "source": "forum_qna",
@@ -2418,6 +2795,147 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1288",
+    "question_no": "1288",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ペットを2匹選ぶときのおすすめ",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-09T09:00:00+09:00",
+    "answered_at": "2026-04-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1288",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ペット",
+      "#ホッキョクグマ",
+      "#放置釣り",
+      "#採集",
+      "#ペットスキル"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "候補のペットから2匹選べる場合、どのペットを選ぶのがおすすめですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "放置釣りをするなら、放置釣り時間を短縮するホッキョクグマがおすすめです。採集もする場合は、採集物獲得量が増える「Pwudgy Llama（プードルラマ）」も候補ですが、効果の発動率は30％で、生活熟練度の影響を受けず、同じ効果を持つペットとは重複しません。すでに同じ効果のペットを持っている場合は、資源の位置を知らせる「Black Cloaked Cat（黒衣の猫）」を選ぶとよいでしょう。敵意探知のペットは、ミニマップで確認できる敵を知らせるのが遅れがちなため、優先度は低めです。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hi, which are the best pets to choose from these? I can pick two.",
+    "raw_answers": [
+      "Polar Bear - Auto Fishing time reduction => Always a really good choice since AFK fishing is somethng many people do for easy additional income\nPwudgy Llama - Increases Gathering Yield => Good if you want to do some gathering, but does not scale with mastery and only has a 30% chance to activate. Does not stack with other pets that have the same skill. Only choose this if you dont have such a pet yet\nBlack Cloaked Cat - Pings resources => Helps find some specific resources and can be used to navigate in map-disabled zones. Best choice of the remaining\nRoary, Dogs, Courier - Hostility Detection => Pings elite mobs and flagged / enemy players. Kinda useless since you can see them on the minimap before they show up and pings tend to be very late. Do not recommend this one.",
+      "I would go with the polar bear or the llama! They are both very useful in black desert!!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1287",
+    "question_no": "1287",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "最大所持重量を増やす方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-07T09:00:00+09:00",
+    "answered_at": "2026-04-07T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1287",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#最大所持重量",
+      "#重量増加",
+      "#冒険日誌",
+      "#ペット"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクターの最大所持重量を増やす方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "装備（防具・アクセサリー）や水晶、バフ、パール商店のアイテム、貿易品、ジュース類、冒険日誌、ペットなどで最大所持重量を増やせます。具体的な方法は、使用できる装備やアイテムに応じて選んでください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How do i increase my carrying weight?",
+    "raw_answers": [
+      "Hello,\nYou can increase your weight limit with gear (armour, accessories, crystals), buffs, from the pearl store, using trade packs, juices (e.g. guild juices), some adventure logs, and pets.\nWithout further detail it is hard to give a more precise answer, so I will provide you with this guide in hope it helps. If you'd like to provide further detail, I and fellow ambas check regularly this forums.\nhttps://www.blackdesertfoundry.com/how-to-increase-weight-limit/"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1283",
+    "question_no": "1283",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "エルビアの領域に入れるチャンネル",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-04-05T09:00:00+09:00",
+    "answered_at": "2026-04-05T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1283",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#エルビアの領域",
+      "#チャンネル",
+      "#初心者チャンネル",
+      "#シーズンチャンネル"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "エルビアの領域は、どのチャンネルで利用できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "通常チャンネルで利用できます。回答によると、初心者チャンネル、シーズンチャンネル、オルビアチャンネル、および「_1」チャンネルは対象外です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "hello, can someone tell me from what servers I can enter Elvia Realm???",
+    "raw_answers": [
+      "Pretty sure it is all servers, except the \"Newbie\"-servers, and Season Servers...not entirely sure though.",
+      "All servers except Newbie, Season, Olvia and _1 server"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -2547,6 +3065,147 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1277",
+    "question_no": "1277",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "オルビア・アカデミーの乾燥魚依頼",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-20T09:00:00+09:00",
+    "answered_at": "2026-03-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1277",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#オルビア・アカデミー",
+      "#クリオ",
+      "#釣り",
+      "#魚の乾燥"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "オルビア・アカデミーのクリオから、緑色等級の魚を釣る依頼の次に、緑色等級の魚を乾燥させる依頼を受けました。魚を乾燥させても依頼を達成できない場合、どうすればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "クリオの隣にある池で釣った緑色等級の魚を乾燥させて渡してください。別の場所で釣った魚や、依頼の対象と異なる魚では受け取ってもらえない場合があります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Kurio at Olvia Academy asked me to fish a green fish. So i did. Next quest is to dry a green fish. So I did, but he did not accept it. I tried another type green fish. Again he did not accept it. I dried another green fish, and hey again he did not accept it.\nHow to clear this quest?",
+    "raw_answers": [
+      "Kurio asks for dried green fishes you can fish at the olvia accademy (the pond next to him). If you give him other dried fishes he will not accept them.",
+      "If the quest asks you to catch a green fish, don't dry it. Keep it in your inventory as-is and give it to the NPC."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1276",
+    "question_no": "1276",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ビール作りに使う発酵剤の入手先",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-20T09:00:00+09:00",
+    "answered_at": "2026-03-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1276",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#発酵剤",
+      "#ビール",
+      "#料理",
+      "#料理材料商人"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "購入せずにビールを作りたい初心者が、材料の発酵剤をどこで入手できるか尋ねています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "発酵剤は、町の料理関連NPCから購入できます。宿屋や酒場にいるNPCの中に料理材料を販売する商人がいるため、店の品ぞろえを確認してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Where does one aquire Leaving Agenet? Still pretty new and learning but wanting to make beer rather than buy.",
+    "raw_answers": [
+      "Any cook in town",
+      "Actually you have to look for Inns/Taverns, inside there you will usually find an NPC selling \"Cooking stuff\", not always named a cook by the way."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1275",
+    "question_no": "1275",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "アトラクシオンの攻略ガイドを探す方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-19T09:00:00+09:00",
+    "answered_at": "2026-03-19T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1275",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#アトラクシオン",
+      "#ダンジョン攻略",
+      "#ボス攻略",
+      "#攻略ガイド"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "アトラクシオンの各ダンジョンを攻略するための、分かりやすいガイドを探しています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "BDOFoundryに、バアマキア、シガラキア、ヨルナキア、オルゼキアなどの攻略ガイドがあります。各ページでボス戦の解説も確認できます。ガイド付きの攻略参加を希望する場合は、アンバサダーが案内するツアーを公式コミュニティのDiscordで探せます。\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide-yolunakea/#Final_Boss_Mechanics\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide-sycrakea/#Final_Boss_Mechanics\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide/#Final_Boss\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide-orzekea/\nhttps://discord.gg/blackdesertonline"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Where to find a good guide to do the Attoraxian dungeons?",
+    "raw_answers": [
+      "BDOFoundry is a really good resource for that:\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide-yolunakea/#Final_Boss_Mechanics\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide-sycrakea/#Final_Boss_Mechanics\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide/#Final_Boss\nhttps://www.blackdesertfoundry.com/atoraxxion-dungeon-guide-orzekea/",
+      "In addition you can also sign up for guided runs for Atoraxxion lead by the Ambassadors:\ndiscord.gg/blackdesertonline"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762291",
     "question_no": "762291",
     "source": "forum_qna",
@@ -2583,6 +3242,240 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1273",
+    "question_no": "1273",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "新規冒険者の適用期間と2次パスワード",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-16T09:00:00+09:00",
+    "answered_at": "2026-03-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1273",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#新規冒険者",
+      "#新規冒険者特典",
+      "#2次パスワード",
+      "#OTP"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ギルド報酬を受け取るために2次パスワード（OTP）を設定したものの、新規冒険者として扱われません。設定方法に問題があるのでしょうか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "新規冒険者の適用期間は、アカウント作成後の60日間です。2次パスワード（OTP）の設定は適用条件ではありません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I just finished seeting up my secondary password (OTP) in order to get guild rewards, but didn't receive new player status for 60 days. What am I doing wrong?",
+    "raw_answers": [
+      "New player status is only for players that created their account, and the following 60 days after. The secondary password is not the trigger."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1269",
+    "question_no": "1269",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "PENボス防具を追加で入手する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-10T09:00:00+09:00",
+    "answered_at": "2026-03-10T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1269",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#PENボス防具",
+      "#オルビア・アカデミー",
+      "#統合取引所",
+      "#装備入手"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "YメニューからPENボス防具を2つ獲得できた過去イベントのような配布が現在もあるか知りたい。ウージュからのプレゼントとオルビア関連の箱は受け取ったが、3つ目の防具を探している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "同様のPENボス防具箱があるとは限りませんが、オルビア・アカデミーでは装備や強化素材、シルバーを獲得できます。追加のPENボス防具は、統合取引所で購入する方法もあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "PEN V Boss Gear Box         Hi, i saw an event who ended on january 22 2026 which gave 2 PEN boss gear in the Y menu. i was wondering if there is some kind of similar one right now cause after getting the wuju gift and the box from olvia i was looking for the third armor piece.\nAny info ?\nthx",
+    "raw_answers": [
+      "There are not boxes as such, but you do get a lot of gear, enhancement materials and money from Olvia academy. Pen Boss armors are also very cheap to buy nowadays."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1268",
+    "question_no": "1268",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "家門名声褒賞のシルバーが増える仕組み",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-09T09:00:00+09:00",
+    "answered_at": "2026-03-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1268",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#家門名声",
+      "#家門名声褒賞",
+      "#シルバー",
+      "#復帰者",
+      "#家門資金"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "久しぶりに復帰して新しいキャラクターを作成したところ、家門資金に10億ではなく100億シルバーがあり、翌日には600万シルバーを受け取りました。この金額の違いは何によるものですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "家門名声に応じて毎日シルバーを受け取れます。未受け取り分は復帰時にまとめて受け取れるため、長期間ログインしていなかった間の分が家門資金に貯まっていたと考えられます。翌日の600万シルバーはその日の分で、日額は家門名声によって変わります。家門名声はメニュー（P）から確認できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hello, I tried this game like 5years ago or maybe more but played for like 4hrs and that's it. Now I came back and created a new character. I came back with a surprise of 10 billion silver of Family Fund and now (the day after) I came back and got 6million. How does that work?",
+    "raw_answers": [
+      "The 10 billion silver accumulated over the time you were gone. The 6 mil is what you get daily. The daily pay you receive increases with your family fame (you can check this in the P menu).",
+      "Pretty sure it has something to do with the returning/new-players event, you can check out the events on this very page, top left, under announcements. Good luck on the return though, it is going to be quite daunting, SO much has changed."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1267",
+    "question_no": "1267",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "光明石やアイテムのドロップ場所を調べる方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-09T09:00:00+09:00",
+    "answered_at": "2026-03-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1267",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#光明石",
+      "#ドロップ情報",
+      "#狩り場",
+      "#モンスターゾーン",
+      "#アイテム入手先"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "光明石を含むアイテムが、どのモンスターや狩り場でドロップするかを調べる方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "アイテムのドロップ情報は、BDOCodexやBDOLyticsで確認できます。光明石は公式サイトのWikiにも情報があり、ゲーム内のメニューからモンスターゾーン情報を開くと、狩り場ごとの難易度やモンスターのドロップ品を確認できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Where do I look to find drop sources for light stones, or any item in general?",
+    "raw_answers": [
+      "You generally want to look at\nbdocodex\nor\nbdolytics\n. Both have datamined information that can show you which NPCs drop certain items. For lightstones, you can also check the\nwiki\non the website, since it is mentioned there too.",
+      "There is this nifty in-game Monster Zone page you can open, that will tell you about the general difficulty of that area, plus what you can expect will drop from the monsters there :)\nJust open your Main-menu while playing the game, and look for...oohh never mind, found a link:\nwww.naeu.playblackdesert.com/en-US/Wiki?wikiNo=327"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1266",
+    "question_no": "1266",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "船の大砲を撃つ方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-08T09:00:00+09:00",
+    "answered_at": "2026-03-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1266",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#船舶",
+      "#船舶大砲",
+      "#大砲弾",
+      "#海洋コンテンツ"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠で船の大砲を撃つ方法を知りたい。船の種類ごとの操作方法や必要な条件が分からない。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "バルタリ帆船、コグ、フリゲートなどの小型船では、大砲の位置に移動して操作します。改良型エフェリア護衛艦、カラベル、ガレアス、重帆船では、操船しながら大砲を撃てます。いずれも大砲弾が必要で、キャラクターのレベルは50以上が条件です。左クリックまたは右クリックで発射し、EまたはQで照準モードに入ると狙いを定めやすくなります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "how to shoot a cannon",
+    "raw_answers": [
+      "Depend on the ship - if its a smaller ship like Fregatte, Sailboad, Bartali or Cog you need to stay on the Canon - also need Canonballs - if its a Improved, Caravel, Galleass or Carack you can shoot during driving - also need canon balls - also need to be on a Char atleast Level 50 - you can shoot with LMB or RMB - also can enter shoot modus on these with E or Q for more accurate hitting"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -2631,6 +3524,190 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1265",
+    "question_no": "1265",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "WON夜明けの水晶をJINにする方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-03-02T09:00:00+09:00",
+    "answered_at": "2026-03-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1265",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#夜明けの水晶",
+      "#夜明けの精髄",
+      "#水晶製作",
+      "#加熱加工"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「夜明けの水晶 - 全ての攻撃力」のWON等級を、JIN等級へ直接強化できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "WON等級からJIN等級へ直接強化することはできません。WON等級の「夜明けの水晶 - 全ての攻撃力」を加熱加工して「夜明けの精髄」を入手し、JIN等級の攻撃力水晶の製作素材として使用します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Can you upgrade WON Dawn Crystal - All AP to JIN",
+    "raw_answers": [
+      "Not directly, But if you heat WON AP you get essence of dawns, needed for crafting for JIN AP Crystals",
+      "Thanks for the info guess I'll be grinding for it...."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1263",
+    "question_no": "1263",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "メガホンを使ってワールドチャットに投稿する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-27T09:00:00+09:00",
+    "answered_at": "2026-02-27T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1263",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#チャット",
+      "#ワールドチャット",
+      "#メガホン"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ワールドチャットにメッセージを入力するには、チャット欄をどこで開けばよいですか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "メールで届いたメガホンを受け取り、チャット欄を開いてチャンネルを「ワールド」に切り替えます。メッセージを入力して投稿すると、メガホンが1個消費されます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "where is chat window to type message",
+    "raw_answers": [
+      "Hello\nYou have in your mail (B) megaphones - collect them and then open the charbar and choose \"world\" and copy the message into that. Because you have the megaphones in your pearl inventory - you can post in the worldchat. One megaphone willl be used and it counts towards the event. To be sure just copy paste Happy 10th Anniversary"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1262",
+    "question_no": "1262",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "カプラスの記録4巻6章「血の祭壇」の進め方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-25T09:00:00+09:00",
+    "answered_at": "2026-02-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1262",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#カプラスの記録",
+      "#血の祭壇",
+      "#知識",
+      "#オアルマ"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "カプラスの記録4巻6章「血の祭壇」を進めたいものの、血の祭壇のコンテンツがなくなっているため、達成方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "血の祭壇に参加できなくても、NPCオアルマに話しかけて「血の祭壇」の知識を取得すれば達成できる。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "wie kann ich Caphras Abenteuerbuch band 4 Seite 6 (Altar des Blutes) abschließen, da es den Altar des Blutes nicht mehr gibt.\nHoffe es kann mir jemand helfen :) danke schon mal",
+    "raw_answers": [
+      "Du musst mit dem NPC O'Arma sprechen um das Wissen zu bekommen.\nhttps://bdocodex.com/de/npc/58008/1/?sl=1"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1261",
+    "question_no": "1261",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "雑草を採集しやすい場所",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-25T09:00:00+09:00",
+    "answered_at": "2026-02-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1261",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#雑草",
+      "#採集",
+      "#ベア村",
+      "#ベア川下流"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "雑草を採集するのにおすすめの場所を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ベア村とベア川下流の間で採集すると、効率よく雑草を集められます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "best places to gather weeds, thanks",
+    "raw_answers": [
+      "Gathering between Behr and Behr Downstream is pretty good."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762287",
     "question_no": "762287",
     "source": "forum_qna",
@@ -2673,6 +3750,144 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1260",
+    "question_no": "1260",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "スキルプリセットの切り替え方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-20T09:00:00+09:00",
+    "answered_at": "2026-02-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1260",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#スキルプリセット",
+      "#スキルウィンドウ",
+      "#スキル教官",
+      "#スキル設定"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "スキルプリセットを切り替えるには、毎回スキルウィンドウを開く必要がありますか。古代の月の書を使用している場合も含め、ショートカットや別のUIから切り替える方法があるか質問しています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "スキルプリセットの切り替えは、スキルウィンドウを開くか、スキル教官NPCに話しかけて行います。回答では、ショートカットや別のUIから切り替える方法は案内されていません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Ahoi Ahoi, ich habe eine Frage zu den Talentvoreinstellungen: Muss ich wirklich immer das Talentfenster öffnen um auf eine andere Voreinstellung zu wechseln? Gibt es auch eine Möglichkeit (zumindest unter Vorraussetzung des Altmondbuches), dass ins UI einzubinden oder vielleicht auch eine einfache Tastenkombination? Fühlt sich sonst sehr umständlich an.",
+    "raw_answers": [
+      "Hi, das geht tatsächlich nur über das Skillfenster, oder über den Skill-NPC"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1257",
+    "question_no": "1257",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "野生馬の出現場所を調べる方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-19T09:00:00+09:00",
+    "answered_at": "2026-02-19T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1257",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#野生馬",
+      "#馬捕獲",
+      "#馬の出現場所",
+      "#BDOLytics"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠で野生馬が出現する場所を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "BDOLyticsのマップで「Show horse locations」を有効にすると、野生馬の出現候補地を確認できます。馬がすでに捕獲・討伐されている場合は表示場所にいないことがあるため、チャンネルを変更するか、再出現するまで待ちましょう。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "where are there wild horses",
+    "raw_answers": [
+      "Use this map and check \"Show horse locations\" in order to see the potential horse spawns:\nhttps://bdolytics.com/en/EU/map\nBe aware though that they may not be there if people have caught / killed them shortly before, and you will have to server hop or wait for the respawn."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1256",
+    "question_no": "1256",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "セラフは男性キャラクターで選べる？",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-19T09:00:00+09:00",
+    "answered_at": "2026-02-19T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1256",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#セラフ",
+      "#クラス",
+      "#性別固定",
+      "#キャラクター作成"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠のクラス「セラフ」は、男性キャラクターでも選択できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "黒い砂漠のクラスは性別が固定されています。セラフは女性クラスのため、男性キャラクターでは選択できません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Can a man be a seraph? or is it only a girl calass?",
+    "raw_answers": [
+      "Hi, all classes in this game are gender locked so Seraph can only be a female class."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762285",
     "question_no": "762285",
     "source": "forum_qna",
@@ -2709,6 +3924,52 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1255",
+    "question_no": "1255",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "イベントの赤い馬はイベント終了後も残る？",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-16T09:00:00+09:00",
+    "answered_at": "2026-02-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1255",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#馬",
+      "#イベント",
+      "#搭乗物",
+      "#イベント終了"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "イベントで入手した赤い馬を返却せず、イベント終了後も手元に残しておけるか知りたい。イベント終了時に馬が消えてしまうのかも確認したい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "イベントのお知らせに「イベント終了時に馬が消える」などの記載がなければ、馬はイベント終了後も消えません。イベントごとに扱いが異なる可能性があるため、該当イベントのお知らせを確認してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I really like the red horeses. Can i keep one forever rather than turn it in? Or do they disappear once their event is over?",
+    "raw_answers": [
+      "Unless the event notes explicitly state that the horses disappear, they do not."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
