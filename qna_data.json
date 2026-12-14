@@ -4021,6 +4021,54 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1252",
+    "question_no": "1252",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "コーティングされた島の木合板の入手方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-10T09:00:00+09:00",
+    "answered_at": "2026-02-10T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1252",
+    "is_accepted": false,
+    "answer_count": 3,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#物々交換",
+      "#コーティングされた島の木合板",
+      "#島の木合板",
+      "#海洋コンテンツ"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「コーティングされた島の木合板（Beschichtetes Inselbaum-Schichtholz）」はどこで入手できるのか、質問しています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "物々交換で入手できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Wo bekommt man Beschichtetes Inselbaum-Schichtholz her? Danke für die Hilfe",
+    "raw_answers": [
+      "Hi, du bekommst dieses Item durch den Tauschhandel Lifeskill. Hier ein kurzer Guide zu diesem Lifeskill generell:\nhttps://grumpygreen.cricket/bdo-barter-sailing/",
+      "Vielen Dank Minarya für deine Antwort, doch leider spreche ich kein Englisch...und auch Lesen kann ich es leider nicht. Aber vielen danke für deine Hilfe",
+      "Hi Tabun, ich hatte auch nach Deutschen Guides gesucht, die sind allerdings alle zeimlich veraltet. Hier aber mal zum Überblick:\nhttps://bdo.ennorath.org/warentausch/\n&\nhttps://www.youtube.com/watch?v=NHIeZOFtZ9M"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762282",
     "question_no": "762282",
     "source": "forum_qna",
@@ -4144,6 +4192,472 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1249",
+    "question_no": "1249",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "銀杏の入手方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-04T09:00:00+09:00",
+    "answered_at": "2026-02-04T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1249",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#銀杏",
+      "#採集",
+      "#ムドゥル村",
+      "#ヤンスク"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "銀杏（Silver Apricot）をどこで入手できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "銀杏の木から採集できます。また、朝の国のムドゥル村にいる果物商人ヤンスクから購入できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "where can I find silver apricot",
+    "raw_answers": [
+      "Hello, you can gather them from\nSilver Apricot Trees\n, or\nYangsook\n, the Fruit Vendor in Moodle Village.\nSource:\nhttps://bdocodex.com/us/item/820116/\nGood adventuring!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1248",
+    "question_no": "1248",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "簡易錬金で強化用バッグのアイテムを使う方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-02T09:00:00+09:00",
+    "answered_at": "2026-02-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1248",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#簡易錬金",
+      "#強化用バッグ",
+      "#天空の精髄",
+      "#ベリアの心臓"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「天空の精髄」を使い、ベリアの心臓などと簡易錬金を行おうとしています。しかし、簡易錬金を開くと強化用バッグを確認できず、素材を選べません。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "錬金に使うアイテムを強化用バッグから通常のバッグへ移動してから、簡易錬金を行います。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Man kann ja mit der erfüllten Essenz des Firnaments Vells Herz und zb einen strahlenden Alchemiestein der Zerstörung über einfache Alchemie kombinieren , sollte man zumindestens . Ich habe jetzt das Problem wenn ich einfache Alchemie aufrufe kann ich aber nicht mehr auf das Fach Verstärkung zugreifen und damit auch nicht auf die erfüllte Essenz des Firnaments , kann mir bitte jemand erklären was ich falsch mache ?",
+    "raw_answers": [
+      "Du musst erstmal das item aus dem Verstärtkungsinventar ins normale Inventar bewegen.",
+      "Aaaah ! Danke !"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1246",
+    "question_no": "1246",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "馬の調教中にPvPを避ける方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-02-02T09:00:00+09:00",
+    "answered_at": "2026-02-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1246",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#馬の調教",
+      "#PvP",
+      "#安全地帯",
+      "#レベル49",
+      "#ハイデル"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "馬の調教などの生活コンテンツをしている最中に、他のプレイヤーに倒されてしまいます。PvPを避けながらプレイする方法はありますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "レベル49以下のキャラクターを使うと、通常フィールドでのPvPを避けられます。レベル50以上のキャラクターはPvPが有効になります。別の方法として、町などの安全地帯で馬を調教しましょう。ハイデルの長い道路は、調教場所としてよく利用されています。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How am I supposed to play, when griefers keep killing me while I do things like training horses?",
+    "raw_answers": [
+      "One of the great ways to avoid getting PvP'd while lifeskilling is to use an alt character that is level 49 or lower. Once you level up to 50, you become enabled for PvP.\nAnother alternative would be to stay within a safe zone like a town to horse train. The long stretch of road in Heidel tend to be a popular spot for a lot of players."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1243",
+    "question_no": "1243",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "フィントの柵と貢献度の返却について",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-26T09:00:00+09:00",
+    "answered_at": "2026-01-26T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1243",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#フィントの柵",
+      "#貢献度",
+      "#栽培",
+      "#アカデミー"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "アカデミーの栽培依頼で受け取ったフィントの柵を使わなくなったため、ハイデルのフラビアーノに返却して貢献度を取り戻したいが、返却の選択肢が表示されない。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "フィントの柵は貢献度を消費して借りる柵ではなく、依頼で受け取るクエストアイテムです。そのため、フラビアーノに返却して貢献度を回収する必要はありません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Wie kann ich Fintos Zaun in Heidel wieder zurück geben und meine BP zurück bekommen??\nHabe mir den Zaun für die Anbau Quest von der Akademie geliehen, nun benötige ich ihn nicht mehr und will mein BP zuurück.\nWenn ich mit Flaviano spreche, bekomme ich aber keinen Auswahlpunkt angezeigt, in dem ich auswählen kann, dass der den Zaun zurück nimmt.\nBin schon ziemlich genervt, weil ich die Beitragspunkte grad brauche.\nHabe schon alles probiert, war bei einem anderen Zaunhändler, und mit nem anderen Char hab ich es auch versucht, nichts geht....\nÜberseh ich da was oder muss ich ganz wo anders hin?\nBin ech ratlos...",
+    "raw_answers": [
+      "Fintos Zaun ist ein Quest Item, dafür hast du keine Beitragspunkte gezahlt. Du musst es also auch nicht wieder zurückgeben.",
+      "Grüß dich den Zaun kannst du wenn du mit der maus drüber gehst Wirt dort sämtliche Abgabe NPC angezeigt kannst dort hin gehen und mit der blasen Chat interagieren dann kannst du abgeben sollte aber der Char in der Tasche haben ."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1240",
+    "question_no": "1240",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "海鮮クロン定食の作り方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-24T09:00:00+09:00",
+    "answered_at": "2026-01-24T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1240",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#海鮮クロン定食",
+      "#簡易料理",
+      "#加工",
+      "#料理依頼"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "料理専門Lv.8の依頼「海鮮クロン定食を100個作る」で、材料を持っているのに作成できない。どのように調理すればよいか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "海鮮クロン定食は料理道具を使うのではなく、加工メニュー（L）から「簡易料理」を選んで作成します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "kann mir jemand sagen warum der Quest ``Bereitet 100 x Cron_Mahlzeit Meeresfrüchte zu``nicht bei mir fuktioniert hab alle zutaten aber es kommt die meldung das es nicht funktoniert (Kochen Fachmann 8)\nDanke für Eure Hilfe",
+    "raw_answers": [
+      "Machst du es unter L > Einfaches Kochen?`",
+      "oh mann :D wer lesen kann ist klar im vorteil\nVielen Dank"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1238",
+    "question_no": "1238",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "カーマスリビアの謎解き回答を入力する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-22T09:00:00+09:00",
+    "answered_at": "2026-01-22T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1238",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#カーマスリビア",
+      "#トゥリッド",
+      "#共有日誌",
+      "#謎解き",
+      "#チャット入力"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "カーマスリビアの依頼「共有日誌の最後のページ」で、トゥリッドの謎解きの答えをどこに入力すればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "Enterキーでチャットを開き、一般チャットに切り替えてから答えを入力します。数字は「1」「2」「3」のように、数字で入力してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Como escribo la respuesta del arcertijo tulid - kamasilva.  misión la ultima pagina del siario compartido.",
+    "raw_answers": [
+      "Abre el chat (con la tecla Intro) y cambia al chat general. A continuación, escribe la respuesta allí. Debes escribir los números como dígitos (1, 2, 3, 4, etc.)."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1237",
+    "question_no": "1237",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "キャラクターが動けない場所から脱出する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-21T09:00:00+09:00",
+    "answered_at": "2026-01-21T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1237",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#脱出",
+      "#旅行者の地図",
+      "#ベリア村",
+      "#移動方法"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクターが地形などに引っかかって動けず、ベリア村へ移動したい場合の対処方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "Escキーでメニューを開き、「脱出」を利用します。または統合取引所で旅行者の地図を購入して使用すると、町へ移動できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Personaje atrapado, necesito teletransportarme a Velia",
+    "raw_answers": [
+      "Hola, puedes utilizar la función de escape del menú (abrir con la tecla ESC) o comprar un mapa del viajero en el mercado y utilizarlo. Si ninguna de las dos opciones funciona, tendrás que enviar un ticket al servicio de asistencia oficial:\nhttps://support.pearlabyss.com/blackdesert_naeu/en-US/Qna"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1236",
+    "question_no": "1236",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "スキルポイントの割り振りは自動保存される",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-20T09:00:00+09:00",
+    "answered_at": "2026-01-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1236",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#スキルポイント",
+      "#スキルプリセット",
+      "#スキルプリセット保存券",
+      "#覚醒",
+      "#伝承"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "スキルポイントを割り振ったものの、確定するための「OK」や「Enter」ボタンが見つからず、どう保存すればよいか分からない。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "スキルポイントを割り振ると、その内容は自動で保存されるため、別途確定ボタンを押す必要はありません。設定を後から呼び出せるようにする場合は、スキルウィンドウ左下のスキルプリセットから保存・読み込みを行います。プリセット枠の解放にはスキルプリセット保存券が必要で、覚醒依頼と伝承依頼の完了でそれぞれ入手できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How do I save my skills after allocating points? There is no OK or Enter button.",
+    "raw_answers": [
+      "If you allocate points its already saved. You can also try saving it into a skill preset, so you can revert to that setting if you do any changes. You get a skill preset coupon each for completing the awakening and the succession questline, so you can use those to unlock the slots and save something there. The skill presets are the small boxes to the bottom left of the skill window. If you click on it, you can choose to either load or save a skill preset"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1235",
+    "question_no": "1235",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ギルド依頼を受注できない条件",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-19T09:00:00+09:00",
+    "answered_at": "2026-01-19T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1235",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ギルド依頼",
+      "#ギルド",
+      "#受注権限",
+      "#依頼回数制限"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ギルド依頼を受注できない場合、受注に必要な条件や制限があるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ギルド依頼を受注するには、ギルド依頼の受注権限が必要です。権限はギルド隊長またはギルド幹部に付与してもらえます。また、ギルド依頼は1日10件までで、同じサーバーでは同時に1件しか進行できません。受注できない場合は、権限の有無、当日の受注数、進行中の依頼を確認してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hola buenas ¿Hay algun requisito para aceptar las misiones de hemandad? No me deja hacer ninguna, gracías",
+    "raw_answers": [
+      "Hay 3 requisitos. En primer lugar, necesitas tener los permisos en el hermanadad para aceptar una misión de hermanadad. Tu líder de hermanadad o el personal del hermanadad pueden darte estos permisos. En segundo lugar, sólo se pueden hacer 10 misiones de hermanadad al día, así que tiene que haber un espacio disponible. Y por último, sólo puede haber una misión de hermanadad al mismo tiempo en un servidor."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1234",
+    "question_no": "1234",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "挑戦課題の完了報酬を受け取れない理由",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-17T09:00:00+09:00",
+    "answered_at": "2026-01-17T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1234",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#挑戦課題",
+      "#報酬",
+      "#完了タブ",
+      "#報酬の受け取り"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "挑戦課題の「完了」タブに、条件を達成していないように見える課題が表示されています。報酬を受け取れないのはなぜでしょうか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "「完了」タブにある課題は、過去に達成して報酬を受け取り済みのものです。同じ課題の報酬を再度受け取ることはできません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Buenas! Tengo una pregunta:\nCuando entro en el apartado de ''desafios'', que es donde están las misiones de temporada, objetivos, etc... aparece una pestaña que es completado.\nPues bien, en ese apartado me salen misiones en las que pone completado, con requisitos de misión que no he completado, y algunos que si, pero no puedo reclamar las recompensas en ninguno de los casos, ¿alguien sabe por que?\nLo digo por que hay armas, armaduras, piedras, lingotes, etc... que me interesa recibir pero no puedo de ninguna manera.\nMuchas gracias!",
+    "raw_answers": [
+      "Las fichas «completadas» son aquellas en las que ya has aceptado las recompensas, por lo que no puedes volver a obtenerlas. En algún momento del pasado, has completado estos desafíos."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762277",
     "question_no": "762277",
     "source": "forum_qna",
@@ -4182,6 +4696,53 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1232",
+    "question_no": "1232",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "シャイがプレミアム衣装箱から衣装を入手できない理由",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-07T09:00:00+09:00",
+    "answered_at": "2026-01-07T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1232",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#シャイ",
+      "#プレミアム衣装箱",
+      "#クラシック衣装",
+      "#ソル",
+      "#ログイン報酬"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "シャイ用のクラス衣装を入手するため、未知のデザインの金色コインを集めていたが、プレミアム衣装箱にシャイの衣装が含まれていない。無料でシャイの衣装を入手する方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "シャイには覚醒武器がなく、ソルは覚醒武器として扱われないため、覚醒武器用の衣装を含むプレミアム衣装箱から衣装を入手できない場合があります。一方、記念イベントなどのログイン報酬で、シャイが着用できるクラシック衣装セットを入手できることがあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "why doesnt shai have a class outfit. ive been trying to farm gold coins of unknown design so i can get their class outfit and just realized that shai doesnt have an outfit in that premium outfit box. i would like a free outift for shai.",
+    "raw_answers": [
+      "Shai does not have an awakening weapon (Sol does not count as a weapon) so she cannot have premium skins, since that includes an awakening weapon outfit. However, for example the ball attendance rewards include some classic outfit sets, so you can get an outfit for your Shai that way"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -4230,6 +4791,192 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1229",
+    "question_no": "1229",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "貿易品を使った筋力上げと代替手段",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2026-01-01T09:00:00+09:00",
+    "answered_at": "2026-01-01T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1229",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#筋力",
+      "#貿易品",
+      "#労働者",
+      "#フィンのジュース",
+      "#朝の国"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "筋力を上げるために背負って運ぶ貿易品は、どこで入手できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "現在、貿易商人から貿易品を入手することはできません。労働者に箱などの貿易品を製作させ、背負って運べば筋力を上げられます。ただし、筋力上げにはフィンのジュースや朝の国のクッパを使う方法のほうが手軽で効率的です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Where can I get a pack that will build my strength?",
+    "raw_answers": [
+      "You cant get trade packs from traders any more. But you can still craft trade items with workers, e.g. with crates. You can use this to level strength. But it is usually much faster and easier to use the Finto juices, or Gukbap items from Land of Morning Light to level up these stats."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1227",
+    "question_no": "1227",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ゲームパッドUIの切り替え方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-12-25T09:00:00+09:00",
+    "answered_at": "2025-12-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1227",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ゲームパッドUI",
+      "#コントローラー設定",
+      "#入力設定"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "コントローラー向けのゲームパッドUIを有効にする方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ESCキーでメニューを開き、「設定」から「入力設定」内の「ゲームパッド」を選択します。ゲームパッドUIを有効にする項目を切り替えてください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "hpw do i toggle controller Ui on ?",
+    "raw_answers": [
+      "Hit Escape > Settings > Input Settings > Gamepade, and then click the toggle for enabling gamepad UI."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1226",
+    "question_no": "1226",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "トゥバラ武器の強化条件を確認する",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-12-25T09:00:00+09:00",
+    "answered_at": "2025-12-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1226",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#トゥバラ",
+      "#武器強化",
+      "#フガル",
+      "#DEC強化"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "武器を強化しようとすると「侵食されたブラックストーン」を要求されますが、入手できずに困っています。武器の種類や強化段階によって必要な手順は異なります。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "装備の説明に「これ以上強化できない」とある場合は、その武器の現在の強化上限に達しています。対象が真Vトゥバラ武器なら、フガルのトゥバラDEC依頼を完了してください。武器の種類と強化段階が分かれば、必要な手順を特定できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Bonjour est-ce que vous pouvez m'aider je voudrais améliorer mon arme et il me demande une pierre noire érodée parce que j'arrive pas à en trouver dans le jeu",
+    "raw_answers": [
+      "Bonjour, cela indique que l'arme ne peux plus être améliorée, comme indiqué par la description de la pierre.\nJe pourrais fournir davantage d'information si tu donnes plus d'information sur l'arme en question et sur son niveau d'amélioration.\nSi l'arme en question est une arme Tuvala PEN, alors il faut compléter la quête de Fughar Tuvala DEC.\nJoyeuses fêtes!",
+      "This was deleted by the writer."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1221",
+    "question_no": "1221",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "「Cronofalta Dark Stone」の入手方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-12-21T09:00:00+09:00",
+    "answered_at": "2025-12-21T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1221",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#トゥバラ",
+      "#フガル",
+      "#DEC強化",
+      "#アイテム入手",
+      "#プレースホルダー"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「Cronofalta Dark Stone」というアイテムはどこで入手できますか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "このアイテムは入手できず、プレースホルダー（仮の表示用アイテム）です。トゥバラ装備をPENより上の段階まで強化するには、フガルから受注できる「DECトゥバラ」の依頼を利用します。この依頼は防具・武器・アクセサリーそれぞれで1回利用できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "piedra oscura cronofalta donde se obtiene",
+    "raw_answers": [
+      "Este artículo no se puede obtener, es sólo un marcador de posición. La única forma de mejorar a Tuvala por encima de PEN es haciendo la misión DEC Tuvala de Fughar, que está disponible una vez para armaduras, armas y accesorios."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762272",
     "question_no": "762272",
     "source": "forum_qna",
@@ -4267,6 +5014,98 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1219",
+    "question_no": "1219",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "採集装備の選び方を知る方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-12-20T09:00:00+09:00",
+    "answered_at": "2025-12-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1219",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#採集",
+      "#生活コンテンツ",
+      "#採集装備",
+      "#フロアモス装備"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "採集装備をそろえたいが、手持ちの装備以外に何を使えばよいか分からない。フロアモス装備やイベント報酬以外の装備について、候補を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "生活コンテンツごとの内容と、それぞれに関連する装備を解説したガイドを確認する。ガイドを参考に、採集向けの装備を選ぶ。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Bonsoir à tous donc voila j'aurais besoin d'indication pour le sujet d'un pano de recolte , je posséde l'armure /seringue mais apres je ne sais pas comment je pourrais avoir d'autre item , j'ai une connaissance  posséde les item floramos et l'event et fini donc si vous avez des idée  de stuff a me proposer je suis preneur merci a tous bon jeu .",
+    "raw_answers": [
+      "Bonsoir,\nJe te conseil de regarder ce tuto :\nhttps://www.naeu.playblackdesert.com/fr-FR/Wiki?wikiNo=85\nIl te permettra de comprendre les différents métiers ainsi que le stuff qui y sont associés."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1214",
+    "question_no": "1214",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "依頼で求められるブラックストーンの取り出し方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-12-12T09:00:00+09:00",
+    "answered_at": "2025-12-12T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1214",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ブラックストーン",
+      "#強化インベントリ",
+      "#依頼",
+      "#アイテム移動"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "依頼主にブラックストーンを渡す必要がありますが、強化インベントリに入っているブラックストーンをどう取り出せばよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ブラックストーンは自動的に強化インベントリへ入ることがあります。強化インベントリを開き、右下の「移動」ボタンで通常のインベントリへ移すと、依頼主への引き渡しや加熱などに使えます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How do I access my black stones when a quest giver asks for them as part of the quest?",
+    "raw_answers": [
+      "Your blackstones go automatically into your enhancement inventory. You'll want to take them out of your enhancement inventory by opening it and hitting the \"move\" button in the bottom right of the inventory window. Once moved into your main inventory, you should be able to do what you need to with them, whether that be turning them in to an NPC or heating them/crafting them into a different type of stone.\nLet me know if that helps or if I need to provide more details!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -4398,6 +5237,191 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1213",
+    "question_no": "1213",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "誤って削除したアイテムを復旧する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-27T09:00:00+09:00",
+    "answered_at": "2025-11-27T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1213",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#アイテム復旧",
+      "#誤削除",
+      "#ゴミ箱",
+      "#トレントの涙"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「トレントの涙（Treant's Tear）」を誤って削除してしまいました。アイテムを復旧する方法はありますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ゲーム内のゴミ箱アイコンを開き、対象アイテムが表示されていれば「復旧」ボタンを選択します。アイテム復旧回数を使用して復旧できます。ゴミ箱に見つからない場合は、サポートへ問い合わせてください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "bonjour,j'ai supprime l'objet larme de trean comment le restaure? merci",
+    "raw_answers": [
+      "Bonjour, tu peux essayer de le restaurer en cliquant sur l'icône de la corbeille, puis en sélectionnant le bouton « Restaurer ». S'il apparaît là, tu peux utiliser l'un de tes crédits de restauration d'objet pour récupérer directement l'objet. Sinon, tu devras envoyer un ticket au service d'assistance pour demander sa récupération\n: https://support.pearlabyss.com/blackdesert_naeu/en-US/Qna"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1212",
+    "question_no": "1212",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "スマートフォンからできる黒い砂漠の操作",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-26T09:00:00+09:00",
+    "answered_at": "2025-11-26T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1212",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#黒い砂漠+",
+      "#スマートフォン",
+      "#統合取引所",
+      "#放置釣り"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "PC版『黒い砂漠』をプレイしているが、外出中などにスマートフォンから進行や準備に役立つ操作ができるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "スマートフォン向けの公式アプリ「黒い砂漠+」では、チャットや統合取引所での出品・購入ができます。スマートフォンだけでゲームを操作して進行することはできませんが、PCでゲームを起動したままにできるなら、離席中に放置釣りを行う方法があります。放置釣りでは収益を得られるほか、釣り・貿易の経験値やキャラクター経験値も獲得できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Is there anything I can do on mobile related to bdo that'll help me play/progress? Not always on the computer and when I'm out I'm usually on my phone so I just want to know if there's anything I can do on mobile here that'd be productive relating to BDO.",
+    "raw_answers": [
+      "You can use the mobile companion app to chat, and to list/buy things on the marketplace. Otherwise, no, there is nothing you can actively do on your mobile. Unless you choose services such as AnyDesk to remotely control BDO on your PC, but that is iffy at best, due to how controls work, and you could probably at best restart cooking / alchemy / processing that way. Your best option is generally to simply AFK fish while you are gone from your PC. This gives really good passive income, and helps you level your fishing / trading and also gives exp to your character."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1210",
+    "question_no": "1210",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "搭乗物スキル経験値の効果",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-21T09:00:00+09:00",
+    "answered_at": "2025-11-21T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1210",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#搭乗物スキル経験値",
+      "#調教師の服",
+      "#搭乗物スキル",
+      "#馬の育成"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "調教師の服などの「搭乗物スキル経験値」効果は、搭乗物のレベルアップ時に新しいスキルを習得する確率を上げるのか、それとも既存スキルの経験値を増やすのか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "搭乗物スキル経験値の効果は、既に習得しているスキルが獲得する経験値を増やします。レベルアップ時に新しいスキルを習得する確率は上がりません。たとえば前足蹴りを習得済みの場合、効果によってスキル経験値を追加で獲得します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Mount Skill EXP? (Trainer's Clothes) Does ANYone actually know about this, or is it best guess situation?\nI have heard it described as; more chance to get a new skill, as the mount levels up/more chance to level up percentage of mount skill (60% Sprint +1%)?\nSo which is it?",
+    "raw_answers": [
+      "It is the EXP that the mount skill gains when you train it. It is NOT increasing the chance to get a new skill when the mount levels up.\nFor example you train Fore Chop, it gets additional EXP every time it gains EXP from the effect \"Mount Skill EXP\"."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1209",
+    "question_no": "1209",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "君王補助武器制作時の武器交換券",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-19T09:00:00+09:00",
+    "answered_at": "2025-11-19T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1209",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#君王武器",
+      "#君王補助武器",
+      "#ブラックスター",
+      "#クツム",
+      "#武器交換券"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "カプラス突破20段階のクツム補助武器、ブラックスター武器、カプラス石2万個を使って君王補助武器を制作する際、武器交換券で素材武器のクラスを変更する必要があるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ブラックスター武器などには武器交換券を使用できます。ただし、君王武器の制作に使う素材武器のクラスは問われず、制作を行ったキャラクターのクラスに合った武器が完成します。そのため、制作後のクラス合わせが目的なら、素材武器を交換券で変更する必要はありません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Good evening:\nI want to know if it´s possible to buy a blackstar and change it with a weapon change coupon?\nI want to know too if it´s possible to change a caphras level 20 kutum, a blackstar and 20000 caphras for a sovereign secondary weapon.\nThanks a lot for answer and read this message, have a good night!",
+    "raw_answers": [
+      "Hi, yes you can use a weapon change coupon on these items. However, when creating a sovereign weapon, it does not matter what class the \"input\" weapons are, as the weapon is created for the character you do the crafting with. So you do not need the weapon swap coupons at all."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762265",
     "question_no": "762265",
     "source": "forum_qna",
@@ -4435,6 +5459,191 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1208",
+    "question_no": "1208",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "クロン石やブラックストーンが見つからない場合",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-16T09:00:00+09:00",
+    "answered_at": "2025-11-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1208",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#所持品",
+      "#強化",
+      "#クロン石",
+      "#ブラックストーン",
+      "#ヴァルクスの助言"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "所持品を確認しても、クロン石やブラックストーンが見当たりません。これらのアイテムが移動した場所を知りたいです。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "所持品に追加された「強化」タブを確認してください。強化素材はこのタブに移動しています。ヴァルクスの助言も別の所持枠に移動し、家門内のキャラクター間で共有される形式になっています。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "i cant see my cron stones or blackstones",
+    "raw_answers": [
+      "There was recently a change with the inventory - you have a new tab in your inventory with \"enhancement\" - there is the stuff you get for enhancement - the advice of valks are also in extra inventory and not anymore on seperates char its similar like family inventory shared across all characters"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1207",
+    "question_no": "1207",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ラウンド硫黄作業場で採掘資源の会話が表示されない",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-15T09:00:00+09:00",
+    "answered_at": "2025-11-15T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1207",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ラウンド硫黄作業場",
+      "#拠点投資",
+      "#貢献度",
+      "#採掘資源"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ラウンド硫黄作業場のNPCに、拠点情報にある採掘資源についての会話項目が表示されません。表示させるにはどうすればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "まず貢献度を使ってラウンド硫黄作業場の拠点に投資してください。通常は拠点に投資すると、NPCの会話項目が表示されます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Round Sulfur Works\nMissing NPC \"chat\" option for Mining Resource, that this Node is supposed to have?\n(\nhttps://bdocodex.com/us/node/1390/\n)",
+    "raw_answers": [
+      "Did you already invest in the note? normally the chat option just appears after you already invest CP into the main node"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1205",
+    "question_no": "1205",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "君王武器に武器交換券は使える？",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-10T09:00:00+09:00",
+    "answered_at": "2025-11-10T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1205",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#君王武器",
+      "#武器交換券",
+      "#武器交換"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "君王武器に武器交換券を使用できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "君王武器にも武器交換券を使用できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Se puede usar cupones de intercambio de armas en las armas soberano?",
+    "raw_answers": [
+      "Si es posible",
+      "si"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1204",
+    "question_no": "1204",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "調教イベント依頼の受注NPC",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-09T09:00:00+09:00",
+    "answered_at": "2025-11-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1204",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#調教",
+      "#輝く調教の印章",
+      "#リアナ",
+      "#イベント依頼"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "調教イベントの「輝く調教の印章」を入手する依頼は、どのNPCから受注できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "依頼はリアナから受注できます。リアナは大陸の主要都市にいます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Que npc me da \"Emblema Brillante de Doma\" del evento de Doma.",
+    "raw_answers": [
+      "La misión te la da aquí\nhttps://bdocodex.com/es/quest/11467/3/?sl=1\nel PNJ llamado Liana. Se encuentra en todas las ciudades grandes del continente."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -4478,6 +5687,145 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1203",
+    "question_no": "1203",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "DECトゥバラ武器をもう一度入手する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-08T09:00:00+09:00",
+    "answered_at": "2025-11-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1203",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#トゥバラ",
+      "#DECトゥバラ",
+      "#シーズンキャラクター",
+      "#フガール",
+      "#シーズン卒業"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "シーズンキャラクターを卒業する際、メイン武器をTETボス武器に交換したため、現役キャラクター用のDECトゥバラ武器を入手できなかった。別のトゥバラPEN武器を用意して、フガールからDECトゥバラ武器を受け取る方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "新たにシーズンキャラクターを作成し、そのキャラクターでトゥバラ武器をPENまで強化してから卒業します。その後、フガールから該当の依頼を受けてDECトゥバラ武器を入手してください。武器箱で交換できるため、作成するシーズンキャラクターのクラスは問いません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hey, i got a big problem. I decided to finish my first Season character. After all i was able to change the main hand to TET-Boss weapon instead of the option to enhance it to DEC-Tuvala. How do i get the option to get another Tuvala PEN weapon for my now off-season-main?",
+    "raw_answers": [
+      "You will have to get another PEN tuvala weapon in order to do that. So make a new season character, and get pen tuvala on that one, graduate it, and then do the quest with Fughar for the DEC Tuvala. Be aware that class doesnt matter, as you get a weapon box from the exchange."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1200",
+    "question_no": "1200",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "エフェリア重帆船「勇気」の船室に入る方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-02T09:00:00+09:00",
+    "answered_at": "2025-11-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1200",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#エフェリア重帆船",
+      "#勇気",
+      "#船室",
+      "#操作方法"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "エフェリア重帆船「勇気」に乗船中、船室へ入る方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "船室の入口でShiftキーを押しながらEキーを押すと入れます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Hello, j'ai une caraque Bravoure.\nComment entrer  dans la cabine ?",
+    "raw_answers": [
+      "Bonjour,\nShift+E."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1199",
+    "question_no": "1199",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "従者に衣装を着せる条件",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-11-02T09:00:00+09:00",
+    "answered_at": "2025-11-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1199",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#従者衣装",
+      "#衣装スロット",
+      "#名誉衣装",
+      "#仕立て工房"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "街の仕立て工房で製作した衣装を従者に着せるには、衣装変換クーポンが必要ですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "従者に着せられるのは、衣装スロットに装備する衣装です。防具スロットに装備する服は対象外です。メイン依頼で入手できる名誉衣装は、従者衣装に変更できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Can personal servants equip the outfits crafted in the city tailor shops, or do you need the coupon to transform the outfit into an appearance, like with any other skin? It would seem interesting to allow personal servants to use them without having to go through the Pearl Shop, as this could boost the market for some of the materials needed to craft these outfits.",
+    "raw_answers": [
+      "It need to be an Outfit that comes into the Outfitslot - not the \"outfits\" that go into Armor Slot.\nFree option would be as example the Honor Outfit you get from Mainquest - these can be change to Attendant Outfit"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
