@@ -5957,6 +5957,53 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1193",
+    "question_no": "1193",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "レオルド・ディアスの肖像画依頼の進め方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-28T09:00:00+09:00",
+    "answered_at": "2025-10-28T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1193",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#レオルド・ディアス",
+      "#依頼",
+      "#イーゼル",
+      "#肖像画"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "レオルド・ディアスと肖像画を描く依頼で、会話をしても次に何をすればよいか分からず、進行方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "依頼場所にある白いイーゼルを3つ調べると完了できる場合があります。回答者は依頼名などの詳細が不足しているため、この方法が該当するかは断定していません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Paint a portrait with Leordo Dias - How?\nI cannot find any way to proceed with this quest. Even the conversation seems to have no goal so it doesn't seem that this will reveal how.\nDoes anyone have any suggestions? Thanks.",
+    "raw_answers": [
+      "This is unfortunately not enough info to figure out what could be wrong since you didnt even provide quest name you are stuck on. there should be 3 white easels you can interact with to finish the quest but i cant really tell if you are stuck on that.",
+      "This was deleted by the writer."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762255",
     "question_no": "762255",
     "source": "forum_qna",
@@ -6042,6 +6089,193 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1192",
+    "question_no": "1192",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "強化専用インベントリのアイテムを製作に使う方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-22T09:00:00+09:00",
+    "answered_at": "2025-10-22T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1192",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ブラックストーン",
+      "#強化専用インベントリ",
+      "#通常インベントリ",
+      "#製作"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ブラックストーンなどの強化用アイテムが強化専用インベントリにあり、製作メニューで使用できません。通常のインベントリへ移す方法を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "強化専用インベントリにあるアイテムは、移動機能を使って通常のインベントリへ移してください。通常のインベントリに移すと、製作メニューで使用できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "i cant craft with black stone\nthere are in a special  optimization inventory\nhow take this black stone (or any optimization consumable) into the craft menu?",
+    "raw_answers": [
+      "Hi there, simply move it to the normal inventory with the move function",
+      "thank you"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1191",
+    "question_no": "1191",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "時間が染み込んだブラックストーンでトゥバラ装備を交換する",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-22T09:00:00+09:00",
+    "answered_at": "2025-10-22T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1191",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#トゥバラ",
+      "#時間が染み込んだブラックストーン",
+      "#強化インベントリ",
+      "#シーズンキャラクター"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "シーズンキャラクターでシーズンチャンネルにいるが、ベリアの鍛冶屋の交換メニューにトゥバラ装備が表示されない。時間が染み込んだブラックストーンは所持している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "時間が染み込んだブラックストーンが強化インベントリに入っている場合、通常のインベントリへ移してから鍛冶屋の交換メニューを開いてください。交換メニューでは通常のインベントリにあるアイテムが必要です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I can't exchange for Tuvala gear. I have Time-Filled Black Stones and I'm at the blacksmith in Velia and in the exchange menu there is no option for me to get Tuvala gear. I'm a season character on the season server.",
+    "raw_answers": [
+      "Hi, make sure to move your Time-Filled Stones from the Enhancement Inventory to the normal Inventory before going into the exchange menu, because only then will you be able to exchange it for the gear."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1190",
+    "question_no": "1190",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "PKした相手の名前を確認する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-22T09:00:00+09:00",
+    "answered_at": "2025-10-22T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1190",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#PK",
+      "#プレイヤーキル",
+      "#ギリエスーツ",
+      "#フレア",
+      "#賞金首"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "プレイヤーにPKされた際、相手の名前を確認する方法や、相手を探すための賞金首システムがあるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "賞金首システムはありません。相手がギリエスーツを着用していなければ、死亡画面・チャットのシステムメッセージ・キャラクターの日誌で名前を確認できます。ギリエスーツ着用時は「正体不明の冒険者」と表示されますが、相手が近くにいる間にフレアを使用すると名前が分かる場合があります。それ以外の方法で名前を特定することはできません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Bounty System do we still have one or a way to find the person who pk'd you?",
+    "raw_answers": [
+      "We never had a bounty system. If you got killed, you will see the name of the player both on the death screen, in the chat system messages and in your character's journal, if they did not use a ghillie suit. If they did, it will instead show \"Unknown Adventurer\". In that case you can only find out their name if you use a Flare item while they are still close to you.\nIf none of these options show their name, then no you cannot find out any more.",
+      "we used to have the blackrobe man in veila, who you could pay a give him a name of an adventurer. If they were on that specific server\n, he would give you their last known specfic location on the map so you could hunt them down. It was a fun feature that was obviously abused by stream snipers and such so it was removed. Maybe they should introduce a bounty system it would add another layer of open world PvP."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1189",
+    "question_no": "1189",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "誤って転換した装備の付け替え",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-21T09:00:00+09:00",
+    "answered_at": "2025-10-21T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1189",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#キャラクター転換",
+      "#装備コピー",
+      "#マルニの加工燃料",
+      "#シルバー"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクター転換で装備を誤ってコピーしてしまいました。修正するにはマルニの加工燃料を購入する必要がありますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "マルニの加工燃料を購入せず、装備を再度コピーし直せば修正できます。再コピーにはシルバーがかかりますが、回答者によると費用は高くありません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Totally tagged with two logos accs mistakenly on my chr.. is the only way to fix that really buying Marni's Processed Fuel? :sob:",
+    "raw_answers": [
+      "Well personally i would recommend just re-tagging the gear instead of spending pearls on it. The silver costs arent high, so it should be the better option by far."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762253",
     "question_no": "762253",
     "source": "forum_qna",
@@ -6080,6 +6314,240 @@
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
       "is_accepted_answer": true
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1188",
+    "question_no": "1188",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "不滅の奈落の依頼を別キャラで受ける方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-16T09:00:00+09:00",
+    "answered_at": "2025-10-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1188",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#不滅の奈落",
+      "#依頼",
+      "#家門依頼",
+      "#レベル56"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ストライカーで不滅の奈落の依頼を進行した後、ウォーリアでは依頼を受けられません。家門につき1回の依頼を別キャラクターでも進められるのか、必要な条件を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "依頼一覧で「全体」表示を有効にし、ウォーリアがレベル56以上であることを確認してください。不滅の奈落の依頼系列は家門につき1回です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Ok, I am trying to do my Weekly Pit of the Undying. I have done the quest on my Striker originally but have since rerolled to Warrior. It won't let me do it at all on my Warrior. I cannot do the quest on my Warrior either since it is a once per family quest. Am I missing something to be able to do this on the Warrior? Or am I stuck having to do this on the Striker? Appreciate the help!",
+    "raw_answers": [
+      "Hello,\nPlease ensure you have All Quests enabled in your Quest menu and that your character is over lvl 56.\nAs far as I know, the questline needs to be done once per family."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1187",
+    "question_no": "1187",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "強化材料を強化タブから移動する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-16T09:00:00+09:00",
+    "answered_at": "2025-10-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1187",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ブラックストーン",
+      "#強化",
+      "#所持品",
+      "#強化タブ"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "新しい強化用の保管場所に入ったブラックストーンなどの強化材料を、通常の所持品へ取り出す方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "所持品を開いて「強化」タブを選び、画面右下にある移動ボタンを押すと、強化材料を移動できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "How do we get black stones out of the new enhancement jail?",
+    "raw_answers": [
+      "Hi sKareKrow,\nIn your inventory under the enhancement tab, on the bottom right there will be the move button which allow you to move your enhancing materials."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1186",
+    "question_no": "1186",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ヴァルクスの助言の保管場所と確認方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-16T09:00:00+09:00",
+    "answered_at": "2025-10-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1186",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ヴァルクスの助言",
+      "#強化専用インベントリ",
+      "#装備強化",
+      "#アイテム検索"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ヴァルクスの助言がどこに保管されているか、ゲーム内で確認する方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ヴァルクスの助言は強化専用インベントリに保管されており、通常のインベントリには表示されません。強化画面の強化確率上昇ボタンを開くか、Ctrl+Fで「ヴァルクスの助言」と検索すると確認できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Were is Advice of Valks",
+    "raw_answers": [
+      "Not sure where they are stored now but you can see them when you click the INCREASE CHANCE button in the enhancement screen",
+      "You can also see them when you press CTRL + F and type in Advice of Valks. They are stored in the Enhancement Inventory, but invisible in order not to take up space."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1183",
+    "question_no": "1183",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "「夕暮れのギザードシャッド」の売却先",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-08T09:00:00+09:00",
+    "answered_at": "2025-10-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1183",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#夕暮れのギザードシャッド",
+      "#イベント依頼",
+      "#NPC商店",
+      "#魚の売却"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "イベント依頼で入手した「夕暮れのギザードシャッド（Dusk Gizzard Shad）」は、どのNPCに売却できますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "イベント依頼を終えた後、「夕暮れのギザードシャッド」は貿易品ではなく一般アイテムとして扱われます。任意のNPC商店に売却できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "to whom do i sell Dusk Gizzard shad",
+    "raw_answers": [
+      "Once you did the event quests, you can simply sell the fish to any vendor. They act like normal items, not like trading items like other fish."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1182",
+    "question_no": "1182",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "T6駿馬をレベル15以降に育てるメリット",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-08T09:00:00+09:00",
+    "answered_at": "2025-10-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1182",
+    "is_accepted": false,
+    "answer_count": 4,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#馬育成",
+      "#駿馬",
+      "#馬交配",
+      "#皇室馬納品"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "皇室馬納品以外に、T6の駿馬をレベル15以降まで育てるメリットがあるか知りたい。通常のT6馬ではなく、駿馬ならではの用途を尋ねている。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "T6駿馬は、通常のT6馬と比べても大きな利点はあまりありません。ただし、駿馬同士を交配させると、生まれた馬がレベル1の時点でスキルを1つ追加で習得しており、T8駿馬を育てる助けになります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Bonjour\ny a t'il un interet à monter un\ndestrier tier 6\nau dela du level 15 pour autre chose qu'une livraison impériale ?\nSi oui, pour quoi ?\nMerci",
+    "raw_answers": [
+      "Tu peux aussi l'utiliser pour l'élevage, et si tu atteins un niveau assez élevé, tu es sûr d'obtenir un cheval T8 à partir de deux T6 (et avec un peu de mastery, c'est encore plus facile). Mais si tu ne veux pas faire ça ou si tu veux juste élever les T7 que tu obtiens, alors les T6 ne te servent pas à grand-chose.",
+      "Merci pour ta réponse, mais ma question était plus spécifique sur un destrier tier 6 versus un cheval tier 6.",
+      "Ah pardon, c'est ma faute. Les destriers T6 ne sont pas vraiment utiles, mais il faut savoir que si deux coursiers se reproduisent, leur poulain aura une skill additionnelle déjà apprise au niveau 1, ce qui peut faciliter l'obtention d'un destriers T8. Mais la plupart du temps, les destriers T6 n'ont pas beaucoup d'impact.",
+      "Ok merci"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
     },
     "hidden": false
   },
@@ -6124,6 +6592,189 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1181",
+    "question_no": "1181",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "エダニアの光明石組み合わせと攻撃力",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-10-05T09:00:00+09:00",
+    "answered_at": "2025-10-05T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1181",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#光明石",
+      "#エダニア",
+      "#エダナの光明石組み合わせ",
+      "#光明石効果"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "新しい光明石や上位の光明石が追加された後、冒険者の皆様の冒険日誌に組み合わせ一覧がいつ更新されるかを質問しています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "回答では更新時期には触れていません。エダニアのモンスター追加攻撃力の組み合わせを除き、既存の組み合わせは上位の光明石に置き換えて使用できます。エダナの組み合わせは「火の光明石：歪んだ（Fire: Twisted）」3個と「虹色光明石（Iridescent Lightstone）」1個です。エダニア攻撃力は光明石効果を除くと＋15、効果込みで＋30、増幅された効果込みで＋36になります。「歪んだ」を1個「増幅された歪んだ」に替えるごとに攻撃力が＋2され、3個すべて替えると合計＋6されます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "New Edania Ligthstone combinations..?\nWe got new lightstones and upgraded ones too..\nWhen do we get udated lists inside adventure Board about these new combinations..?",
+    "raw_answers": [
+      "Beside the Edania Mob Damage combination - every combination is the same just with the upgraded stone\nThe Edana combination is:\nFire: Twisted\nFire: Twisted\nFire: Twisted\nIridescent Lightstone\nExcluding the Lightstone Effect: +15 Edania AP\nIncluding the Lightstone Effect: +30 Edania AP\nIncluding the Amplified Lightstone Effect: +36\nSo making a Twisted to Amplified Twisted one gives +2 AP\nall 3 together are the 6 extra AP"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1180",
+    "question_no": "1180",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "Abyss Oneの依頼を開始する場所",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-30T09:00:00+09:00",
+    "answered_at": "2025-09-30T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1180",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#Abyss One",
+      "#依頼",
+      "#開始条件"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "Abyss Oneについての質問ですが、具体的に知りたい内容は明示されていません。依頼の開始場所を確認したい場合の案内です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "Abyss Oneの依頼を開始するには、バレノス地域にいる必要があります。別の内容についての質問であれば、状況や知りたい点の追加情報が必要です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "abyss one",
+    "raw_answers": [
+      "Would be nice to know what exactly you want to know about Abyss One\nTo Start the Quest you need to be in Balenos Region - if thats the problem overwise would need more info"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1179",
+    "question_no": "1179",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "サーバー選択画面でFPSが急低下する",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-26T09:00:00+09:00",
+    "answered_at": "2025-09-26T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1179",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#FPS低下",
+      "#サーバー選択画面",
+      "#グラフィックドライバー",
+      "#動作トラブル"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ゲームの「開始」を押すとサーバー一覧が点滅し、FPSが大幅に低下してサーバーを選べません。ゲームの再インストールとファイル確認では改善せず、最低解像度でも約24FPSしか出ませんが、通常は高解像度で100FPS以上出ます。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ゲーム本体やインストールではなく、PC側の問題の可能性があります。グラフィックドライバーなどの各種ドライバーを確認し、PC全体の状態を点検してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Alors voilà, j'ai ce bug visuel dès que j'appuie sur \"commencer\", j'ai une énorme perte de fps.\nLa liste des serveurs clignote constamment.\nJ'ai désinstaller/réinstaller le jeu, vérifier les fichiers du jeu (aucun souçi), donc je sais pas quoi faire.\nJe ne peux pas jouer, je ne peux cliquer sur aucun serveur tellement sa lag, a l'aide :/\nJ'ai également 24 fps avec la résolution minimale, normalement je tourne autour de 100+ en haute résolution",
+    "raw_answers": [
+      "Je pense que c'est plutôt un problème de ton ordinateur que du jeu en lui même ou de son installation.\nVerifie tes drivers, tes pilotes et fait un chek-up complet de ton pc."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1178",
+    "question_no": "1178",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "バレンシアの4つの分岐の違い",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-25T09:00:00+09:00",
+    "answered_at": "2025-09-25T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1178",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#バレンシア",
+      "#メイン依頼",
+      "#依頼分岐",
+      "#鍵"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "バレンシアのメイン依頼にある4つの分岐では、それぞれ物語や進行にどのような違いがあるのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "鍵を渡す相手によって会話の内容が変わりますが、それ以外に違いはありません。どの選択肢を選んでも、その後の依頼は同じように進行します。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Whats the difference between the four valencia crossroads? anyone got a story recap for each one or do none of yall read.",
+    "raw_answers": [
+      "There is no difference. You just get one different dialogue depending on whom you give the key to. Nothing else changes, and you continue afterwards the same way for each option."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -6207,6 +6858,427 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1175",
+    "question_no": "1175",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "朝の国の分岐選択で変わる知識",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-22T09:00:00+09:00",
+    "answered_at": "2025-09-22T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1175",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#朝の国",
+      "#知識",
+      "#依頼の分岐",
+      "#セージ",
+      "#伝承・覚醒"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "グルシャの分岐や「悪夢」「彼の死」に関する知識以外にも、分岐の選択によって獲得できる知識が変わる依頼があるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "朝の国Iの説話依頼にはそれぞれ分岐があり、選択によって獲得できる知識が異なります。セージの伝承・覚醒依頼にも分岐がありますが、知識が変わるかどうかは未確認です。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Besides the Grusha crossroad and the knowledge from the nightmare and his death, is there any other knowledge that is behind a crossroads choice?",
+    "raw_answers": [
+      "All of the LoML I stories have a crossroad, and you gain different knowledge depending on it. Sage Succ / Awa quests also have a crossroads, though I'm not entirely sure if it is knowledge that differs between those."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1174",
+    "question_no": "1174",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "カクツナク製作に必要な知識の入手方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-17T09:00:00+09:00",
+    "answered_at": "2025-09-17T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1174",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#カクツナク",
+      "#錬金",
+      "#知識",
+      "#レッドウルフの村"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "錬金でカクツナクを製作するために必要な知識を、どこでどのように入手できるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "レッドウルフの村にランダム出現する本を見つけると、知識入手につながる依頼を開始できます。本の出現場所を順に確認し、見つからなければチャンネル変更を繰り返しましょう。本を見つけたら、依頼を完了するために2回相互作用してください。探索時は行動力を200以上確保しておくのがおすすめです。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "where and what is the knowledge I need to make kagtunak thru alchemy?",
+    "raw_answers": [
+      "You need to start this quest chain by finding the book. Read the comments to see the potential locations\nhttps://bdocodex.com/us/quest/7111/1/",
+      "This knowledge entry is one of the hardest to obtain generally. Its highly RNG and it usually takes a lot of time channel swaping and patience to find that book. Once you do find it make sure you interact with it twice to complete the quest since it can dissapear soon after you do and if you dont complete it you will have to find it again. Also make sure you have at least 200 energy available when looking for it, what i found best way to do this was to leave alt on duvencrune and make some route you would run to check all locations book can spawn and just check on it from time to time and hope you get lucky.\nImages of locations i was checking provided by someone who was looking for it before me(\nhttps://imgur.com/a/story-of-blood-wolves-locations-YH99jCh\n)"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1172",
+    "question_no": "1172",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "キャラクターを別の拠点へ移動する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-16T09:00:00+09:00",
+    "answered_at": "2025-09-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1172",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#キャラクター移動",
+      "#家門キャラクター",
+      "#ワールドマップ",
+      "#拠点",
+      "#シルバー"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクターを別の町や拠点へ移動させる方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ワールドマップ（M）を開き、画面右上の「家門キャラクターを見る」から移動したいキャラクターを右クリックして「キャラクター移動」を選択します。移動先の拠点をクリックすると手続きできます。主要都市への移動は無料、その他の拠点への移動は500万シルバーで、移動には20分かかります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "transport character",
+    "raw_answers": [
+      "Hello! You can transport your characters by opening the world map (M) > clicking on \"View Family Chracters\" in the top right corner of the map > right clicking on the character you want to transport > pressing \"Move Character\" > left clicking on the node you'd like to transport your character to. Transporting to major cities have 0 silver cost and transporting to a node costs 5 million silver. Transporting takes 20 minutes."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1171",
+    "question_no": "1171",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "マッコウクジラの釣り場と捕獲方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-16T09:00:00+09:00",
+    "answered_at": "2025-09-16T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1171",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#マッコウクジラ",
+      "#銛釣り",
+      "#マゴリア",
+      "#海洋釣り"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠でマッコウクジラを捕獲できる場所を知りたい。通常の釣りではなく、どの釣り方を使うべきかも質問している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "大陸側からマゴリアに入る手前までの海域で、銛釣りを行う。マッコウクジラがかかる確率は非常に低いため、根気よく続ける必要がある。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "alguien sabe donde capturar el cachalote?\nDoes anyone know where to catch the sperm whale?",
+    "raw_answers": [
+      "You can look up the locations on this map:\nhttps://bdolytics.com/en/EU/map\n. Basically its all of the ocean before magoria from the main continent, but the chance of dropping it is very low. You also want to do harpoon fishing to get this fish.",
+      "Ok, it's been like 7 hours, I've dropped 2 Black Spotted Dolphins, but no Sperm Whales. I guess fishing more"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1169",
+    "question_no": "1169",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "海上で船を失ったときの脱出方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-13T09:00:00+09:00",
+    "answered_at": "2025-09-13T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1169",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#海上遭難",
+      "#船",
+      "#脱出",
+      "#オーキルアの目",
+      "#旅行者の地図"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "海上で船を失い、陸地へ戻れなくなった場合、どうやって脱出すればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "「脱出」を実行した後、オーキルアの目にある井戸を利用する方法があります。ほかにも、旅行者の地図を使ってから井戸を利用する、マイレージ商店で交換できるフレアを使う、またはグループ・サーバー・ワールドチャットで船乗りに救助を頼む方法があります。最後の手段として、陸地まで泳いで戻ることもできます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "im stuck in ocean i cannot get to land andn lost my boat. How do i escape please?",
+    "raw_answers": [
+      "1) Escape → Escape, then use the Well at Oquilla's Eye\n2) Use a Traveller's Map and use the Well at Oquilla's Eye\n3) Use a Flare from the Loyalty Shop\n4) Ask a fellow sailor to rescue you (in group/server/world chat)",
+      "as the person above has mentioned all possible ways out of your current situation, you also have one last option, a very long swim back to mainland, it is an adventure after all, you can tell your tales of how you swam back from the ross sea when you get to Igors age."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1167",
+    "question_no": "1167",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "トロルの生息地の場所",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-12T09:00:00+09:00",
+    "answered_at": "2025-09-12T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1167",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#トロル",
+      "#クイント丘陵",
+      "#エフェリア",
+      "#狩り場"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "トロルの生息地がどこにあるのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "トロルの生息地は、エフェリアの近くにあるクイント丘陵にあります。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "No encuentro el Hábitat de los trols,alguien me puede indicar por donde está?",
+    "raw_answers": [
+      "El hábitat de los trolls se encuentra en Colina de Quint, junto a Epheria."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1165",
+    "question_no": "1165",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "レベル61から62に上がれない場合の確認点",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-12T09:00:00+09:00",
+    "answered_at": "2025-09-12T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1165",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#レベル上げ",
+      "#オルビアチャンネル",
+      "#プガルの秒時計",
+      "#闇の精霊"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "キャラクターがレベル61で経験値100％になっているのに、レベル62へ上がれません。どのように対処すればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "オルビアチャンネルにいる場合は、通常チャンネルへ移動してください。オルビアチャンネルではレベル制限により、レベル61の経験値が100％になっても62へ上がれないことがあります。キャラクター転換用の「プガルの秒時計」で育成したキャラクターの場合は、闇の精霊から受けられる「Beyond」依頼も確認してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I need help; im stucked on 61 lvl plüs 100% xp and can't take the 62 lvl.",
+    "raw_answers": [
+      "Be sure not to be on Olvia server - Olvia server are limited to level 61,99 %\nif its a char that was leveled by pocket watch - be sure to do the beyond quest at black spirit",
+      "You are probly on Season or Olvia Server. Just switch to regular Server to reach 62-"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1164",
+    "question_no": "1164",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ワールドマップからキャラクターを輸送する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-11T09:00:00+09:00",
+    "answered_at": "2025-09-11T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1164",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#キャラクター輸送",
+      "#ワールドマップ",
+      "#家門内キャラクター",
+      "#キャラクター移動"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ワールドマップを使って、操作するキャラクターを別の場所へ移動させる方法を知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ワールドマップを開き、右上の「家門内キャラクター表示」を有効にします。移動させたいキャラクターを選び、輸送先を指定してください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "transport character",
+    "raw_answers": [
+      "You can transport a character through the world map, by enabling the \"View family characters\" at the top right and then sending the character you choose somewhere else."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1163",
+    "question_no": "1163",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "シーズンチャンネルに入れない場合の条件",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-09T09:00:00+09:00",
+    "answered_at": "2025-09-09T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1163",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#シーズンチャンネル",
+      "#シーズンキャラクター",
+      "#通常チャンネル",
+      "#キャラクター育成"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "長年プレイしているキャラクターでEUのシーズンチャンネルに入ろうとしたところ、「シーズンキャラクターのみ入場できます」と表示されます。以前は同じチャンネルで遊べたのに、現在入れない理由を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "シーズンチャンネルに入場できるのはシーズンキャラクターだけです。以前そのチャンネルで遊べていたのは、そのキャラクターが当時シーズンキャラクターだったためと考えられます。現在のキャラクターは通常チャンネルでプレイでき、そこでプレイしても進行状況は引き継がれます。回答時点では、シーズンは自分で終了させるか、シーズンキャラクターを6か月以上プレイしない場合を除き、基本的に継続するとされています。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Cela fait maintenant plus de 5 ans que j'ai ce jeu que j'aime plus profondément, aujourd'hui je souhaite rentrer dans le serveur que j'utilise depuis le début. Cependant, il est impossible pour moi de jouer sur le serveur EU season3, cela m'indique que seul les personnages saisonnier peuvennt accéder au serveur saisonnier. Pourquoi après 5 ans sur ce serveur je ne peux plus jouer ?",
+    "raw_answers": [
+      "Les serveurs saisonniers ne sont accessibles qu'aux personnages saisonniers. Si tu as joué sur ce serveur, cela signifie que tu avais un personnage saisonnier à ce moment-là. Pour ton information, la saison actuelle est en principe sans fin, sauf si tu choisis d'y mettre fin ou si tu ne joues pas le personnage pendant plus de 6 mois. Tu peux choisir n'importe quel autre serveur pour jouer avec ton personnage actuel, et conserver toute ta progression, juste au cas où tu te poserais la question."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -6297,6 +7369,52 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1162",
+    "question_no": "1162",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "家名を変更する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-09-04T09:00:00+09:00",
+    "answered_at": "2025-09-04T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1162",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#家名",
+      "#家名変更券",
+      "#キャラクター名変更",
+      "#パール商店"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "黒い砂漠で家名を変更する方法を知りたい。新規プレイヤー向けの無料変更と、変更券を使う方法がある。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "新規プレイヤーは一度だけ無料で家名を変更できます。ゲーム内でEnterキーを押してチャットUIを開き、表示される家名変更UIから変更してください。無料変更をすでに利用した場合は、パール商店で家名変更券を購入し、インベントリから使用します。変更は次回の定期メンテナンス後に反映されます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "como cambio mi nobmre de familia ?",
+    "raw_answers": [
+      "Si eres un jugador nuevo, puedes cambiar tu apellido una vez de forma gratuita. Para ello, solo tienes que pulsar Intro en el juego para abrir la UI de chat. A continuación, se abrirá una UI en la que podrás cambiar el apellido.\nSi ya lo has hecho, tendrás que comprar un artículo en la tienda de perlas, el cupón de cambio de apellido. Con él podrás cambiar el apellido haciendo clic en él en el inventario. El apellido se cambiará con el próximo mantenimiento regular."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762242",
     "question_no": "762242",
     "source": "forum_qna",
@@ -6340,6 +7458,145 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1160",
+    "question_no": "1160",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "復帰後にレベルを上げる方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-31T09:00:00+09:00",
+    "answered_at": "2025-08-31T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1160",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#レベル上げ",
+      "#メイン依頼",
+      "#復帰",
+      "#初心者"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "5年間休止した後に復帰したプレイヤーが、レベル21から効率よくレベルを上げる方法を尋ねています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "初めてのキャラクターであれば、メイン依頼を進めると比較的早くレベルを上げられ、ほかのコンテンツの解放条件も満たせます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "how i can lvl faster? after paused 5 yearst still on 21lvl",
+    "raw_answers": [
+      "Hi, if it's your first character then you can do the main questline to level up quite quickly and unlock many prerequisites for more content."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1159",
+    "question_no": "1159",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "君王武器のアイテムコピー費用",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-30T09:00:00+09:00",
+    "answered_at": "2025-08-30T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1159",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#君王武器",
+      "#アイテムコピー",
+      "#キャラクター転換",
+      "#不安定な燃料"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "アイテムコピーイベント終了後、君王武器を所持している場合も、統合取引所に価格がないため不安定な燃料1個でコピーできますか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "いいえ。統合取引所に価格がないアイテムにもゲーム内で価格が設定されるため、君王武器のコピー費用が不安定な燃料1個だけになるとは限りません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "When item copy event ends, would sovereign weapon holders still pay just 1 unstable fuel since they don't have market prices?",
+    "raw_answers": [
+      "No, the game assigns a price to them"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1158",
+    "question_no": "1158",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "Steam版がサーバーに接続できないときの確認方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-29T09:00:00+09:00",
+    "answered_at": "2025-08-29T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1158",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#Steam版",
+      "#サーバー接続",
+      "#管理者権限",
+      "#アンチチート"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "Steam版の黒い砂漠を購入したものの、ゲームがサーバーに接続できない。問い合わせページも利用できず、解決方法を探している。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "Steamを管理者権限で起動し、Steamライブラリからゲームを起動する。ゲームを実行するPCでも管理者アカウントを使用する。アンチチートに管理者権限が必要な場合があり、これで改善することがある。問い合わせページが利用できない場合は、別の端末（スマートフォンなど）から試すと解決することがある。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Buenas, soy nueva!\nEste post lo hago mas por desahogo, ya que compre por primera vez el Black Desert y la atencion al cliente es ausente (Perdonen mis faltas de acento, no las quiero poner).\nQueria informar que el apartado de Tickets/Inquiry por alguna razon esta caido. He intentado varias veces comunicarme por ahi para que resulevan mi caso.\nYo compre el juego a traves de Steam, sin embargo el archivo del juego no se conecta a los servidores. El juego estuvo en descuento por un 90% y decide aprovechar, sin embargo, el juego a traves de Steam no logra conectarse a los servidores.\nSi alguien puede ayudarme, le agradeceria su ayuda. Tenga un buen dia.\n__________________________________________________________________________________________________________________________________________________________________________________\nHey, I'm new!\nI'm writing this post more as a way to vent, since I'm learning Black Desert for the first time, and customer support is lacking.\nI wanted to let you know that the Tickets/Inquiry section is down for some reason. I've tried several times to get in touch here to resolve my case.\nI bought the game through Steam, but the game file won't connect to the servers. The game was on sale for 90% on Steam and I decided to buy it, however, the game through Steam won't connect to the servers.\nIf anyone can help me, I'd appreciate it. Have a nice day.",
+    "raw_answers": [
+      "Hi, make sure that you start Steam in administrator mode, then start the game from the steam library. Also make sure youre on the admin account of your machine. Otherwise the game has trouble launching due to the Anticheat included, as it needs the administrator permissions.\nAs for support, try using different devices for submitting a ticket. Sometimes the way the DDoS protection is set up can interfere with requests from certain ISPs. Using for example a mobile device may solve the issue though.",
+      "Thanks for your help, Minarya, I will try this\nsoon!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762241",
     "question_no": "762241",
     "source": "forum_qna",
@@ -6377,6 +7634,98 @@
     "meta": {
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1153",
+    "question_no": "1153",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "カーマスリブの祝福は別キャラの行動力回復に影響する？",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-21T09:00:00+09:00",
+    "answered_at": "2025-08-21T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1153",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#行動力",
+      "#カーマスリブの祝福",
+      "#別キャラクター",
+      "#行動力回復"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "カーマスリブの祝福を使用すると、ログインしていない別キャラクターの行動力回復速度も上がるのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "ログインしていないキャラクターの行動力は、カーマスリブの祝福などの追加効果に関係なく、1時間に1ずつ回復します。カーマスリブの祝福は家門内で利用できますが、効果が有効なのはログイン中のキャラクターです。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Does the Blessing of Kamasylve affect alt energy recovery?",
+    "raw_answers": [
+      "All alts recover at a rate of 1 energy per hour regardless of any additional buffs like kamasylve. The kamasylve item is family-wide but only active on the character that you are logged in as.\nOn the plus side, you can AFK with a tent buff, kamasylve, bed, dream lightstone combo, bonfire, etc... and recover your max energy pretty quickly this way. I have over 600 energy and it takes a couple of hours to recover all of it on my active character. The downside is that if you opt for using your bed, you can't AFK craft/fish/etc. So it might be in your best interest to buy energy pots instead and do other things in the meantime."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1151",
+    "question_no": "1151",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "メイン依頼を開始できない場合の進め方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-20T09:00:00+09:00",
+    "answered_at": "2025-08-20T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1151",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#メイン依頼",
+      "#闇の精霊",
+      "#依頼の進行",
+      "#依頼連鎖"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "依頼リストには複数のメイン依頼の連鎖が表示されていますが、選択すると闇の精霊に進行可能な依頼が一部しか表示されません。表示されている別のメイン依頼を始めるにはどうすればよいですか？"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "メイン依頼の多くは順番に解放されます。現在進行中のメイン依頼の連鎖を完了し、その後に続く依頼を順に進めてください。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "I have a lot of main quest chains in my Quest List. But when I click on them to start it, it opens black spirit and black spirit only has 3 or 4 that I dont want to do. How can I start these quests?",
+    "raw_answers": [
+      "Most main quests are unlocked sequentially. So you first have to finish the questline you are currently doing, and then progress through towards the other quests."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
       "is_accepted_answer": false
     },
     "hidden": false
@@ -6464,6 +7813,145 @@
     "hidden": false
   },
   {
+    "id": "qna_naeu_1149",
+    "question_no": "1149",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "スーツケース時計の用途",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-15T09:00:00+09:00",
+    "answered_at": "2025-08-15T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1149",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#スーツケース時計",
+      "#イベントアイテム",
+      "#エイプリルフール"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "「スーツケース時計（Kofferuhr）」というアイテムの用途や意味を知りたいという質問です。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "リンク先のアイテムを指す場合、これはエイプリルフールイベントで登場したアイテムで、特別な用途や追加の意味はありません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Kofferuhr",
+    "raw_answers": [
+      "Falls du das Item hier meinst:\nhttps://bdocodex.com/us/item/1000056/?sl=1\nDas gehörte zu einen Aprilscherz-Event, und hat keine weitere Bedeutung"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1148",
+    "question_no": "1148",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "光明石の組み合わせ効果一覧を確認する方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-14T09:00:00+09:00",
+    "answered_at": "2025-08-14T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1148",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#光明石",
+      "#光明石の組み合わせ",
+      "#組み合わせ効果",
+      "#公式Wiki"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "光明石の組み合わせによる効果をまとめて確認できる、最新の一覧があるか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "黒い砂漠公式Wikiに光明石の組み合わせ効果一覧が掲載されています。回答者によると、ページには7月24日の更新日が記載されており、比較的新しい情報とのことです。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Gibt es eine aktuelle Übersicht von Effekte der Lichtstein-Kombinationen?",
+    "raw_answers": [
+      "https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=246\nEs steht dass die letzte Änderung am 24. July war, alsosollte es relativ geupdated sein"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1147",
+    "question_no": "1147",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "血狼の誓いがドロップしない理由",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-08T09:00:00+09:00",
+    "answered_at": "2025-08-08T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1147",
+    "is_accepted": false,
+    "answer_count": 2,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#血狼の誓い",
+      "#レッドウルフの村",
+      "#ドロップ率",
+      "#週刊依頼",
+      "#無限ポーション"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "レッドウルフの村で狩りをしているが、ほかのアイテムは落ちるのに血狼の誓いだけがドロップしない。最近のアップデートでドロップしなくなったのか知りたい。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "アップデートで血狼の誓いのドロップ仕様が変更されたわけではなく、ドロップは運次第です。狩りを続けるほか、対象の拠点管理人などから受けられる週1回の依頼で、血狼の誓いを5個獲得できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Why is the Blood wolf's oath not dropping at all everything else except that has been dropping . Did the New Patch make it so it wont drop",
+    "raw_answers": [
+      "I see you posted the question twice. And no, the patch did not change the way that item drops. It might just be bad rng.",
+      "As Minarya said above, it is based on your RNG sadly. I will say from experience, I had numerous 0 hours from a few of the spots. Bloodwolves and Tshira Ruins were the worst for me. I had 4, 0 hours, in the last 10 hours at Tshira for example.\nThat said, once it is all said and done, you will average around 2-3 pity pieces an hour. Sometimes you can average more. It all depends on RNG. By all means, use this drop even now and go grind hard.\nAlso, remember to do your 5 pity piece weekly quest from the Node Managers/NPC that give them. That will cut your tome down significantly!"
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
     "id": "qna_762237",
     "question_no": "762237",
     "source": "forum_qna",
@@ -6502,6 +7990,196 @@
       "ai_processed": true,
       "ai_model": "gpt-6-luna",
       "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1145",
+    "question_no": "1145",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "友人と遊べるパーティ狩り場",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-07T09:00:00+09:00",
+    "answered_at": "2025-08-07T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1145",
+    "is_accepted": false,
+    "answer_count": 3,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#パーティ狩り場",
+      "#デュオ狩り",
+      "#オルン渓谷",
+      "#トゥンカタ"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "トゥンカタのようなデュオ向け狩り場が今後追加される見込みを知りたい。友人と一緒に遊べるコンテンツが少なく、現在はトゥンカタでしか一緒に狩りをしていない。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "新しいデュオ狩り場が追加されるかは回答からは分からない。現行のパーティ狩り場として、エルビアのインプや廃城跡、ガイピンラーシア寺院（上層）、ミルの木遺跡、オルン渓谷などが挙げられている。まずは友人とオルン渓谷に挑戦してみる方法が勧められているが、難度の高い狩り場もあるため、装備や戦力に合わせて選ぶ。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Guys, what is the chance that they will add some duo spot like Tunkuta to the game? I played with a friend only on this spot and now the game is pointless because we can't do anything together in it",
+    "raw_answers": [
+      "i agree , we need more duo/trio areas for mid game players",
+      "Best option would be to post some feedback on the feedback forums, asking for another duo spot:\nhttps://www.naeu.playblackdesert.com/en-US/Forum?_categoryNo=7",
+      "Minarya said it right. It would be best to post up to the feedback and hope things get changed.\nI would hope they would add a group spot to Edania. Let us hope and pray they will! Right now, Elvia Imps, Elvia Castle Ruins, Upper Gyfin, Mirumok, and Oluns/Doluns 1 and 2 are the only group spots left. And 4 of those arent even needed in todays standards unless you are seasonal. Plain Oluns is okay. Doluns 2 is the best group spot, but not everyone can do it.\nThe thing is, try and see if you can find people for Oluns. And give it a go! It is worth it if you can and want to grind with friends."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1144",
+    "question_no": "1144",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "航海中の描画距離を伸ばす方法",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-06T09:00:00+09:00",
+    "answered_at": "2025-08-06T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1144",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#グラフィック設定",
+      "#視野距離",
+      "#航海",
+      "#描画距離"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "航海中、遠くの地形やオブジェクトが描画されず、スクリーンショットや動画を撮りにくい。描画距離を伸ばす方法はあるか。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "グラフィック設定を上げると改善する場合があります。「視野距離」も多少効果がありますが、海上はもともと描画距離が短いため、遠景の表示を完全に解消することはできません。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Any way to increase distance scaling? 0 textures load in at a distance and when sailing i can barely take a screeshot or video cauz nothing loads in",
+    "raw_answers": [
+      "Hello,\nIncreasing your graphic settings (which I presume you've done) would help. Vision Range can also help a bit, but overall, unfortunately, the ocean is notorious for having very low render distance."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1143",
+    "question_no": "1143",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "ベルの心臓と輝く破壊の錬金石の選び方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-06T09:00:00+09:00",
+    "answered_at": "2025-08-06T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1143",
+    "is_accepted": false,
+    "answer_count": 1,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#ベルの心臓",
+      "#輝く破壊の錬金石",
+      "#錬金石",
+      "#モンスター攻撃力",
+      "#攻撃力上限"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "ベルの心臓を入手するべきか、錬金石の改良後に輝く破壊の錬金石を狙うべきか迷っています。狩りやPvPで、どちらがより有利なのか知りたいです。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "表示攻撃力に応じて増えるモンスター攻撃力が上限の5%に達していない狩場では、ベルの心臓が最適です。PvPや攻撃力上限のある狩場では、輝く破壊の錬金石のほうが有利になる可能性があります。両方を使い分けるのが理想ですが、装備を整えている途中なら、攻撃速度のわずかな上昇よりも実戦的な効果を得やすいベルの心臓を先に入手するのがおすすめです。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "Is Vell heart BiS or is it worth it to wait for alchemy stone update to try for Respledent stone of destruction?",
+    "raw_answers": [
+      "With the new changes, including the extra Monster AP for gaining sheet AP, Vell is BiS for any spot where you are below the 5% cap. In PvP and in capped spots, the resplendent stone however is most likely BiS. You generally want to have both though, and start with a Vell. A resplendent stone has far less sheet stats, and if youre still on your journey to endgame, the Vell is much more important, rather than the the very small marginal gains of more attack speed."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": false
+    },
+    "hidden": false
+  },
+  {
+    "id": "qna_naeu_1141",
+    "question_no": "1141",
+    "region": "NA/EU",
+    "source": "forum_qna_naeu",
+    "category": "Q&A・攻略知識",
+    "title": "キャラクター移動機能の使い方",
+    "author": "知識のオアシス NA/EU（翻訳収集）",
+    "timestamp": "2025-08-02T09:00:00+09:00",
+    "answered_at": "2025-08-02T09:00:00+09:00",
+    "updated_at": null,
+    "source_url": "https://www.naeu.playblackdesert.com/en-US/Forum/Qna/Detail?_questionNo=1141",
+    "is_accepted": true,
+    "answer_count": 3,
+    "tags": [
+      "#Q&A",
+      "#海外Q&A",
+      "#キャラクター移動",
+      "#ワールドマップ",
+      "#家門キャラクター",
+      "#拠点",
+      "#復帰者向け"
+    ],
+    "sections": [
+      {
+        "heading": "質問の要点・前提状況",
+        "body": "数年ぶりに復帰したプレイヤーが、黒い砂漠のキャラクター移動機能が削除されたのかを質問しています。"
+      },
+      {
+        "heading": "回答・解決策",
+        "body": "機能は削除されておらず、操作方法が変更されています。ワールドマップ（M）を開き、画面右上の家門キャラクター表示アイコンから移動させたいキャラクターを右クリックして「移動」を選びます。移動先の拠点を指定すると、500万シルバーを支払ってキャラクターを移動できます。主要都市以外の拠点も移動先に指定できます。"
+      }
+    ],
+    "raw_title": "Question",
+    "raw_question": "It's been a few years since I last played, was the character transport feature removed?",
+    "raw_answers": [
+      "Hello, The character transport feature was changed, now you can find it pressing M (open world map), and on top right corner you can find a button called view family characters, press it and then look for the character you want to transport, right click it then press move, and now you need to select a node where you want to move that character once the node is selected you pay 5million for the transport (:",
+      "As commenter above said the button on escape window has been removed and replaced with upgraded version of character transport. Now you can move character to any node and not only main cities and overall UI and all about was very very improved. You can find it when you open your map and click top rightmost icon on your screen.",
+      "Thanks for the answers! I was worried they removed the feature in favor of using magnus to move characters, which has some obvious downsides."
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_translated": true,
+      "ai_model": "gpt-6-luna",
+      "region": "NA/EU",
+      "is_accepted_answer": true
     },
     "hidden": false
   },
