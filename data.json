@@ -142,6 +142,43 @@
     "hidden": false
   },
   {
+    "id": "bdo_update_34974",
+    "source": "official_update",
+    "category": "公式アップデート",
+    "title": "12月17日（木）最新バージョンアップデートのお知らせ",
+    "author": "公式アップデート",
+    "timestamp": "2026-12-17T00:00:00+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=34974"
+    ],
+    "reactions": [],
+    "content": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=34974",
+    "images": [],
+    "sections": [
+      {
+        "heading": "アップデート概要",
+        "body": "2026年12月17日（木）、黒い砂漠の最新バージョンがアップデートされました。\n\n現在ログイン中の場合は、一度ゲームを終了して再度ログインすると、アップデート内容が適用されます。"
+      },
+      {
+        "heading": "適用内容",
+        "body": "特定の状況で、一部の絵文字が使用できない問題を修正しました。"
+      },
+      {
+        "heading": "お詫び",
+        "body": "この問題によりご不便をおかけしましたことを、冒険者の皆様にお詫び申し上げます。\n\n今後とも黒い砂漠をよろしくお願いいたします。"
+      }
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [],
+    "hidden": false
+  },
+  {
     "id": "x_2133328146669904031",
     "source": "x_api",
     "category": "X反応",
