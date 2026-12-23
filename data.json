@@ -1,5 +1,42 @@
 [
   {
+    "id": "bdo_update_35013",
+    "source": "official_update",
+    "category": "公式アップデート",
+    "title": "黒い砂漠＋の最新バージョンアップデート（2026年12月23日）",
+    "author": "公式アップデート",
+    "timestamp": "2026-12-23T00:00:00+00:00",
+    "updated_at": null,
+    "source_url": "",
+    "tags": [],
+    "urls": [
+      "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=35013"
+    ],
+    "reactions": [],
+    "content": "https://blackdesert.pearlabyss.com/JP/ja-JP/News/Notice/Detail?_boardNo=35013",
+    "images": [],
+    "sections": [
+      {
+        "heading": "アップデート概要",
+        "body": "2026年12月23日（水）、スマートフォン向けアプリ「黒い砂漠＋」の最新バージョンが公開されました。\n\niOS版：2.6.39\nAndroid版：2.6.58"
+      },
+      {
+        "heading": "追加・改善事項",
+        "body": "【共通】\nギルドチャットの設定画面でキーボードを表示しているとき、画面の空白部分をタップするとキーボードが閉じるようになりました。\n\n【iOS】\niOS 26のLiquid Glassデザインに対応しました。また、iPhone Duoの画面に合わせてレイアウトを最適化しました。\n\n【Android】\n安定してサービスを利用できるよう、関連設定を整備しました。"
+      },
+      {
+        "heading": "アプリの利用案内",
+        "body": "「黒い砂漠＋」の詳しい使い方については、冒険者ガイドの「黒い砂漠＋アプリ」をご確認ください。\n\n今後も「黒い砂漠＋」をより快適に利用できるよう、改善を続けていくとのことです。"
+      }
+    ],
+    "meta": {
+      "ai_processed": true,
+      "ai_model": "gpt-6-luna"
+    },
+    "quotes": [],
+    "hidden": false
+  },
+  {
     "id": "x_2135404678087426437",
     "source": "x_api",
     "category": "X反応",
